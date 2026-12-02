@@ -10,6 +10,7 @@ import { useWishlistIds } from "@/components/shop/wishlist/Wishlist";
 import { clearWishlist, toggleWishlist, trackWishlistAddToCart } from "@/lib/shop-actions";
 import { useLang } from "@/hooks/use-shop";
 import { seo } from "@/lib/seo";
+import { ItemFinder } from "@/components/shop/finder/ItemFinder";
 
 export const Route = createFileRoute("/_shop/wishlist")({
   validateSearch: parseOrganizeSearch,
@@ -35,6 +36,7 @@ function WishlistPage() {
         <div><h1 className="h1">{t("wishlist.title")}</h1><p className="text-sm text-ink-600">{t("wishlist.count", { count: all.length })}</p></div>
         {all.length > 0 && <button type="button" className="btn-ghost" onClick={clearWishlist}>{t("wishlist.clear")}</button>}
       </div>
+      {all.length > 0 && <ItemFinder items={all.map((p) => ({ p, price: salePrice(p, markdowns, now), stock: totalStock(p) }))} />}
       {all.length > 0 && <OrganizeBar value={search} onChange={(v) => navigate({ search: v, replace: true })} categoryIds={[...new Set(all.map((p) => p.categoryId))]} shown={items.length} total={all.length} />}
       {all.length > 0 && items.length === 0 ? (
         <Empty title={t("organize.noMatch")} action={<button type="button" className="btn-primary" onClick={() => navigate({ search: {}, replace: true })}>{t("organize.reset")}</button>} />

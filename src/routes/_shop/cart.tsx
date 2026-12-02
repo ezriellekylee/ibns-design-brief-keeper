@@ -8,6 +8,7 @@ import { Recommended } from "@/components/shop/Sections";
 import { Empty } from "@/components/shop/bits";
 import { Price } from "@/components/shop/Price";
 import { seo } from "@/lib/seo";
+import { ItemFinder } from "@/components/shop/finder/ItemFinder";
 import { OrganizeBar } from "@/components/shop/OrganizeBar";
 import { organizeItems, parseOrganizeSearch } from "@/lib/selectors";
 import { useSettings } from "@/store";
@@ -28,6 +29,7 @@ function CartPage() {
         {rows.length === 0 ? <Empty title={t("cart.empty")} action={<Link to="/" className="btn-primary">{t("cart.continue")}</Link>} /> : (
           <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
             <div>
+              <ItemFinder items={[...new Map(rows.map((r) => [r.product.id, { p: r.product, price: r.unitPrice, stock: r.variant.stock }])).values()]} />
               <OrganizeBar value={search} onChange={(v) => navigate({ search: v, replace: true })} categoryIds={[...new Set(rows.map((r) => r.product.categoryId))]} shown={shown.length} total={rows.length} />
               {shown.length === 0 ? <Empty title={t("organize.noMatch")} action={<button type="button" className="btn-primary" onClick={() => navigate({ search: {}, replace: true })}>{t("organize.reset")}</button>} /> : <div className="card-flat px-4"><CartLines rows={shown} /></div>}
             </div>
