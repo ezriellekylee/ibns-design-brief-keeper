@@ -2,8 +2,8 @@ import i18n from "@/i18n";
 
 /** Per-route head(): title + description from the locale files. */
 export function seo(titleKey: string, descKey = "meta.description", vars?: Record<string, string>) {
-  const title = `${i18n.t(titleKey, vars)} | IBN.S`;
-  const description = i18n.t(descKey, vars);
+  const title = `${i18n.t(titleKey, vars ?? {})} | IBN.S`;
+  const description = i18n.t(descKey, vars ?? {});
   return {
     meta: [
       { title },

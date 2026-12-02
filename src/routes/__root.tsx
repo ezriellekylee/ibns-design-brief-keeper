@@ -2,13 +2,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import i18n, { applyDir, readSavedLang } from "@/i18n";
+import i18n from "@/i18n";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { hydrateStores, useLocale } from "@/store";
 import { Toaster } from "@/components/ui/sonner";
 import { initInstallCapture } from "@/components/shop/Pwa";
-import { registerPwa } from "@/lib/pwa";
 
 function NotFoundComponent() {
   const { t } = useTranslation();
@@ -86,12 +84,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
-    void hydrateStores();
-    const saved = readSavedLang();
-    if (saved && saved !== i18n.language) { void i18n.changeLanguage(saved); useLocale.setState({ lang: saved }); }
-    applyDir(saved ?? "ar");
     initInstallCapture();
-    registerPwa();
   }, []);
   return (
     <QueryClientProvider client={queryClient}>

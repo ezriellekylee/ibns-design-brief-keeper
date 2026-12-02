@@ -17,7 +17,7 @@ function AccountLayout() {
   const sessionId = useSession((s) => s.customerId);
   const navigate = useNavigate();
   const signOut = useSession((s) => s.signOutCustomer);
-  useEffect(() => { if (hydrated && !sessionId) { const tm = setTimeout(() => { if (!useSession.getState().customerId) void navigate({ to: "/account/sign-in", search: { redirect: location.pathname } }); }, 50); return () => clearTimeout(tm); } }, [hydrated, sessionId]);
+  useEffect(() => { if (hydrated && !sessionId) { const tm = setTimeout(() => { if (!useSession.getState().customerId) void navigate({ to: "/account/sign-in", search: { redirect: location.pathname } }); }, 50); return () => clearTimeout(tm); } return undefined; }, [hydrated, sessionId]);
   if (!c) return <div className="container-x py-12" aria-busy="true"><div className="h-40 animate-pulse rounded bg-ink-100" /></div>;
   return (
     <div className="container-x py-6 md:py-8">

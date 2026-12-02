@@ -62,7 +62,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <DM.Root>
             <DM.Trigger className="btn-ghost max-w-[50vw] text-sm"><span className="truncate">{t(`roles.${role}`)}</span></DM.Trigger>
             <DM.Portal>
-              <DM.Content align="end" dir={lang === "ar" ? "rtl" : "ltr"} className="z-50 min-w-64 rounded-lg border border-ink-200 bg-white p-1 shadow-lift">
+              <DM.Content align="end" className="z-50 min-w-64 rounded-lg border border-ink-200 bg-white p-1 shadow-lift">
                 <DM.Label className="px-3 py-1.5 text-xs font-bold text-ink-500">{t("admin.switchRole")}</DM.Label>
                 {STAFF_ROLES.map((r) => (
                   <DM.Item key={r} onSelect={() => { signInStaff(r); void navigate({ to: "/admin" }); }} className={`flex min-h-10 cursor-pointer items-center rounded px-3 text-sm outline-hidden data-[highlighted]:bg-ink-50 ${r === role ? "font-bold text-brand-700" : ""}`}>{t(`roles.${r}`)}</DM.Item>

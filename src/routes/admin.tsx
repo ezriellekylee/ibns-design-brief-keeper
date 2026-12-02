@@ -1,3 +1,4 @@
+import { useRestoreClientState } from "@/hooks/use-restore";
 import { createFileRoute, Outlet, useNavigate, useHydrated } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -8,6 +9,7 @@ export const Route = createFileRoute("/admin")({ head: () => ({ ...seo("admin.ba
 
 function AdminLayout() {
   const hydrated = useHydrated();
+  useRestoreClientState();
   const role = useSession((s) => s.staffRole);
   const navigate = useNavigate();
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { useRestoreClientState } from "@/hooks/use-restore";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Logo } from "@/components/brand/Logo";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/admin_/sign-in")({ head: () => seo("admin
 
 function AdminSignIn() {
   const { t } = useTranslation();
+  useRestoreClientState();
   const navigate = useNavigate();
   const signIn = useSession((s) => s.signInStaff);
   return (

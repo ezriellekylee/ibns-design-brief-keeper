@@ -52,7 +52,7 @@ function MenuBar() {
               <DM.Root modal={false}>
                 <DM.Trigger className={activeCls(on)}>{c.name[lang]}<ChevronDown className="size-4" />{on && <Underline />}</DM.Trigger>
                 <DM.Portal>
-                  <DM.Content align="start" sideOffset={0} dir={lang === "ar" ? "rtl" : "ltr"} className="z-50 grid min-w-72 grid-cols-2 gap-4 rounded-b-lg border border-ink-200 bg-white p-4 shadow-lift">
+                  <DM.Content align="start" sideOffset={0} className="z-50 grid min-w-72 grid-cols-2 gap-4 rounded-b-lg border border-ink-200 bg-white p-4 shadow-lift">
                     <div>
                       <DM.Item asChild><Link to="/category/$slug" params={{ slug: c.slug }} className="mb-2 block font-bold text-brand-700 outline-hidden data-[highlighted]:underline">{t("nav.shopAll", { name: c.name[lang] })}</Link></DM.Item>
                       {c.subcategories?.map((s) => (

@@ -1,3 +1,4 @@
+import { useRestoreClientState } from "@/hooks/use-restore";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Header } from "./Header";
@@ -9,6 +10,7 @@ import { OfflineBanner } from "./Pwa";
 
 export function ShopShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  useRestoreClientState();
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:bg-white focus:p-2">{t("common.skip")}</a>
