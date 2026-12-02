@@ -635,6 +635,10 @@
     "label": "Points to use",
     "useAll": "Use all",
     "clear": "Remove",
-    "worth": "Worth"
+    "worth": "Worth",
+    "yourPoints": "Your points",
+    "earnOnItem": "Earn {{points}} points with this purchase",
+    "joinToEarn": "Sign in as a member to earn",
+    "history": "Points history"
   }
 }

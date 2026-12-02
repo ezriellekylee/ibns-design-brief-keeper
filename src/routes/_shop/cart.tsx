@@ -34,7 +34,7 @@ function CartPage() {
               {shown.length === 0 ? <Empty title={t("organize.noMatch")} action={<button type="button" className="btn-primary" onClick={() => navigate({ search: {}, replace: true })}>{t("organize.reset")}</button>} /> : <div className="card-flat px-4"><CartLines rows={shown} /></div>}
             </div>
             <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
-              <div className="card-flat space-y-4 p-4"><PromoField /><Totals /><Link to="/checkout" className="btn-primary hidden w-full md:flex">{t("cart.checkout")}</Link></div>
+              <div className="card-flat space-y-4 p-4"><PromoField /><Totals showPoints /><Link to="/checkout" className="btn-primary hidden w-full md:flex">{t("cart.checkout")}</Link></div>
               <LoyaltyWidget compact redirect="/cart" />
             </aside>
           </div>

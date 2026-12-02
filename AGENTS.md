@@ -48,3 +48,4 @@ use the editor.
 - Client restore (stores + saved language) waits in use-restore.ts until matched route chunks load and <main> content is hydrated. Why: lazy leaf pages otherwise hydrate in English against Arabic SSR (mismatch/flash).
 - Loyalty ledger entries carry a machine `ref` (order/pointsUsed/reversal/perk) worded via ledgerNote(); `note` is only staff free text. Why: system notes must follow the shopper's language.
 - Form field ids use useId() in reusable components. Why: checkout/listing render the same component twice (phone + desktop), and fixed ids break label links.
+- Member points display (balance, OMR value, earn-on-item) only via src/components/shop/PointsBalance.tsx using selectors pointsCreditValue/pointsEarned. Why: product, cart and account show the same numbers as checkout/admin.

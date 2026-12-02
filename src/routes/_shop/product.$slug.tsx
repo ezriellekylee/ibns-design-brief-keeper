@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import * as D from "@radix-ui/react-dialog";
 import { X, Truck } from "lucide-react";
 import { useCatalog, useOrders, useReviews, useSettings } from "@/store";
+import { PointsBalance } from "@/components/shop/PointsBalance";
 import { useCustomer, useLang, useProductPrice } from "@/hooks/use-shop";
 import { products as seedProducts } from "@/data/products";
 import { isSpam, isVerifiedBuyer, ratingSummary, stockStatus } from "@/lib/selectors";
@@ -128,6 +129,7 @@ function ProductDetail({ p, catName, catSlug }: { p: Product; catName: string; c
             <h1 className="h1">{p.name[lang]}</h1>
             <Stars value={p.ratingAvg} count={p.ratingCount} size={18} />
             <PriceBlock price={p.price} sale={sale} size="lg" />
+            <PointsBalance earnOn={sale * Math.min(qty, max)} />
             <VariantSelectors sel={sel} />
             <div className="flex flex-wrap items-center gap-3">{v && <StockChip status={status} />}{sku && <span className="text-xs text-ink-500">SKU: <bdi dir="ltr">{sku}</bdi></span>}</div>
             <div className="flex items-center gap-3"><span className="label mb-0">{t("product.quantity")}</span><QtyStepper value={Math.min(qty, max)} onChange={setQty} max={max} /></div>

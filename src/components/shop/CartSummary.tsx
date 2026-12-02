@@ -1,3 +1,4 @@
+import { PointsBalance } from "@/components/shop/PointsBalance";
 import { useState, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { useCart } from "@/store";
@@ -25,7 +26,7 @@ export function PromoField() {
   );
 }
 
-export function Totals({ regionId, optionId, hidden }: { regionId?: string; optionId?: string; hidden?: { count: number; subtotal: number } }) {
+export function Totals({ regionId, optionId, hidden, showPoints }: { regionId?: string; optionId?: string; hidden?: { count: number; subtotal: number }; showPoints?: boolean }) {
   const { t } = useTranslation();
   const { totals, promo, perk } = useCartView(regionId, optionId);
   const Row = ({ k, v, neg, strong }: { k: string; v: number; neg?: boolean; strong?: boolean }) => (
@@ -44,6 +45,7 @@ export function Totals({ regionId, optionId, hidden }: { regionId?: string; opti
         </div>
       )}
       <Row k={hidden && hidden.count > 0 ? t("cart.subtotalAll") : t("cart.subtotal")} v={totals.subtotal} />
+      {showPoints && <PointsBalance />}
       {promo && <Row k={`${t("cart.discount")} (${promo.code})`} v={totals.promoDiscount} neg />}
       {perk && (totals.loyaltyCredit > 0 ? <Row k={t("cart.loyaltyCredit")} v={totals.loyaltyCredit} neg /> : <div className="flex justify-between text-sm"><dt>{t("cart.loyaltyCredit")}</dt><dd className="text-brand-700">{perk.name.en === "Free shipping" ? t("loyalty.freeShipping") : ""}</dd></div>)}
       {totals.pointsCredit > 0 && <Row k={t("points.line", { points: totals.pointsUsed })} v={totals.pointsCredit} neg />}

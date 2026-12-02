@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useOrders, useReviews } from "@/store";
 import { useCustomer, useLang } from "@/hooks/use-shop";
+import { PointsBalance } from "@/components/shop/PointsBalance";
 import { LoyaltyWidget } from "@/components/shop/LoyaltyWidget";
 import { StatusBadge } from "@/components/shop/OrderTimeline";
 import { Price } from "@/components/shop/Price";
@@ -20,6 +21,7 @@ function Overview() {
   return (
     <div className="space-y-6">
       {pending.length > 0 && <div className="rounded border border-brand-200 bg-brand-50 p-4"><p className="font-bold text-brand-800">{t("order.reviewPrompt")}</p><Link to="/account/reviews" className="mt-2 inline-flex font-semibold text-brand-700 underline">{t("account.reviews")}</Link></div>}
+      <PointsBalance variant="card" />
       <LoyaltyWidget />
       <section>
         <h2 className="mb-3 font-display text-xl font-extrabold">{t("account.recentOrders")}</h2>
