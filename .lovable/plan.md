@@ -18,4 +18,5 @@ The whole brief (A.0–A.13) is the source of truth. Nothing outside it gets add
 - The project runs on TanStack Start, so routing uses TanStack Router file routes instead of React Router v6, with the same URLs. Everything else follows A.1 (Tailwind tokens, shadcn, Zustand persist, i18next, lucide, recharts, react-hook-form + zod, vite-plugin-pwa).
 - Browser-only state (localStorage, the `ibns_rv` cookie, install prompt) is read on the client to avoid page-load mismatches.
 - Checkout maths and permission checks get small unit tests.
-- The logo and four app icons named in A.2.1 were not attached; they're needed before the logo and icons can go in.
+- App icons from the uploads: IMG_2570 → pwa-192x192.png, IMG_2571 → pwa-512x512.png, IMG_2572 (more padding) → maskable-512x512.png, IMG_2573 → apple-touch-icon-180x180.png, all in public/icons/; the 180 icon also becomes the browser-tab icon.
+- No separate 350×100 logo was uploaded, so the header logo is the 512 icon with only its white margin trimmed. The logo itself isn't redrawn, recoloured or cut. It has a white background, not a transparent one, which is fine because the brief only allows the logo on white or very light surfaces.
