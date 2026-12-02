@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.wishlist_add_to_cart": {
+      "event_schema_version": 1,
+      "description": "A product was added to the cart from the Wishlist page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "signed_in": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "product_id",
+          "signed_in"
+        ],
+        "type": "object"
+      }
+    },
+    "project.wishlist_item_removed": {
+      "event_schema_version": 1,
+      "description": "A shopper removed a product from their wishlist (heart off, Remove, Clear all, or a save undone).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "signed_in": {
+            "type": "boolean"
+          },
+          "source": {
+            "enum": [
+              "card",
+              "product_page",
+              "wishlist_page",
+              "undo"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "source",
+          "signed_in"
+        ],
+        "type": "object"
+      }
+    },
+    "project.wishlist_item_saved": {
+      "event_schema_version": 1,
+      "description": "A shopper saved a product to their wishlist (heart turned on, or a removal undone).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "signed_in": {
+            "type": "boolean"
+          },
+          "source": {
+            "enum": [
+              "card",
+              "product_page",
+              "wishlist_page",
+              "undo"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "source",
+          "signed_in"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

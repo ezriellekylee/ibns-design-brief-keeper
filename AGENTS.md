@@ -40,3 +40,4 @@ use the editor.
 - Home-page marketing blocks (hero slider, benefits, promo pair, lifestyle banner) live in src/components/shop/home/; sample photos are Lovable assets in src/assets/home. Why: keep Sections.tsx for data-driven rails.
 - Use md:/lg: breakpoints, not sm: — the theme sets custom px breakpoints, and sm (rem) sorts after them, overriding lg.
 - Wishlist lives at /wishlist (not under /account) so guests can use it; store keyed per customer id or "guest", guest list merges in on signInCustomer. Why: brief allows guest shopping.
+- Wishlist analytics: emit project.wishlist_* via window.__lovableEvents?.track?.() inside src/lib/shop-actions.ts actions (catalog in .lovable/events.json). Why: one place fires for every entry point.

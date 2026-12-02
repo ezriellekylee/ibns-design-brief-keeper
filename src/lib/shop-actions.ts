@@ -25,14 +25,16 @@ export function clearRecentlyViewed() {
   else useActivity.getState().setGuestRv([]);
 }
 
-export function addToCart(productId: string, variantId: string, qty: number) {
+/** Returns true when the item went into the cart. */
+export function addToCart(productId: string, variantId: string, qty: number): boolean {
   const p = useCatalog.getState().products.find((x) => x.id === productId);
   const v = p?.variants.find((x) => x.id === variantId);
-  if (!p || !v || v.stock <= 0) return;
+  if (!p || !v || v.stock <= 0) return false;
   useCart.getState().add(productId, variantId, qty, v.stock);
   useActivity.getState().log({ customerId: useSession.getState().customerId, productId, kind: "addToCart" });
   useCart.getState().setMiniOpen(true);
   toast.success(i18n.t("toast.addedToCart"));
+  return true;
 }
 
 /** Demo sign-in: merges guest Recently Viewed cookie into the account. */
@@ -44,8 +46,9 @@ export function signInCustomer(id: string) {
     useLoyalty.getState().updateCustomer(id, { recentlyViewed: [...new Set([...guest, ...c.recentlyViewed])].slice(0, max) });
     useActivity.getState().setGuestRv([]);
   }
-  useWishlist.getState().mergeGuestInto(id);
+  const carried = useWishlist.getState().mergeGuestInto(id);
   useSession.getState().signInCustomer(id);
+  if (carried > 0) toast.success(i18n.t("wishlist.carried", { count: carried }));
 }
 
 export function nextOrderNumber(): string {
@@ -130,14 +133,36 @@ export function submitReview(productId: string, rating: 1 | 2 | 3 | 4 | 5, body:
   useReviews.getState().add({ id: uid("r"), productId, customerId: c.id, customerName: c.name, rating, body, lang: i18n.language === "en" ? "en" : "ar", photos, verifiedBuyer: true, status: spam ? "spam" : "pending", featured: false, spamFlag: spam, createdAt: new Date().toISOString() });
 }
 
+/** Empties the current shopper's wishlist from the Wishlist page. */
+export function clearWishlist() {
+  const owner = useSession.getState().customerId ?? GUEST;
+  for (const id of useWishlist.getState().lists[owner] ?? []) trackWishlist(false, id, "wishlist_page", owner);
+  useWishlist.getState().set(owner, []);
+}
+/** Called after a successful add to cart from the Wishlist page. */
+export function trackWishlistAddToCart(productId: string) {
+  window.__lovableEvents?.track?.("project.wishlist_add_to_cart", { product_id: productId, signed_in: useSession.getState().customerId !== null });
+}
+
 export type { Address };
 
+export type WishlistSource = "card" | "product_page" | "wishlist_page" | "undo";
+
+function trackWishlist(saved: boolean, productId: string, source: WishlistSource, owner: string) {
+  window.__lovableEvents?.track?.(saved ? "project.wishlist_item_saved" : "project.wishlist_item_removed", { product_id: productId, source, signed_in: owner !== GUEST });
+}
+
 /** Saves or removes a product for the current shopper (guest or signed-in), with Undo. */
-export function toggleWishlist(productId: string) {
+export function toggleWishlist(productId: string, source: WishlistSource = "card") {
   const owner = useSession.getState().customerId ?? GUEST;
   const had = (useWishlist.getState().lists[owner] ?? []).includes(productId);
   useWishlist.getState().toggle(owner, productId);
-  const undo = { label: i18n.t("wishlist.undo"), onClick: () => useWishlist.getState().toggle(owner, productId) };
+  trackWishlist(!had, productId, source, owner);
+  const undo = { label: i18n.t("wishlist.undo"), onClick: () => {
+    // Undo applies to the list it was made on, even if the shopper signed in meanwhile.
+    useWishlist.getState().toggle(owner, productId);
+    trackWishlist(had, productId, "undo", owner);
+  } };
   if (had) toast(i18n.t("wishlist.removed"), { action: undo });
   else toast.success(i18n.t("wishlist.saved"), { action: undo });
 }

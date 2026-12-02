@@ -131,7 +131,7 @@ function ProductDetail({ p, catName, catSlug }: { p: Product; catName: string; c
             <VariantSelectors sel={sel} />
             <div className="flex flex-wrap items-center gap-3">{v && <StockChip status={status} />}{sku && <span className="text-xs text-ink-500">SKU: <bdi dir="ltr">{sku}</bdi></span>}</div>
             <div className="flex items-center gap-3"><span className="label mb-0">{t("product.quantity")}</span><QtyStepper value={Math.min(qty, max)} onChange={setQty} max={max} /></div>
-            <div className="flex items-center gap-3"><div className="hidden flex-1 md:block">{addBtn}</div><WishlistButton productId={p.id} name={p.name[lang]} className="size-12 shrink-0 border border-ink-200" /></div>
+            <div className="flex items-center gap-3"><div className="hidden flex-1 md:block">{addBtn}</div><WishlistButton productId={p.id} source="product_page" name={p.name[lang]} className="size-12 shrink-0 border border-ink-200" /></div>
             <p className="flex items-center gap-2 text-sm text-ink-600"><Truck className="size-4" />{t("product.shippingNote")}</p>
             <div><h2 className="mb-1 font-display text-xl font-extrabold">{t("product.description")}</h2><p className="text-ink-700">{p.description[lang]}</p></div>
           </div>

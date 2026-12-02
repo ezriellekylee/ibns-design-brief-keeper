@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds } from "@/lib/selectors";
+import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds, countNewItems } from "@/lib/selectors";
 import { formatPrice } from "@/lib/format";
 import { can, canSee } from "@/auth/rbac";
 import type { Markdown, Perk, Product, PromoCode } from "@/types";
@@ -107,5 +107,23 @@ describe("wishlist", () => {
   });
   it("hides products no longer in the catalogue", () => {
     expect(liveWishlistIds(["a", "x"], [{ id: "a" }])).toEqual(["a"]);
+  });
+});
+
+describe("wishlist carry-over on sign-in", () => {
+  it("keeps account items first and never duplicates a shared product", () => {
+    expect(mergeWishlists(["a", "b"], ["b", "c"])).toEqual(["c", "a", "b"]);
+    expect(countNewItems(["a", "b"], ["b", "c"])).toBe(1);
+  });
+  it("handles an empty account or empty guest list", () => {
+    expect(mergeWishlists([], ["x", "y"])).toEqual(["x", "y"]);
+    expect(countNewItems([], ["x", "y"])).toBe(2);
+    expect(mergeWishlists(["a"], [])).toEqual(["a"]);
+    expect(countNewItems(["a"], [])).toBe(0);
+  });
+  it("merging the same guest list twice adds nothing the second time", () => {
+    const once = mergeWishlists(["a"], ["b"]);
+    expect(mergeWishlists(once, ["b"])).toEqual(once);
+    expect(countNewItems(once, ["b"])).toBe(0);
   });
 });

@@ -79,7 +79,7 @@ export function QtyStepper({ value, onChange, max }: { value: number; onChange: 
   );
 }
 
-export function VariantPicker({ product, open, onOpenChange }: { product: Product; open: boolean; onOpenChange: (o: boolean) => void }) {
+export function VariantPicker({ product, open, onOpenChange, onAdded }: { product: Product; open: boolean; onOpenChange: (o: boolean) => void; onAdded?: (() => void) | undefined }) {
   const { t } = useTranslation();
   const lang = useLang();
   const mobile = useIsMobile();
@@ -90,7 +90,7 @@ export function VariantPicker({ product, open, onOpenChange }: { product: Produc
   const status = stockStatus(v?.stock ?? 0, low);
   return (
     <Panel open={open} onOpenChange={onOpenChange} side={mobile ? "bottom" : "end"} title={t("product.selectVariant")}
-      footer={<button className="btn-primary w-full" disabled={!v || status === "out"} onClick={() => { if (v) { addToCart(product.id, v.id, 1); onOpenChange(false); } }}>{t("product.addToCart")}</button>}>
+      footer={<button className="btn-primary w-full" disabled={!v || status === "out"} onClick={() => { if (v) { if (addToCart(product.id, v.id, 1)) onAdded?.(); onOpenChange(false); } }}>{t("product.addToCart")}</button>}>
       <div className="space-y-4 p-4">
         <div className="flex gap-3">
           <img src={product.images[0]} alt="" className="size-20 rounded object-cover" />

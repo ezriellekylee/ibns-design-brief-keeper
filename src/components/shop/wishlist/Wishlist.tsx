@@ -7,7 +7,7 @@ import { GUEST } from "@/store/wishlist";
 import { useLang } from "@/hooks/use-shop";
 import { formatNumber } from "@/lib/format";
 import { liveWishlistIds } from "@/lib/selectors";
-import { toggleWishlist } from "@/lib/shop-actions";
+import { toggleWishlist, type WishlistSource } from "@/lib/shop-actions";
 
 /** Saved product ids for the current shopper, limited to products still in the catalogue. */
 export function useWishlistIds(): string[] {
@@ -17,11 +17,11 @@ export function useWishlistIds(): string[] {
   return useMemo(() => liveWishlistIds(ids ?? [], products), [ids, products]);
 }
 
-export function WishlistButton({ productId, name, className = "" }: { productId: string; name: string; className?: string }) {
+export function WishlistButton({ productId, name, className = "", source = "card" }: { productId: string; name: string; className?: string; source?: WishlistSource | undefined }) {
   const { t } = useTranslation();
   const saved = useWishlistIds().includes(productId);
   return (
-    <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(productId); }} aria-pressed={saved}
+    <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(productId, source); }} aria-pressed={saved}
       aria-label={t(saved ? "wishlist.removeNamed" : "wishlist.saveNamed", { name })}
       className={`inline-flex size-10 items-center justify-center rounded-full bg-white/90 shadow-card backdrop-blur-sm transition hover:scale-110 active:scale-95 ${saved ? "text-brand-600" : "text-ink-700 hover:text-brand-600"} ${className}`}>
       <Heart className={`size-5 transition ${saved ? "fill-brand-500" : ""}`} aria-hidden />

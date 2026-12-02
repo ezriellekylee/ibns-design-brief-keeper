@@ -577,6 +577,7 @@
   "empty": "Your wishlist is empty. Tap the heart on any product to save it.",
   "browse": "Start shopping",
   "save": "Save",
-  "savedShort": "Saved"
+  "savedShort": "Saved",
+  "carried": "We added {{count}} saved items to your wishlist"
  }
 }

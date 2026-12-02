@@ -197,6 +197,10 @@ export function toggleWishlistId(ids: string[], id: string): string[] {
 export function mergeWishlists(account: string[], guest: string[]): string[] {
   return [...new Set([...guest.filter((g) => !account.includes(g)), ...account])];
 }
+/** How many guest items are new to the account list (what a merge adds). */
+export function countNewItems(account: string[], guest: string[]): number {
+  return new Set(guest.filter((g) => !account.includes(g))).size;
+}
 /** Only ids still present in the catalogue. */
 export function liveWishlistIds(ids: string[], products: { id: string }[]): string[] {
   const set = new Set(products.map((p) => p.id));

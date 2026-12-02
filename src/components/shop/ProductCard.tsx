@@ -6,7 +6,7 @@ import { useCatalog, usePromotions, useSettings } from "@/store";
 import { useLang, useNow } from "@/hooks/use-shop";
 import { bestSellerRank, isNew, percentOffFor, salePrice, stockStatus, totalStock } from "@/lib/selectors";
 import { formatNumber } from "@/lib/format";
-import { addToCart } from "@/lib/shop-actions";
+import { addToCart, type WishlistSource } from "@/lib/shop-actions";
 import type { Product } from "@/types";
 import { PriceBlock } from "./Price";
 import { Stars, StockChip } from "./bits";
@@ -31,7 +31,7 @@ export function ProductBadges({ p }: { p: Product }) {
   );
 }
 
-export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean }) {
+export function ProductCard({ p, eager = false, onAdded, wishlistSource }: { p: Product; eager?: boolean; onAdded?: (() => void) | undefined; wishlistSource?: WishlistSource | undefined }) {
   const { t } = useTranslation();
   const lang = useLang();
   const now = useNow();
@@ -44,7 +44,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
 
   const quickAdd = () => {
     const only = p.variants.length === 1 ? p.variants[0] : undefined;
-    if (only) addToCart(p.id, only.id, 1);
+    if (only) { if (addToCart(p.id, only.id, 1)) onAdded?.(); }
     else setPicking(true);
   };
 
@@ -54,7 +54,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         <img src={p.images[0]} alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover transition duration-500 ease-out lg:group-hover:scale-110" />
         <div className="absolute start-2 top-2"><ProductBadges p={p} /></div>
       </Link>
-      <WishlistButton productId={p.id} name={p.name[lang]} className="absolute end-2 top-2" />
+      <WishlistButton productId={p.id} name={p.name[lang]} source={wishlistSource} className="absolute end-2 top-2" />
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 min-h-[2.75em] text-sm font-semibold text-ink-900 hover:text-brand-700 md:text-base">
           {p.name[lang]}
@@ -76,7 +76,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
           </button>
         </div>
       </div>
-      {picking && <VariantPicker product={p} open={picking} onOpenChange={setPicking} />}
+      {picking && <VariantPicker product={p} open={picking} onOpenChange={setPicking} onAdded={onAdded} />}
     </article>
   );
 }
