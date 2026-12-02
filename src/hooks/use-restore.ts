@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import i18n, { applyDir, readSavedLang } from "@/i18n";
-import { hydrateStores, useLocale } from "@/store";
+import { hydrateStores, syncAcrossTabs, useLocale } from "@/store";
 import { registerPwa } from "@/lib/pwa";
 
 let done = false;
@@ -13,6 +13,7 @@ export function useRestoreClientState() {
     if (done) return;
     done = true;
     void hydrateStores();
+    syncAcrossTabs();
     const saved = readSavedLang();
     if (saved && saved !== i18n.language) { void i18n.changeLanguage(saved); useLocale.setState({ lang: saved }); }
     applyDir(saved ?? "ar");

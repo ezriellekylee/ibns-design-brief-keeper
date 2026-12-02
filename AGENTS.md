@@ -43,3 +43,4 @@ use the editor.
 - Wishlist analytics: emit project.wishlist_* via window.__lovableEvents?.track?.() inside src/lib/shop-actions.ts actions (catalog in .lovable/events.json). Why: one place fires for every entry point.
 - Wishlist/cart sort+filter: shared organizeItems/parseOrganizeSearch in selectors.ts, state in URL (sort, cat, stock) via validateSearch. Why: same rules on both pages, shareable/back-button friendly.
 - Wishlist/Cart smart finder: src/lib/item-finder.functions.ts is the only server code (user-approved exception to UI-only); client sends the visible items, server returns ids filtered to those sent. Why: catalogue lives in browser stores.
+- Cross-tab live updates: syncAcrossTabs() in src/store/index.ts rehydrates a persisted store on the storage event. Why: admin and storefront in separate tabs must agree without reload.

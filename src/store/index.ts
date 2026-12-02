@@ -20,6 +20,15 @@ export async function hydrateStores() {
   useActivity.setState({ guestRv: readRvCookie() });
 }
 
+/** Re-read a store when another tab (e.g. the admin) saves it, so the storefront updates without a reload. */
+export function syncAcrossTabs() {
+  const onStorage = (e: StorageEvent) => {
+    if (!e.key?.startsWith("ibns.")) return;
+    for (const s of persisted) if (s.persist.getOptions().name === e.key) void s.persist.rehydrate();
+  };
+  window.addEventListener("storage", onStorage);
+}
+
 /** Super Admin "Reset demo data". */
 export function resetDemoData() {
   useCatalog.getState().reset(); usePromotions.getState().reset(); useOrders.getState().reset();
