@@ -50,7 +50,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden card-flat transition duration-200 ease-out lg:hover:-translate-y-0.5 lg:hover:shadow-lift lg:hover:border-b-brand-500 lg:hover:border-b-2">
       <Link to="/product/$slug" params={{ slug: p.slug }} className="relative block aspect-square overflow-hidden bg-ink-100">
-        <img src={p.images[0]} alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover" />
+        <img src={p.images[0]} alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover transition duration-500 ease-out lg:group-hover:scale-110" />
         <div className="absolute start-2 top-2"><ProductBadges p={p} /></div>
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 p-3">

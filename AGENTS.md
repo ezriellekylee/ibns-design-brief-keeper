@@ -37,3 +37,5 @@ use the editor.
 - All derived values (sale price, New, ranking, cart totals) come from src/lib/selectors.ts so storefront and admin agree; covered by tests in src/test.
 - Staff permissions only via `can`/`canSee` in src/auth/rbac.ts.
 - Every visible string goes through i18n (src/i18n/locales/{ar,en}.json); money only via <Price>/formatPrice.
+- Home-page marketing blocks (hero slider, benefits, promo pair, lifestyle banner) live in src/components/shop/home/; sample photos are Lovable assets in src/assets/home. Why: keep Sections.tsx for data-driven rails.
+- Use md:/lg: breakpoints, not sm: — the theme sets custom px breakpoints, and sm (rem) sorts after them, overriding lg.

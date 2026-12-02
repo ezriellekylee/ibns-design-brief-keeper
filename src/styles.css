@@ -170,3 +170,6 @@
   .label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-ink-700); margin-bottom: 0.25rem; }
   .chip { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2rem; border-radius: 2px; border: 1px solid var(--color-ink-200); background: #fff; padding: 0.25rem 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-700); }
 }
+
+@utility hero-overlay-dark { background-image: linear-gradient(to right, rgb(22 22 26 / 0.85), rgb(86 0 20 / 0.35) 55%, transparent); &:where([dir=rtl] *) { background-image: linear-gradient(to left, rgb(22 22 26 / 0.85), rgb(86 0 20 / 0.35) 55%, transparent); } }
+@utility hero-overlay-light { background-image: linear-gradient(to right, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.5) 50%, transparent); &:where([dir=rtl] *) { background-image: linear-gradient(to left, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.5) 50%, transparent); } }

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ShopShell } from "@/components/shop/ShopShell";
 import { BestSelling, FeaturedCategories, FeaturedReviews, LoyaltySection, NewArrivals, Recommended, RecentlyViewed, SaleDeals } from "@/components/shop/Sections";
+import { BenefitsRow, HeroSlider, LifestyleBanner, PromoPair, Reveal, TopStrip } from "@/components/shop/home/HomeSections";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -14,14 +15,19 @@ function Index() {
   return (
     <ShopShell>
       <h1 className="sr-only">{t("meta.homeTitle")}</h1>
-      <FeaturedCategories />
-      <SaleDeals />
-      <BestSelling />
-      <NewArrivals />
-      <Recommended />
+      <TopStrip />
+      <HeroSlider />
+      <BenefitsRow />
+      <Reveal><PromoPair /></Reveal>
+      <Reveal><FeaturedCategories /></Reveal>
+      <Reveal><SaleDeals /></Reveal>
+      <Reveal><BestSelling /></Reveal>
+      <Reveal><NewArrivals /></Reveal>
+      <Reveal><LifestyleBanner /></Reveal>
+      <Reveal><Recommended /></Reveal>
       <RecentlyViewed />
-      <FeaturedReviews />
-      <LoyaltySection />
+      <Reveal><FeaturedReviews /></Reveal>
+      <Reveal><LoyaltySection /></Reveal>
     </ShopShell>
   );
 }

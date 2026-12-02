@@ -510,5 +510,57 @@
   "saved": "Saved",
   "signInTitle": "Sign in",
   "signOut": "Sign out"
+ },
+ "home": {
+  "strip": {
+   "delivery": "Fast delivery across Oman",
+   "secure": "Secure payment",
+   "returns": "Easy 14-day returns",
+   "support": "Friendly support, 7 days"
+  },
+  "hero": {
+   "label": "Featured offers",
+   "pause": "Pause slides",
+   "play": "Play slides",
+   "goTo": "Go to slide {{n}}",
+   "shop": "Shop now",
+   "s1k": "New season",
+   "s1t": "Built to run further",
+   "s1b": "Lightweight running shoes with responsive cushioning for every distance.",
+   "s2k": "Train harder",
+   "s2t": "Stretching is never done",
+   "s2b": "Fitness gear and apparel that moves with you, from warm-up to cool-down.",
+   "s3k": "Match day",
+   "s3t": "Own the pitch",
+   "s3b": "Balls, boots and kits for players who play to win."
+  },
+  "benefits": {
+   "label": "Why shop with us",
+   "original": "100% original gear",
+   "originalB": "Genuine products only",
+   "points": "Earn loyalty points",
+   "pointsB": "On every order",
+   "delivery": "Quick delivery",
+   "deliveryB": "To every region",
+   "returns": "Free returns",
+   "returnsB": "Within 14 days",
+   "pay": "Pay your way",
+   "payB": "Card or cash on delivery"
+  },
+  "promo": {
+   "deal": "Deal of the week",
+   "dealB": "Grab it before it's gone",
+   "fresh": "Just landed",
+   "freshB": "The newest in store",
+   "from": "Now"
+  },
+  "tiles": {
+   "explore": "Explore"
+  },
+  "life": {
+   "title": "Your sport. Your pace.",
+   "body": "Everything you need to train, play and recover — chosen for the Omani climate.",
+   "cta": "Shop the collection"
+  }
  }
 }

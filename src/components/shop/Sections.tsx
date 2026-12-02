@@ -21,10 +21,13 @@ export function FeaturedCategories() {
       <SectionHeader id="s-cat" title={t("sections.featuredCategories")} />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
         {cats.map((c, i) => (
-          <li key={c.id} className="card-flat overflow-hidden">
-            <Link to="/category/$slug" params={{ slug: c.slug }} className="relative block aspect-[4/3] overflow-hidden bg-ink-100">
-              <img src={c.image} alt="" loading={i < 4 ? "eager" : "lazy"} width={800} height={600} className="size-full object-cover" />
-              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink-900/80 to-transparent p-3 pt-10 font-display text-lg font-extrabold text-white md:text-xl">{c.name[lang]}</span>
+          <li key={c.id} className="group card-flat overflow-hidden transition hover:shadow-lift">
+            <Link to="/category/$slug" params={{ slug: c.slug }} className="relative block aspect-[3/4] overflow-hidden bg-ink-100 md:aspect-[4/5]">
+              <img src={c.image} alt="" loading={i < 4 ? "eager" : "lazy"} width={800} height={600} className="size-full object-cover transition duration-700 group-hover:scale-110" />
+              <span className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 bg-linear-to-t from-ink-900/90 via-ink-900/40 to-transparent p-3 pt-16 text-white md:p-4">
+                <span className="font-display text-lg font-extrabold md:text-2xl">{c.name[lang]}</span>
+                <span className="inline-flex items-center rounded bg-brand-gradient px-3 py-1 text-xs font-bold transition group-hover:px-4">{t("home.tiles.explore")}</span>
+              </span>
             </Link>
             <div className="flex flex-wrap gap-1.5 p-2">
               {c.quickFilters.slice(0, 3).map((f) => (
