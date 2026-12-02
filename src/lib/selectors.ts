@@ -206,3 +206,28 @@ export function liveWishlistIds(ids: string[], products: { id: string }[]): stri
   const set = new Set(products.map((p) => p.id));
   return ids.filter((id) => set.has(id));
 }
+
+/* ---------- Organize saved / cart items ---------- */
+export type OrganizeSort = "saved" | "priceAsc" | "priceDesc" | "availability";
+export type OrganizeStock = "all" | "in" | "low" | "out";
+export interface OrganizeOpts { sort: OrganizeSort; category?: string | undefined; stock: OrganizeStock }
+export interface OrganizeItem { price: number; stock: number; categoryId: string }
+/** Filters by category and stock status, then sorts; "saved" keeps the original order. Stable sort. */
+export function organizeItems<T extends OrganizeItem>(items: T[], o: OrganizeOpts, lowThreshold: number): T[] {
+  const rank: Record<StockStatus, number> = { in: 0, low: 1, out: 2 };
+  const out = items.filter((i) => (!o.category || i.categoryId === o.category) && (o.stock === "all" || stockStatus(i.stock, lowThreshold) === o.stock));
+  if (o.sort === "priceAsc") out.sort((a, b) => a.price - b.price);
+  else if (o.sort === "priceDesc") out.sort((a, b) => b.price - a.price);
+  else if (o.sort === "availability") out.sort((a, b) => rank[stockStatus(a.stock, lowThreshold)] - rank[stockStatus(b.stock, lowThreshold)]);
+  return out;
+}
+/** Reads organize options from URL search params, ignoring unknown values. */
+export interface OrganizeSearch { sort?: OrganizeSort | undefined; cat?: string | undefined; stock?: OrganizeStock | undefined }
+export function parseOrganizeSearch(s: Record<string, unknown>): OrganizeSearch {
+  const r: OrganizeSearch = {};
+  const sort = s["sort"], cat = s["cat"], stock = s["stock"];
+  if (sort === "priceAsc" || sort === "priceDesc" || sort === "availability") r.sort = sort;
+  if (typeof cat === "string" && cat) r.cat = cat;
+  if (stock === "in" || stock === "low" || stock === "out") r.stock = stock;
+  return r;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds, countNewItems } from "@/lib/selectors";
+import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds, countNewItems, organizeItems, parseOrganizeSearch } from "@/lib/selectors";
 import { formatPrice } from "@/lib/format";
 import { can, canSee } from "@/auth/rbac";
 import type { Markdown, Perk, Product, PromoCode } from "@/types";
@@ -125,5 +125,31 @@ describe("wishlist carry-over on sign-in", () => {
     const once = mergeWishlists(["a"], ["b"]);
     expect(mergeWishlists(once, ["b"])).toEqual(once);
     expect(countNewItems(once, ["b"])).toBe(0);
+  });
+});
+
+describe("organize wishlist / cart items", () => {
+  const items = [
+    { id: "a", price: 20, stock: 0, categoryId: "shoes" },
+    { id: "b", price: 5, stock: 50, categoryId: "balls" },
+    { id: "c", price: 10, stock: 2, categoryId: "shoes" },
+  ];
+  const ids = (o: Parameters<typeof organizeItems>[1]) => organizeItems(items, o, 5).map((i) => i.id);
+  it("sorts by price both ways and keeps saved order by default", () => {
+    expect(ids({ sort: "priceAsc", stock: "all" })).toEqual(["b", "c", "a"]);
+    expect(ids({ sort: "priceDesc", stock: "all" })).toEqual(["a", "c", "b"]);
+    expect(ids({ sort: "saved", stock: "all" })).toEqual(["a", "b", "c"]);
+  });
+  it("sorts in stock first, then low, then out", () => {
+    expect(ids({ sort: "availability", stock: "all" })).toEqual(["b", "c", "a"]);
+  });
+  it("filters by category and availability", () => {
+    expect(ids({ sort: "saved", category: "shoes", stock: "all" })).toEqual(["a", "c"]);
+    expect(ids({ sort: "saved", stock: "out" })).toEqual(["a"]);
+    expect(ids({ sort: "saved", category: "balls", stock: "low" })).toEqual([]);
+  });
+  it("ignores unknown URL values", () => {
+    expect(parseOrganizeSearch({ sort: "x", stock: "maybe", cat: "" })).toEqual({});
+    expect(parseOrganizeSearch({ sort: "priceAsc", stock: "in", cat: "shoes" })).toEqual({ sort: "priceAsc", stock: "in", cat: "shoes" });
   });
 });

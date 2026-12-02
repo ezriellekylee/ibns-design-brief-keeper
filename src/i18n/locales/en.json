@@ -579,5 +579,22 @@
   "save": "Save",
   "savedShort": "Saved",
   "carried": "We added {{count}} saved items to your wishlist"
+ },
+ "organize": {
+  "label": "Organize items",
+  "sort": "Sort by",
+  "category": "Category",
+  "availability": "Availability",
+  "allCategories": "All categories",
+  "allStock": "Any availability",
+  "reset": "Reset",
+  "showing": "Showing {{shown}} of {{total}}",
+  "noMatch": "No items match these filters.",
+  "sorts": {
+   "saved": "Default order",
+   "priceAsc": "Price: low to high",
+   "priceDesc": "Price: high to low",
+   "availability": "In stock first"
+  }
  }
 }

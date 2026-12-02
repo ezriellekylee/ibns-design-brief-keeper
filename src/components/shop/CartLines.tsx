@@ -2,14 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCart } from "@/store";
-import { useCartView, useLang } from "@/hooks/use-shop";
+import { useCartView, useLang, type CartRow } from "@/hooks/use-shop";
 import { Price } from "./Price";
 import { QtyStepper } from "./VariantPicker";
 
-export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
+export function CartLines({ onNavigate, rows: given }: { onNavigate?: () => void; rows?: CartRow[] | undefined }) {
   const { t } = useTranslation();
   const lang = useLang();
-  const { rows } = useCartView();
+  const view = useCartView();
+  const rows = given ?? view.rows;
   const { setQty, remove } = useCart();
   return (
     <ul className="divide-y divide-ink-200">

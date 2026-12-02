@@ -41,3 +41,4 @@ use the editor.
 - Use md:/lg: breakpoints, not sm: — the theme sets custom px breakpoints, and sm (rem) sorts after them, overriding lg.
 - Wishlist lives at /wishlist (not under /account) so guests can use it; store keyed per customer id or "guest", guest list merges in on signInCustomer. Why: brief allows guest shopping.
 - Wishlist analytics: emit project.wishlist_* via window.__lovableEvents?.track?.() inside src/lib/shop-actions.ts actions (catalog in .lovable/events.json). Why: one place fires for every entry point.
+- Wishlist/cart sort+filter: shared organizeItems/parseOrganizeSearch in selectors.ts, state in URL (sort, cat, stock) via validateSearch. Why: same rules on both pages, shareable/back-button friendly.

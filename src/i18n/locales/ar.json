@@ -579,5 +579,22 @@
   "save": "حفظ",
   "savedShort": "محفوظ",
   "carried": "أضفنا {{count}} من المنتجات المحفوظة إلى مفضلتك"
+ },
+ "organize": {
+  "label": "تنظيم المنتجات",
+  "sort": "ترتيب حسب",
+  "category": "الفئة",
+  "availability": "التوفر",
+  "allCategories": "كل الفئات",
+  "allStock": "أي توفر",
+  "reset": "إعادة ضبط",
+  "showing": "عرض {{shown}} من {{total}}",
+  "noMatch": "لا توجد منتجات تطابق هذه الفلاتر.",
+  "sorts": {
+   "saved": "الترتيب الافتراضي",
+   "priceAsc": "السعر: من الأقل للأعلى",
+   "priceDesc": "السعر: من الأعلى للأقل",
+   "availability": "المتوفر أولاً"
+  }
  }
 }
