@@ -231,3 +231,9 @@ export function parseOrganizeSearch(s: Record<string, unknown>): OrganizeSearch 
   if (stock === "in" || stock === "low" || stock === "out") r.stock = stock;
   return r;
 }
+/** Items a filter hid from a list, with their combined value, so totals can say what is still included. */
+export function hiddenItems<T extends { lineTotal: number }>(all: T[], shown: T[]): { count: number; subtotal: number } {
+  const visible = new Set(shown);
+  const hidden = all.filter((r) => !visible.has(r));
+  return { count: hidden.length, subtotal: roundOMR(hidden.reduce((s, r) => s + r.lineTotal, 0)) };
+}

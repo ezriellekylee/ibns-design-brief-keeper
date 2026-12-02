@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds, countNewItems, organizeItems, parseOrganizeSearch } from "@/lib/selectors";
+import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds, countNewItems, organizeItems, parseOrganizeSearch, hiddenItems } from "@/lib/selectors";
 import { formatPrice } from "@/lib/format";
 import { can, canSee } from "@/auth/rbac";
 import type { Markdown, Perk, Product, PromoCode } from "@/types";
@@ -125,6 +125,21 @@ describe("wishlist carry-over on sign-in", () => {
     const once = mergeWishlists(["a"], ["b"]);
     expect(mergeWishlists(once, ["b"])).toEqual(once);
     expect(countNewItems(once, ["b"])).toBe(0);
+  });
+});
+
+describe("hidden cart items", () => {
+  const rows = [
+    { id: "a", lineTotal: 5 },
+    { id: "b", lineTotal: 2.5 },
+    { id: "c", lineTotal: 1.25 },
+  ];
+  it("counts the items a filter hid and their value", () => {
+    const shown = rows.filter((r) => r.id !== "b");
+    expect(hiddenItems(rows, shown)).toEqual({ count: 1, subtotal: 2.5 });
+  });
+  it("is empty when nothing is hidden", () => {
+    expect(hiddenItems(rows, rows)).toEqual({ count: 0, subtotal: 0 });
   });
 });
 

@@ -24,7 +24,7 @@ export function PromoField() {
   );
 }
 
-export function Totals({ regionId, optionId }: { regionId?: string; optionId?: string }) {
+export function Totals({ regionId, optionId, hidden }: { regionId?: string; optionId?: string; hidden?: { count: number; subtotal: number } }) {
   const { t } = useTranslation();
   const { totals, promo, perk } = useCartView(regionId, optionId);
   const Row = ({ k, v, neg, strong }: { k: string; v: number; neg?: boolean; strong?: boolean }) => (
@@ -34,7 +34,15 @@ export function Totals({ regionId, optionId }: { regionId?: string; optionId?: s
   );
   return (
     <dl className="space-y-2" aria-live="polite">
-      <Row k={t("cart.subtotal")} v={totals.subtotal} />
+      {hidden && hidden.count > 0 && (
+        <div className="rounded-lg border border-ink-200 bg-ink-50 p-3">
+          <p className="text-sm font-semibold text-ink-900">{t("cart.fullSubtotal")}</p>
+          <Price amount={totals.subtotal} className="price-now" />
+          <p className="mt-1 text-sm text-ink-600">{t("cart.totalsIncludeHidden", { count: hidden.count })}</p>
+          <p className="flex justify-between gap-2 text-sm text-ink-600"><span>{t("cart.hiddenValue")}</span><Price amount={hidden.subtotal} /></p>
+        </div>
+      )}
+      <Row k={hidden && hidden.count > 0 ? t("cart.subtotalAll") : t("cart.subtotal")} v={totals.subtotal} />
       {promo && <Row k={`${t("cart.discount")} (${promo.code})`} v={totals.promoDiscount} neg />}
       {perk && (totals.loyaltyCredit > 0 ? <Row k={t("cart.loyaltyCredit")} v={totals.loyaltyCredit} neg /> : <div className="flex justify-between text-sm"><dt>{t("cart.loyaltyCredit")}</dt><dd className="text-brand-700">{perk.name.en === "Free shipping" ? t("loyalty.freeShipping") : ""}</dd></div>)}
       <Row k={t("cart.shipping")} v={totals.shippingFee} />
