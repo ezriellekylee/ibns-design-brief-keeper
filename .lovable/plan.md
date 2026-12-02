@@ -13,5 +13,5 @@ Product ratings and reviews already exist on product pages, so they are not part
 ## Technical details
 - Wishlist: new persisted Zustand store `src/store/wishlist.ts` (skipHydration, rehydrated in `__root` like other stores; keyed per session user with guest merge on sign-in in `shop-actions`). `WishlistButton` component used in `ProductCard`, `PromoPair`, product page. Route `src/routes/_shop/account/wishlist.tsx`; check the account layout lets guests view this one child.
 - Wishlist rules (toggle, no duplicates, merge on sign-in, drop products no longer in catalogue) as pure helpers in `selectors.ts` with tests in `src/test`.
-- UI in `src/components/shop/advisor/`; all strings in ar/en locale files; prices via `<Price>`.
+- All strings in ar/en locale files; prices via `<Price>`.
 - Check in browser: save/remove from home and listings, wishlist page after reload, Arabic + English.
