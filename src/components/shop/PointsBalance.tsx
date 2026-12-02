@@ -41,10 +41,10 @@ export function PointsBalance({ variant = "inline", earnOn }: { variant?: "inlin
     <div className="space-y-1">
       {balance}
       {earnOn != null && earn > 0 && (
-        <p className="flex items-center gap-1.5 text-sm text-brand-800">
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-brand-800">
           <Award className="size-4 shrink-0" aria-hidden />
           <span>{t("points.earnOnItem", { points: formatNumber(earn, lang) })}</span>
-          {!member && <Link to={c ? "/account/loyalty" : "/account/sign-in"} className="font-semibold underline">{t("points.joinToEarn")}</Link>}
+          {!member && <Link to={c ? "/account/loyalty" : "/account/sign-in"} className="basis-full ps-5.5 font-semibold underline">{t("points.joinToEarn")}</Link>}
         </p>
       )}
     </div>
