@@ -1,0 +1,32 @@
+import { create } from "zustand";
+import type { OrderLine } from "@/types";
+import { opts, persist } from "./persist";
+
+export type CartLine = Omit<OrderLine, "unitPrice">;
+interface CartState {
+  lines: CartLine[]; promoCode: string | null; perkId: string | null; miniOpen: boolean;
+  add: (productId: string, variantId: string, qty: number, max: number) => void;
+  setQty: (variantId: string, qty: number, max: number) => void;
+  remove: (variantId: string) => void;
+  setPromo: (c: string | null) => void; setPerk: (id: string | null) => void;
+  setMiniOpen: (o: boolean) => void;
+  clear: () => void;
+}
+export const useCart = create<CartState>()(
+  persist(
+    (set) => ({
+      lines: [], promoCode: null, perkId: null, miniOpen: false,
+      add: (productId, variantId, qty, max) => set((s) => {
+        const ex = s.lines.find((l) => l.variantId === variantId);
+        const lines = ex ? s.lines.map((l) => (l.variantId === variantId ? { ...l, qty: Math.min(max, l.qty + qty) } : l)) : [...s.lines, { productId, variantId, qty: Math.min(max, qty) }];
+        return { lines };
+      }),
+      setQty: (variantId, qty, max) => set((s) => ({ lines: s.lines.map((l) => (l.variantId === variantId ? { ...l, qty: Math.max(1, Math.min(max, qty)) } : l)) })),
+      remove: (variantId) => set((s) => ({ lines: s.lines.filter((l) => l.variantId !== variantId) })),
+      setPromo: (promoCode) => set({ promoCode }), setPerk: (perkId) => set({ perkId }),
+      setMiniOpen: (miniOpen) => set({ miniOpen }),
+      clear: () => set({ lines: [], promoCode: null, perkId: null }),
+    }),
+    opts("cart", { partialize: (s) => ({ lines: s.lines, promoCode: s.promoCode, perkId: s.perkId }) as CartState }),
+  ),
+);

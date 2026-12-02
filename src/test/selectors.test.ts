@@ -1,0 +1,98 @@
+import { describe, expect, it } from "vitest";
+import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus } from "@/lib/selectors";
+import { formatPrice } from "@/lib/format";
+import { can, canSee } from "@/auth/rbac";
+import type { Markdown, Perk, Product, PromoCode } from "@/types";
+
+const now = new Date("2026-12-02T12:00:00Z").getTime();
+const prod = (o: Partial<Product>): Product => ({ id: "a", slug: "a", name: { ar: "", en: "" }, description: { ar: "", en: "" }, categoryId: "c1", tags: [], images: [], price: 10, variants: [], createdAt: "2026-01-01T00:00:00Z", unitsSold: 0, ratingAvg: 0, ratingCount: 0, ...o });
+
+describe("money format", () => {
+  it("is OMR first with 3 decimals in both languages", () => {
+    expect(formatPrice(12.5, "ar")).toBe("OMR 12.500");
+    expect(formatPrice(1250, "en")).toBe("OMR 1,250.000");
+  });
+});
+
+describe("checkout maths", () => {
+  const promo: PromoCode = { code: "P", type: "percent", value: 10, startsAt: "2026-01-01T00:00:00Z", endsAt: "2027-01-01T00:00:00Z", active: true };
+  const perk: Perk = { id: "k", name: { ar: "", en: "" }, costPoints: 100, value: { kind: "amount", amount: 1 } };
+  it("applies promo, then perk, then shipping, then tax", () => {
+    const r = computeTotals({ subtotal: 20, promo, perk, shippingFee: 1.5, taxRatePercent: 5 });
+    expect(r.promoDiscount).toBe(2);
+    expect(r.loyaltyCredit).toBe(1);
+    expect(r.tax).toBe(0.85);
+    expect(r.total).toBe(19.35);
+  });
+  it("free-shipping perk sets shipping to 0 and total never goes below 0", () => {
+    const fs: Perk = { ...perk, value: { kind: "freeShipping" } };
+    expect(computeTotals({ subtotal: 5, perk: fs, shippingFee: 2, taxRatePercent: 0 }).shippingFee).toBe(0);
+    const big: PromoCode = { ...promo, type: "fixed", value: 50 };
+    expect(computeTotals({ subtotal: 5, promo: big, shippingFee: 0, taxRatePercent: 0 }).total).toBe(0);
+  });
+  it("points earned are total × rate, rounded down", () => {
+    expect(pointsEarned(19.99, 1)).toBe(19);
+  });
+});
+
+describe("promo codes", () => {
+  const promos: PromoCode[] = [
+    { code: "SAVE2", type: "fixed", value: 2, minSubtotal: 15, startsAt: "2026-01-01T00:00:00Z", endsAt: "2027-01-01T00:00:00Z", active: true },
+    { code: "OLD5", type: "percent", value: 5, startsAt: "2025-01-01T00:00:00Z", endsAt: "2025-12-31T00:00:00Z", active: true },
+  ];
+  it("rejects expired, unknown and under-minimum codes", () => {
+    expect(validatePromo("old5", 50, promos, now)).toEqual({ ok: false, error: "expired" });
+    expect(validatePromo("NOPE", 50, promos, now)).toEqual({ ok: false, error: "notFound" });
+    expect(validatePromo("SAVE2", 10, promos, now)).toEqual({ ok: false, error: "minSubtotal" });
+    expect(validatePromo("save2", 20, promos, now).ok).toBe(true);
+  });
+});
+
+describe("merchandising", () => {
+  const md: Markdown = { id: "m", name: { ar: "", en: "" }, percentOff: 20, productIds: ["a"], categoryIds: [], startsAt: "2026-11-01T00:00:00Z", endsAt: "2027-01-01T00:00:00Z", createdBy: "s" };
+  it("active markdown lowers the price; scheduled does not", () => {
+    expect(salePrice(prod({ price: 14.5 }), [md], now)).toBe(11.6);
+    const sched = { ...md, startsAt: "2027-02-01T00:00:00Z", endsAt: "2027-03-01T00:00:00Z" };
+    expect(markdownStatus(sched, now)).toBe("scheduled");
+    expect(salePrice(prod({ price: 14.5 }), [sched], now)).toBe(14.5);
+  });
+  it("ranks best sellers by units, then rating, then rating count", () => {
+    const r = bestSellers([prod({ id: "x", unitsSold: 5, ratingAvg: 4 }), prod({ id: "y", unitsSold: 5, ratingAvg: 4.5 }), prod({ id: "z", unitsSold: 9 })]);
+    expect(r.map((p) => p.id)).toEqual(["z", "y", "x"]);
+  });
+  it("stock status uses the low-stock threshold", () => {
+    expect(stockStatus(0, 5)).toBe("out");
+    expect(stockStatus(5, 5)).toBe("low");
+    expect(stockStatus(6, 5)).toBe("in");
+  });
+  it("flags spam with links or repeated characters", () => {
+    expect(isSpam("visit http://x.y")).toBe(true);
+    expect(isSpam("sooooo good")).toBe(true);
+    expect(isSpam("Great shoes")).toBe(false);
+  });
+});
+
+describe("loyalty redemption", () => {
+  const perk: Perk = { id: "k", name: { ar: "", en: "" }, costPoints: 150, value: { kind: "freeShipping" } };
+  it("only members with enough points can redeem", () => {
+    expect(canRedeem("registered", 999, perk)).toEqual({ ok: false, error: "notMember" });
+    expect(canRedeem("loyalty", 100, perk)).toEqual({ ok: false, error: "insufficient" });
+    expect(canRedeem("loyalty", 150, perk)).toEqual({ ok: true });
+  });
+});
+
+describe("staff permissions", () => {
+  it("matches the RBAC matrix", () => {
+    expect(canSee("merchandising", "paymentTaxSecurity")).toBe(false);
+    expect(can("merchandising", "productsStock", "editDescriptionsTags")).toBe(true);
+    expect(can("merchandising", "productsStock", "editStockPrice")).toBe(false);
+    expect(can("fulfillment", "ordersShipping", "updateStatus")).toBe(true);
+    expect(can("fulfillment", "ordersShipping", "refund")).toBe(false);
+    expect(can("support", "ordersShipping", "refund")).toBe(true);
+    expect(can("support", "loyaltyRules", "adjustPoints")).toBe(true);
+    expect(can("support", "loyaltyRules", "editRules")).toBe(false);
+    expect(can("support", "promotions", "create")).toBe(false);
+    expect(canSee("fulfillment", "reviewsModeration")).toBe(false);
+    expect(can("superAdmin", "staff", "edit")).toBe(true);
+  });
+});

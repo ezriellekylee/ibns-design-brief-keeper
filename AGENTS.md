@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- design.md (root) is the product spec; read the relevant §A.x before any change.
+- No backend: all data from src/data seeds into Zustand stores (src/store) persisted with `skipHydration`; stores rehydrate in __root useEffect so SSR and first client render match.
+- Routing uses TanStack Router (platform-fixed) instead of the React Router named in the spec; URLs match §A.6.
+- Storefront pages live under the pathless `_shop` layout; admin under `admin` layout; `/admin/sign-in` is `admin_.sign-in.tsx` so it skips the admin shell.
+- All derived values (sale price, New, ranking, cart totals) come from src/lib/selectors.ts so storefront and admin agree; covered by tests in src/test.
+- Staff permissions only via `can`/`canSee` in src/auth/rbac.ts.
+- Every visible string goes through i18n (src/i18n/locales/{ar,en}.json); money only via <Price>/formatPrice.

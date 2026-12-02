@@ -571,3 +571,533 @@ if (import.meta.env.PROD && !inIframe) {
 <meta name="apple-mobile-web-app-title" content="IBN.S" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png" />
 <title>IBN.S</title>
+
+A.6 Information architecture & routes
+Route
+Page
+Who
+/
+Home: the 8 Merchandising & Dynamic Storefront Sections (A.7.2), in the order listed there
+Everyone
+/category/:slug
+Category product listing with filters & sort
+Everyone
+/search?q=
+Search results with filters & sort
+Everyone
+/collections/sale · /collections/new · /collections/best-sellers
+"View all" pages for Sale & Discount Deals, New Arrivals, Best-Selling Items
+Everyone
+/product/:slug
+Product page
+Everyone
+/cart
+Shopping cart
+Everyone
+/checkout
+Secure checkout (guest or account)
+Everyone
+/order/:number
+Order confirmation + status timeline
+The buyer
+/account/sign-in · /account/register
+Mock sign-in / registration (+ demo account buttons)
+Guests
+/account · /account/orders · /account/orders/:number · /account/addresses · /account/reviews · /account/loyalty
+Customer account area
+Registered Customer, Loyalty Member
+/help/shipping · /help/returns · /help/faq · /help/contact
+Support & Policies pages
+Everyone
+/offline
+Offline fallback message
+Everyone
+/admin/sign-in
+Staff sign-in with demo role picker
+Staff
+/admin
+Role-aware dashboard
+All staff roles
+/admin/settings
+Payment, Tax & Security Settings (incl. shipping & tax rules)
+See A.9
+/admin/staff
+Staff & permissions
+See A.9
+/admin/promotions
+Promotions & Sale Deals Engine (markdowns + promo codes)
+See A.9
+/admin/loyalty
+Loyalty Tiers & Point Rules + Loyalty & Rewards Ledger
+See A.9
+/admin/products · /admin/products/new · /admin/products/:id
+Product Catalog & Stock Counts
+See A.9
+/admin/orders · /admin/orders/:number
+Order Packing & Shipping Status (+ shipping labels, cancel/refund)
+See A.9
+/admin/reviews
+Customer Reviews Moderation
+See A.9
+/admin/analytics
+Sales & Ranking Analytics
+See A.9
+/admin/personalization
+Personalization & Session Tracking
+See A.9
+/admin/support
+Support inbox: live chat & support inquiries
+See A.9
+*
+404 page (bilingual, link home)
+Everyone
+
+Storefront and admin are separate layouts. The admin never shows the storefront header or footer, and the storefront never links to the admin except a small "Staff sign-in" link in the footer legal line.
+A.7 Storefront: what shoppers see
+A.7.1 Core Storefront Infrastructure (source text verbatim → UI to build)
+#
+Source requirement (verbatim)
+Build
+1
+Navigation & Search: "Provide a top menu bar, category dropdowns, and a predictive search bar with filters so shoppers can locate items fast."
+Top menu bar and category dropdowns per A.4.1. Predictive search: after 2 characters (debounced 150 ms), open a suggestions panel with up to 5 matching products (thumbnail, name, price) and up to 3 matching categories. Matches Arabic and English names. Keyboard: ↑ ↓ to move, Enter to open, Esc to close. "See all results" goes to /search?q=. Filters on results/category pages: category, price range, size, colour, availability (in stock), on sale, rating. Sort: relevance, newest, best-selling, price ↑, price ↓, rating. Active filters appear as removable chips with a "Clear all" button.
+2
+Product Catalog & Pages: "Display product listings with high-resolution images, descriptions, variant selectors, stock status, and clear pricing."
+Product card: image (1:1, lazy-loaded) · badges top-start (Sale %, New, rank #) · name (2-line clamp) · stars + count · price (sale price in brand-700 + struck-through original in ink-500) · stock chip when low/out · quick-add (desktop: on hover; mobile/tablet: always-visible icon button; opens a variant picker sheet when variants exist). Product page: high-resolution gallery (thumbnails, hover zoom on desktop, swipe + tap-to-fullscreen on mobile) · name · rating summary · price block · variant selectors (size buttons, colour swatches; unavailable variants disabled and struck through) · stock status for the selected variant (In stock / Low stock ≤ lowStockThreshold / Out of stock, which disables Add to cart) · quantity stepper · Add to cart · description · Customer Reviews · Recommended For You · Recently Viewed.
+3
+Shopping Cart: "Allow shoppers to add or update items, apply promo codes or loyalty points, and view real-time totals before checkout."
+Mini-cart drawer and /cart page: line items (image, name, variant, unit price, quantity stepper, remove), stock-limited quantity. Promo code field validated against mock promo codes (success and error messages). Loyalty points box follows RBAC (A.9): Loyalty Member can apply points/perks; Registered Customer sees balance only; Guest sees loyalty.signInPrompt. Real-time totals update instantly: subtotal, promo discount, loyalty credit, shipping (estimate), tax, total.
+4
+Secure Checkout: "Enable guest or account checkout with shipping options, tax calculations, and encrypted payment gateways."
+Entry choice: Guest checkout or Sign in. Steps: Contact → Shipping address → Shipping option → Payment → Review & place order. Signed-in customers get saved details pre-filled. Shipping options from the Shipping & Tax settings (SAMPLE options), with fees by region. Tax calculated from the configured rate and shown as its own line. Payment (simulated, UI only): choose Card (number, expiry and CVC fields with masking and format validation; never stored or logged) or Digital wallet (a single generic button). Lock icon + checkout.secure label. "Place order" shows a 1.5 s processing state, then creates a mock order and goes to /order/:number. Loyalty Rewards widget appears in the order summary (A.7.2 #8).
+5
+Support & Policies: "Link clearly to shipping info, return/refund policies, FAQs, and live chat or contact support."
+Footer group + mobile drawer links to /help/shipping, /help/returns, /help/faq, /help/contact. Policy and FAQ pages use clearly marked placeholder text in both languages ("Placeholder: replace with IBN.S policy"), with the FAQ as an accordion. Contact page shows STORE.support details and a contact form (simulated send + success toast). Live chat: floating button opens a chat panel (bottom sheet on mobile, 380 px panel on tablet/desktop) with a simulated agent reply; messages appear in the admin Support inbox (A.8).
+
+A.7.2 Merchandising & Dynamic Storefront Sections
+Build each section as a reusable component. Show them on Home in this order. Each has its title from sections.*, a slanted gradient accent bar, and a "View all" link where a collection page exists. Columns 2 and 3 are the source text, verbatim.
+#
+Section
+Core Action Command (verbatim)
+Short UI / Spec Label (verbatim)
+Build (logic on mock data)
+Also appears on
+1
+Featured Categories
+Display visual category cards with direct navigation links to guide shoppers into primary product collections and speed up browsing.
+Show top product categories with images and quick-filter links.
+Categories where featured = true, sorted by order. Card = image + name (gradient overlay at the bottom edge for legibility) + 2–3 quick-filter chips (e.g. "On sale", "New", which link to /category/:slug?…).
+Category dropdowns
+2
+Sale & Discount Deals
+Display active discounted products with crossed-out original prices, sale prices, and percentage-off badges to drive conversions and clear inventory.
+Show active markdowns and promo deals with clear savings badges.
+Products with an active markdown (now between startsAt and endsAt) from the Promotions store. Show original price struck through, sale price, and badge-sale with "% off".
+/collections/sale
+3
+Best-Selling Items
+Auto-populate and rank top-performing products by sales volume and customer ratings to build social proof and guide buyer decisions.
+Display top-selling products ranked by order volume and reviews.
+Sort by unitsSold desc, then ratingAvg desc, then ratingCount desc. Show badge-rank (#1, #2…) on the first 10.
+/collections/best-sellers
+4
+New Arrivals
+Auto-populate and display the latest added products in reverse chronological order to highlight fresh inventory and encourage repeat visits.
+Show newest products sorted by release date with "New" badges.
+Sort by createdAt desc. Products created within newArrivalWindowDays get badge-new automatically, and a product added in Admin appears here immediately.
+/collections/new
+5
+Recommended For You
+Suggest complementary or related products based on browsing behavior and cart items to increase average order value.
+Display personalized product pairings based on user activity.
+Score products sharing category/tags with Recently Viewed items and cart items; exclude items already in the cart and the current product; fall back to Best-Selling when there is no activity. Signed-in users use their account history.
+Product page, Cart page
+6
+Recently Viewed
+Track and display a personalized list of products the shopper previously clicked to simplify comparison and recover abandoned browsing sessions.
+Show session-based product history for quick return access.
+Every product-page visit is logged. Guest: stored in a first-party cookie ibns_rv (product IDs, max recentlyViewedMax). Registered/Loyalty: stored on the account (synced; guest cookie history merges into the account at sign-in). Hide the section when the history is empty. Include a "Clear history" link.
+Product page
+7
+Customer Reviews
+Showcase verified buyer ratings, photo reviews, and testimonials to build brand trust and reduce purchase hesitation.
+Highlight verified customer reviews and star ratings.
+Home: reviews with status = approved and featured = true (Merchandising Manager features them). Card = stars, text, photo thumbnails (open a lightbox), name, badge-verified. Product page: rating summary (average + 5→1 distribution bars) + all approved reviews, filter by star / with photos.
+Product page
+8
+Loyalty Rewards
+Display the shopper's current points balance, tier status, and redeemable perks to encourage repeat purchases and boost customer retention.
+Show member points balance, reward tiers, and quick-redeem perks.
+Loyalty Member: points balance, current tier + progress bar to the next tier, perk cards with Quick redeem (adds the perk to the cart/checkout). Registered Customer: points balance only (redeem controls hidden, loyalty.viewOnly note). Guest: no loyalty data; show loyalty.signInPrompt with a Sign-in button.
+Cart, Checkout summary, /account/loyalty
+
+Imagery: use royalty-free placeholder photos of generic sports products with no visible third-party brand logos, or brand-tinted SVG placeholders. Keep all image URLs in src/data/ so the owner can replace them with IBN.S's real product photos. Do not use real brand names in product names.
+A.8 Backend modules → admin back-office (simulated, UI only)
+The backend from the source is built as admin screens backed by the same client stores the storefront reads, so changes made in the admin are visible on the storefront in the same browser (e.g. scheduling a markdown fills Sale & Discount Deals; adding a product fills New Arrivals; approving a review shows it on the product page). Every automated behaviour is simulated in the front end.
+A.8.1 Core Operations & Fulfillment
+Source module (verbatim)
+Admin UI to build
+Order & Inventory Management: "Sync real-time stock counts across all listings, automatically tag newly uploaded items for the New Arrivals feed, and update order statuses from packed to delivered."
+Products (/admin/products): table with image, name (AR/EN), category, tags, price, total stock, per-variant stock, status chips (In/Low/Out, New). Stock edits apply instantly to every storefront listing, and placing a mock order decrements stock. "Add product" form (bilingual name/description, category, tags, price, variants with stock, images by URL) sets createdAt = now, so the item is auto-tagged New. Orders (/admin/orders): status board/table with filters; status flow Placed → Packed → Shipped → Delivered, plus Cancelled and Refunded; each change is appended to the order timeline the customer sees.
+Payment Gateway & Security: "Process cards and digital wallets securely via encrypted connections (HTTPS/SSL), handle discount code deductions, and apply redeemed loyalty credits at checkout."
+Settings → Payments & Security (/admin/settings): toggles for Card and Digital wallet (controls what checkout shows), an "HTTPS/SSL: Enforced" status indicator, and SAMPLE security toggles (staff session timeout, require 2-step verification for staff), all clearly labelled as simulated. Checkout applies promo-code deductions and redeemed loyalty credits as separate lines (A.7.1 #3–4).
+Shipping & Tax Engine: "Calculate regional delivery fees, apply tax rules, generate shipping labels, and send automated tracking updates to customers."
+Settings → Shipping & Tax: editable table of SAMPLE regions → delivery fee; SAMPLE shipping options; tax rate % (feeds checkout). Order detail: "Generate shipping label" opens a printable label view (order no., recipient, address, items count, a tracking number, a barcode-style placeholder) and assigns a tracking number. Status changes create an automated tracking update entry (shown in the customer's order timeline + a toast "Tracking update sent to customer").
+
+A.8.2 Merchandising, Analytics & Automation
+Source module (verbatim)
+Admin UI to build
+Promotions & Discount Engine: "Schedule price markdowns, configure percentage-off badges, and push active deals automatically to the Sale & Discount Deals section."
+/admin/promotions: Markdowns list (name AR/EN, scope = products and/or categories, % off, start/end date-time, status Scheduled/Active/Ended computed from dates) with a create/schedule form and a live preview of the product card with its badge. Active markdowns automatically drive section #2. Promo codes tab: code, type (% or fixed), value, minimum subtotal, active dates.
+Sales & Ranking Analytics: "Track real-time order volume and product velocity to dynamically rank and populate the Best-Selling Items feed."
+/admin/analytics: KPI tiles (orders, units sold, revenue, average order value) for a date-range selector; order-volume line chart; product velocity table (units/day) and the live Best-Selling ranking exactly as section #3 computes it. Charts use brand colours only.
+Personalization & Session Tracking: "Log user click history and cart behavior to power the Recently Viewed list and drive automated cross-sell suggestions in Recommended For You."
+/admin/personalization: event log (product views and add-to-cart events from the activity store: time, user or "Guest", product, event) and a "Recommendation preview" where you pick a customer and see the Recommended For You output for them.
+Review Moderation & Syndication: "Collect post-purchase review requests, verify buyer status, filter spam, and publish approved ratings to the Customer Reviews section."
+/admin/reviews: queue tabs Pending · Approved · Hidden · Spam-flagged. Each row shows rating, text, photos, customer, product, Verified buyer check (true only if the customer has a delivered order containing the product), and an automatic spam flag (simple rule: links, repeated characters, or a blocked-word list). Actions per RBAC: Approve, Hide, Feature (featured reviews show on Home). A "Review requests" tab lists automated post-purchase prompts sent when orders became Delivered.
+Loyalty & Rewards Ledger: "Calculate earned points per order, manage VIP tier rules, track point balances, and validate perk redemptions in real time."
+/admin/loyalty: Rules (points per OMR 1.000 spent, SAMPLE), Tiers (name AR/EN, minimum points, perks; SAMPLE tiers), Perks (name, points cost, value: amount off / % off / free shipping), Ledger (every earn/redeem/adjust entry with customer, points, order, staff member, note) and Customer points: search a customer, see the balance, make a manual adjustment with a required reason. Redemption validation: a perk can't be redeemed above the customer's balance or by non-members.
+
+A.8.3 Other admin screens required by the user roles
+Staff & permissions (/admin/staff): staff list (mock) with role assignment and a read-only view of the RBAC matrix (A.9.2). From the Super Admin role description: "staff permissions".
+Support inbox (/admin/support): live-chat conversations and contact-form inquiries (from A.7.1 #5) with a reply box (simulated), status Open/Resolved. From the Support agent role description: "answers live chat or support inquiries".
+Dashboard (/admin): role-aware summary cards linking only to modules the role can access.
+A.9 Users, permissions & RBAC
+A.9.1 Users (source text verbatim)
+1. Customer-Facing Users (Shoppers)
+Guest Visitors: "First-time or casual browsers who view Featured Categories, Best-Selling Items, and Sale Deals, rely on session-based Recently Viewed history, and check out without creating an account."
+Registered Customers: "Repeat shoppers with saved addresses and order history who receive personalized Recommended For You suggestions and can submit verified Customer Reviews."
+Loyalty Program Members: "High-retention buyers enrolled in your rewards system who log in to track their points balance, unlock VIP tiers, and redeem perks at checkout."
+2. Internal & Administrative Users (Business Operations)
+Super Admin / Store Owner: "Has full system access to configure payment gateways, shipping and tax rules, security settings, and staff permissions."
+Merchandising & Marketing Manager: "Schedules active markdowns in the Promotions Engine, curates Featured Categories, sets Loyalty Rewards tier rules, and monitors sales ranking analytics."
+Inventory & Fulfillment Staff: "Uploads new products (triggering New Arrivals), monitors real-time stock counts, packs orders, and updates shipping and tracking statuses."
+Customer Support & Moderation Agent: "Handles refund requests, answers live chat or support inquiries, manually adjusts customer loyalty points when needed, and moderates incoming Customer Reviews."
+A.9.2 RBAC matrix (source verbatim; enforce exactly)
+Customer-Facing Roles
+Feature / System Area
+Guest Visitor
+Registered Customer
+Loyalty Member
+Browse Catalog & Dynamic Feeds
+Full Access
+Full Access
+Full Access
+Session-Based Recently Viewed
+Active (Cookies)
+Synced to Account
+Synced to Account
+Checkout & Promo Codes
+Guest Checkout
+Saved Details
+Saved Details
+Write Verified Reviews
+No Access
+Post-Purchase Only
+Post-Purchase Only
+Earn & Redeem Loyalty Points
+No Access
+View Balance Only
+Full Earn & Redeem
+
+Internal & Administrative Roles
+Backend Module
+Super Admin
+Merchandising Manager
+Inventory & Fulfillment
+Support & Moderation
+Payment, Tax & Security Settings
+Full Control
+No Access
+No Access
+No Access
+Promotions & Sale Deals Engine
+Full Control
+Create & Schedule
+View Only
+View Only
+Loyalty Tiers & Point Rules
+Full Control
+Edit Rules & Tiers
+No Access
+Adjust User Points
+Product Catalog & Stock Counts
+Full Control
+Edit Descriptions/Tags
+Full Control
+View Only
+Order Packing & Shipping Status
+Full Control
+View Only
+Update Status
+View & Cancel/Refund
+Customer Reviews Moderation
+Full Control
+Feature Top Reviews
+No Access
+Approve & Hide
+
+Screens that are not rows in the matrix. Access is taken from the role descriptions in A.9.1; any role not named there gets no access. The owner may change this.
+Screen
+Super Admin
+Merchandising Manager
+Inventory & Fulfillment
+Support & Moderation
+Sales & Ranking Analytics
+Full ("full system access")
+View ("monitors sales ranking analytics")
+No Access
+No Access
+Featured Categories curation (in Products → Categories tab)
+Full
+Edit ("curates Featured Categories")
+No Access
+No Access
+Personalization & Session Tracking
+Full ("full system access")
+No Access
+No Access
+No Access
+Staff & permissions
+Full ("staff permissions")
+No Access
+No Access
+No Access
+Support inbox (live chat & inquiries)
+Full ("full system access")
+No Access
+No Access
+Full ("answers live chat or support inquiries")
+
+A.9.3 RBAC as code (single source for guards, menus and buttons)
+// src/auth/rbac.ts
+export type CustomerRole = "guest" | "registered" | "loyalty";
+export type StaffRole = "superAdmin" | "merchandising" | "fulfillment" | "support";
+
+export const CUSTOMER_RBAC = {
+  browseCatalogAndFeeds: { guest: "full",          registered: "full",             loyalty: "full" },
+  recentlyViewed:        { guest: "cookies",       registered: "syncedToAccount",  loyalty: "syncedToAccount" },
+  checkoutAndPromo:      { guest: "guestCheckout", registered: "savedDetails",     loyalty: "savedDetails" },
+  writeVerifiedReviews:  { guest: "none",          registered: "postPurchaseOnly", loyalty: "postPurchaseOnly" },
+  loyaltyPoints:         { guest: "none",          registered: "viewBalanceOnly",  loyalty: "fullEarnAndRedeem" },
+} as const satisfies Record<string, Record<CustomerRole, string>>;
+
+export const STAFF_RBAC = {
+  paymentTaxSecurity:  { superAdmin: "fullControl", merchandising: "none",                 fulfillment: "none",        support: "none" },
+  promotions:          { superAdmin: "fullControl", merchandising: "createAndSchedule",    fulfillment: "viewOnly",    support: "viewOnly" },
+  loyaltyRules:        { superAdmin: "fullControl", merchandising: "editRulesAndTiers",    fulfillment: "none",        support: "adjustUserPoints" },
+  productsStock:       { superAdmin: "fullControl", merchandising: "editDescriptionsTags", fulfillment: "fullControl", support: "viewOnly" },
+  ordersShipping:      { superAdmin: "fullControl", merchandising: "viewOnly",             fulfillment: "updateStatus",support: "viewAndCancelRefund" },
+  reviewsModeration:   { superAdmin: "fullControl", merchandising: "featureTopReviews",    fulfillment: "none",        support: "approveAndHide" },
+  // Not matrix rows — from role descriptions (A.9.2, last table)
+  analytics:           { superAdmin: "fullControl", merchandising: "viewOnly",             fulfillment: "none",        support: "none" },
+  featuredCategories:  { superAdmin: "fullControl", merchandising: "edit",                 fulfillment: "none",        support: "none" },
+  personalization:     { superAdmin: "fullControl", merchandising: "none",                 fulfillment: "none",        support: "none" },
+  staff:               { superAdmin: "fullControl", merchandising: "none",                 fulfillment: "none",        support: "none" },
+  supportInbox:        { superAdmin: "fullControl", merchandising: "none",                 fulfillment: "none",        support: "fullControl" },
+} as const satisfies Record<string, Record<StaffRole, string>>;
+
+type Module = keyof typeof STAFF_RBAC;
+
+/** Which access levels allow which action. Anything not listed is denied. */
+const ACTIONS: Record<Module, Record<string, readonly string[]>> = {
+  paymentTaxSecurity: { view: ["fullControl"], edit: ["fullControl"] },
+  promotions:         { view: ["fullControl", "createAndSchedule", "viewOnly"], create: ["fullControl", "createAndSchedule"], schedule: ["fullControl", "createAndSchedule"], delete: ["fullControl"] },
+  loyaltyRules:       { viewRules: ["fullControl", "editRulesAndTiers"], editRules: ["fullControl", "editRulesAndTiers"], viewCustomerPoints: ["fullControl", "adjustUserPoints"], adjustPoints: ["fullControl", "adjustUserPoints"], viewLedger: ["fullControl", "editRulesAndTiers", "adjustUserPoints"] },
+  productsStock:      { view: ["fullControl", "editDescriptionsTags", "viewOnly"], editDescriptionsTags: ["fullControl", "editDescriptionsTags"], editStockPrice: ["fullControl"], create: ["fullControl"], delete: ["fullControl"] },
+  ordersShipping:     { view: ["fullControl", "viewOnly", "updateStatus", "viewAndCancelRefund"], updateStatus: ["fullControl", "updateStatus"], generateLabel: ["fullControl", "updateStatus"], cancel: ["fullControl", "viewAndCancelRefund"], refund: ["fullControl", "viewAndCancelRefund"] },
+  reviewsModeration:  { view: ["fullControl", "featureTopReviews", "approveAndHide"], feature: ["fullControl", "featureTopReviews"], approve: ["fullControl", "approveAndHide"], hide: ["fullControl", "approveAndHide"] },
+  analytics:          { view: ["fullControl", "viewOnly"] },
+  featuredCategories: { view: ["fullControl", "edit"], edit: ["fullControl", "edit"] },
+  personalization:    { view: ["fullControl"] },
+  staff:              { view: ["fullControl"], edit: ["fullControl"] },
+  supportInbox:       { view: ["fullControl"], reply: ["fullControl"] },
+};
+
+export function can(role: StaffRole, module: Module, action: string): boolean {
+  const level = STAFF_RBAC[module][role];
+  return level !== "none" && (ACTIONS[module][action]?.includes(level) ?? false);
+}
+export function canSee(role: StaffRole, module: Module): boolean {
+  return STAFF_RBAC[module][role] !== "none";
+}
+Enforcement rules
+Admin sidebar, dashboard cards and routes show only modules where canSee is true. A direct URL to a "No Access" module shows a bilingual 403 screen with a link back to the dashboard.
+Inside a module, buttons/fields for disallowed actions are hidden. "View Only" screens show a admin.readOnly badge in the page header, with all inputs read-only.
+Merchandising Manager on Products: may edit only descriptions (AR/EN) and tags; price, stock, variants, create and delete are hidden.
+Support agent on Loyalty: sees only Customer points (+ ledger) with Adjust; rule/tier/perk editors are hidden.
+Customer side: guests never see points; "Write a review" appears only for a signed-in customer on a product from one of their delivered orders, and the review is saved as pending with verifiedBuyer: true; Registered Customers see their points balance but every earn/redeem control is hidden.
+A.9.4 Demo sign-in (no real authentication)
+Storefront /account/sign-in: email + password form (any input "works", simulated) plus two buttons, "Demo: Registered Customer" and "Demo: Loyalty Member", which sign in as the matching mock customer. Everyone starts as Guest. Register form creates a Registered Customer in the local store.
+Admin /admin/sign-in: four buttons, one per staff role, labelled with the translated role names. The admin top bar shows the current role and has a "Switch role" control and Sign out.
+Session is stored in localStorage. Label both screens "Demo mode: no real accounts".
+A.10 Shopper user journey (acceptance test; source steps verbatim)
+The finished app must let a tester complete this whole journey in the UI, in Arabic and English, on all three layouts:
+Step
+Source (verbatim)
+What must happen in the UI
+1
+Discovery & Landing: "A shopper lands on the storefront and scans Featured Categories or Best-Selling Items to find trusted, popular products."
+Home loads in Arabic RTL; Featured Categories and Best-Selling Items are visible and link correctly.
+2
+Comparison & Retargeting: "As they click into items, the backend logs their activity to populate Recently Viewed and surface Recommended For You pairings."
+Opening products logs view events (visible in admin Personalization); Recently Viewed and Recommended For You update immediately.
+3
+Deal Conversion: "They spot a markdown badge in Sale & Discount Deals, verify quality via Customer Reviews, and add items to the cart."
+A product with a % off badge in Sale & Discount Deals → product page with reviews → Add to cart updates the cart count and mini-cart.
+4
+Account & Loyalty Check: "At checkout, they sign in as a Loyalty Member to view their current points balance and tier status in the Loyalty Rewards widget."
+From checkout, "Sign in" → "Demo: Loyalty Member" → return to checkout with saved details and the Loyalty Rewards widget showing balance and tier.
+5
+Redemption & Payment: "They apply an available loyalty perk alongside a promo code, and the Payment Gateway deducts the combined savings over an encrypted connection."
+Apply a perk and a promo code together; both appear as separate deduction lines; the total updates; simulated secure payment succeeds → order confirmation.
+6
+Fulfillment & Retention Loop: "Inventory & Fulfillment updates the tracking status, the Loyalty Ledger credits new points from the purchase, and an automated prompt invites a verified review."
+In admin as Inventory & Fulfillment: Packed → Shipped (label + tracking number) → Delivered. The customer's order timeline updates; the Loyalty Ledger shows earned points and the balance increases; the customer sees a "Review your purchase" prompt (account + order page), and the submitted review enters the moderation queue as a verified buyer review.
+
+A.11 Mock data & client state (no database)
+A.11.1 Types
+// src/types.ts
+export type L10n = { ar: string; en: string };
+
+export interface Category {
+  id: string; slug: string; name: L10n; image: string;
+  featured: boolean; order: number;
+  quickFilters: { label: L10n; query: string }[];
+  subcategories?: { slug: string; name: L10n }[];
+}
+
+export interface Variant {
+  id: string; sku: string;
+  size?: string;
+  color?: { name: L10n; hex: string };
+  stock: number;
+}
+
+export interface Product {
+  id: string; slug: string; name: L10n; description: L10n;
+  categoryId: string; tags: string[];
+  images: string[];              // high-resolution URLs, first = primary
+  price: number;                 // base price before markdowns
+  variants: Variant[];
+  createdAt: string;             // ISO — drives New Arrivals + "New" badge
+  unitsSold: number;             // drives Best-Selling + analytics
+  ratingAvg: number; ratingCount: number;
+}
+
+export interface Markdown {
+  id: string; name: L10n; percentOff: number;
+  productIds: string[]; categoryIds: string[];
+  startsAt: string; endsAt: string;   // status computed: scheduled | active | ended
+  createdBy: string;
+}
+
+export interface PromoCode {
+  code: string; type: "percent" | "fixed"; value: number;
+  minSubtotal?: number; startsAt: string; endsAt: string; active: boolean;
+}
+
+export type ReviewStatus = "pending" | "approved" | "hidden" | "spam";
+export interface Review {
+  id: string; productId: string; customerId: string; customerName: string;
+  rating: 1 | 2 | 3 | 4 | 5; body: string; lang: "ar" | "en";
+  photos: string[]; verifiedBuyer: boolean;
+  status: ReviewStatus; featured: boolean; spamFlag: boolean; createdAt: string;
+}
+
+export type OrderStatus = "placed" | "packed" | "shipped" | "delivered" | "cancelled" | "refunded";
+export interface OrderLine { productId: string; variantId: string; qty: number; unitPrice: number }
+export interface Order {
+  id: string; number: string;
+  customerId: string | null; guestEmail?: string;
+  lines: OrderLine[];
+  subtotal: number; promoCode?: string; promoDiscount: number;
+  perkId?: string; loyaltyCredit: number;
+  shippingOptionId: string; regionId: string; shippingFee: number;
+  taxRatePercent: number; tax: number; total: number;
+  paymentMethod: "card" | "wallet";
+  address: { name: string; phone: string; line1: string; city: string; regionId: string };
+  status: OrderStatus; trackingNumber?: string;
+  timeline: { status: OrderStatus | "trackingUpdate"; at: string; note?: string; by?: string }[];
+  reviewPromptSent: boolean; pointsCredited: boolean;
+  createdAt: string;
+}
+
+export interface LoyaltyTier { id: string; name: L10n; minPoints: number; perkIds: string[] }
+export interface Perk { id: string; name: L10n; costPoints: number; value: { kind: "amount" | "percent" | "freeShipping"; amount?: number } }
+export interface LedgerEntry { id: string; customerId: string; at: string; kind: "earn" | "redeem" | "adjust"; points: number; orderId?: string; note?: string; staffId?: string }
+
+export interface Customer {
+  id: string; name: string; email: string;
+  role: "registered" | "loyalty";
+  addresses: Order["address"][];
+  points: number;          // shown to registered (view only) and loyalty
+  tierId?: string;         // loyalty members only
+  recentlyViewed: string[];
+}
+
+export interface StaffUser { id: string; name: string; email: string; role: import("@/auth/rbac").StaffRole }
+export interface ActivityEvent { id: string; at: string; customerId: string | null; productId: string; kind: "view" | "addToCart" }
+export interface ChatThread { id: string; customerName: string; channel: "liveChat" | "contactForm"; status: "open" | "resolved"; messages: { from: "customer" | "agent"; text: string; at: string }[] }
+export interface ShippingRegion { id: string; name: L10n; fee: number }
+export interface ShippingOption { id: string; name: L10n; extraFee: number; etaDays: string }
+A.11.2 Seed data: SAMPLE ONLY (put this comment at the top of every file in src/data/)
+// SAMPLE DATA — not IBN.S's real catalogue, prices, policies or customers. Replace with real data.
+File
+Contents
+categories.ts
+6 generic sports categories, bilingual, placeholder images, 4 marked featured
+products.ts
+24 generic sports products (no real brand names), bilingual name + description, 3–4 images each, sizes and/or colours, mixed stock (some low, 2 out of stock), varied createdAt (6 within the New window), varied unitsSold and ratings
+promotions.ts
+3 markdowns (1 active, 1 scheduled, 1 ended) + 3 promo codes (1 percent, 1 fixed, 1 expired)
+reviews.ts
+30 reviews in Arabic and English (mix of pending/approved/hidden, 2 spam-flagged, some with photos, 6 featured)
+customers.ts
+1 Registered Customer + 1 Loyalty Member (with points, tier, ledger history, saved addresses, past orders including 1 delivered)
+orders.ts
+10 orders across every status
+loyalty.ts
+3 SAMPLE tiers (placeholder names, editable), 4 SAMPLE perks, earn rule from STORE.sample
+staff.ts
+4 staff users, one per role
+shipping.ts
+3 SAMPLE regions with fees, 2 SAMPLE shipping options
+support.ts
+3 sample chat threads
+
+A.11.3 Stores (Zustand + persist → localStorage)
+useLocale (lang) · useSession (customer role/id, staff role/id) · useCatalog (categories, products, stock) · usePromotions (markdowns, promo codes) · useCart (lines, promo code, perk, points) · useOrders · useReviews · useLoyalty (tiers, perks, ledger, balances) · useActivity (events; guest Recently Viewed is read from/written to the ibns_rv cookie) · useSettings (payment toggles, regions, shipping options, tax rate, security toggles) · useSupport (threads).
+Seed every store from src/data/ on first load. Add "Reset demo data" in the admin top-bar menu (Super Admin only) to restore the seed.
+Selectors compute every derived value (sale price, % off, New badge, Best-Selling rank, stock status, totals) so the storefront and admin always agree.
+Money precision: OMR with 3 decimals. Run every money value (line totals, discounts, shipping, tax, total) through roundOMR() and display it with <Price> / formatPrice() as OMR 0.000.
+Checkout maths (in this order): subtotal (after active markdowns) → − promo discount → − loyalty perk/points credit → + shipping fee (region + option; free-shipping perk sets it to 0) → + tax (rate × taxable amount) → total. Never below 0. Points are earned on the final total × pointsPerCurrencyUnit, rounded down, and are credited when the order becomes Delivered (journey step 6).
+A.12 Accessibility, quality & performance
+WCAG 2.2 AA: every text/background pair in A.2.2 is ≥ 4.5 : 1 as listed; never use ink-400 or brand-300–50 for text.
+Visible focus ring (brand-500, 2 px, offset 2 px) on every interactive element; full keyboard support for menus, dropdowns, search suggestions, carousels, dialogs (focus trap + Esc) and tabs.
+Semantic landmarks (header, nav, main, footer), one h1 per page, aria-labels translated, aria-live="polite" for cart and total updates and toasts.
+Images: meaningful alt in the current language; decorative images alt="". Fixed aspect-ratio boxes to prevent layout shift; skeleton loaders in ink-100.
+Forms: visible labels, inline bilingual errors, correct inputmode/autocomplete (card fields cc-number, cc-exp, cc-csc; card fields dir="ltr").
+Performance: route-level code splitting, lazy-loaded images, fonts with display=swap, no layout shift on language switch.
+Empty, loading and error states designed for every list (cart, search, orders, reviews, admin tables).
+A.13 Build order & definition of done
+Build in this order. After each phase, check it against this file before continuing:
+Save /design.md → tokens, fonts, logo, i18n/RTL, STORE config, responsive shell (header, top menu bar, drawers, bottom tab bar, footer), PWA setup.
+Mock data + stores + selectors.
+Storefront: Home (8 sections), category/search with predictive search & filters, collections, product page.
+Cart, checkout (guest + account, shipping, tax, simulated encrypted payment), order confirmation + timeline.
+Customer accounts (demo sign-in, orders, addresses, reviews post-purchase, loyalty).
+Admin: sign-in with roles, RBAC guards, every module in A.8 with the exact permissions of A.9.
+Support pages + live chat → Support inbox.
+Responsive and RTL QA on Mobile / Tablet / Desktop, PWA install + offline check, then run the A.10 journey in Arabic and English.
+Done when:
+Opens in Arabic RTL by default; the English switch mirrors the entire UI (storefront + admin) and persists.
+The supplied logo appears unaltered (never mirrored) in the header, footer and admin, and the PWA icons come from the supplied icon files.
+Only the brand colours from A.2.2 are used, with the logo-measured gradient direction and the 14° slant motif applied as specified.
+Every price everywhere (storefront, cart, checkout, emails/timeline, admin) shows as OMR 0.000 (3 decimals, Western digits, "OMR" first) in both Arabic and English.
+All 5 Core Storefront Infrastructure items and all 8 Merchandising sections work on mock data.
+All backend modules in A.8 exist as admin screens, and admin changes are reflected on the storefront.
+Both RBAC matrices are enforced exactly (A.9), including hidden actions and 403 for "No Access".
+All 6 journey steps (A.10) pass on Mobile, Tablet and Desktop.
+Installable PWA; app shell works offline; no service worker registered inside the editor preview.
+No database, no backend, no external API, no real payment or auth anywhere in the code.

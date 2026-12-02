@@ -1,0 +1,131 @@
+// Cross-store actions (simulated backend). Client-only: call from event handlers.
+import { toast } from "sonner";
+import i18n from "@/i18n";
+import { useActivity, useCart, useCatalog, useLoyalty, useOrders, useReviews, useSession, useSettings, useSupport } from "@/store";
+import { uid } from "@/store/persist";
+import { pointsEarned } from "@/lib/selectors";
+import type { Address, Order, OrderStatus } from "@/types";
+
+export function logProductView(productId: string) {
+  const { customerId } = useSession.getState();
+  useActivity.getState().log({ customerId, productId, kind: "view" });
+  const max = useSettings.getState().recentlyViewedMax;
+  if (customerId) {
+    const c = useLoyalty.getState().customers.find((x) => x.id === customerId);
+    if (c) useLoyalty.getState().updateCustomer(customerId, { recentlyViewed: [productId, ...c.recentlyViewed.filter((x) => x !== productId)].slice(0, max) });
+  } else {
+    const rv = useActivity.getState().guestRv;
+    useActivity.getState().setGuestRv([productId, ...rv.filter((x) => x !== productId)].slice(0, max));
+  }
+}
+export function clearRecentlyViewed() {
+  const { customerId } = useSession.getState();
+  if (customerId) useLoyalty.getState().updateCustomer(customerId, { recentlyViewed: [] });
+  else useActivity.getState().setGuestRv([]);
+}
+
+export function addToCart(productId: string, variantId: string, qty: number) {
+  const p = useCatalog.getState().products.find((x) => x.id === productId);
+  const v = p?.variants.find((x) => x.id === variantId);
+  if (!p || !v || v.stock <= 0) return;
+  useCart.getState().add(productId, variantId, qty, v.stock);
+  useActivity.getState().log({ customerId: useSession.getState().customerId, productId, kind: "addToCart" });
+  useCart.getState().setMiniOpen(true);
+  toast.success(i18n.t("toast.addedToCart"));
+}
+
+/** Demo sign-in: merges guest Recently Viewed cookie into the account. */
+export function signInCustomer(id: string) {
+  const guest = useActivity.getState().guestRv;
+  const c = useLoyalty.getState().customers.find((x) => x.id === id);
+  if (c && guest.length) {
+    const max = useSettings.getState().recentlyViewedMax;
+    useLoyalty.getState().updateCustomer(id, { recentlyViewed: [...new Set([...guest, ...c.recentlyViewed])].slice(0, max) });
+    useActivity.getState().setGuestRv([]);
+  }
+  useSession.getState().signInCustomer(id);
+}
+
+export function nextOrderNumber(): string {
+  const nums = useOrders.getState().orders.map((o) => Number(o.number.replace(/\D/g, ""))).filter(Number.isFinite);
+  return `IBN-${Math.max(10010, ...nums) + 1}`;
+}
+
+export function placeOrder(input: Omit<Order, "id" | "number" | "status" | "timeline" | "reviewPromptSent" | "pointsCredited" | "createdAt">): Order {
+  const at = new Date().toISOString();
+  const order: Order = { ...input, id: uid("o"), number: nextOrderNumber(), status: "placed", timeline: [{ status: "placed", at }], reviewPromptSent: false, pointsCredited: false, createdAt: at };
+  useOrders.getState().add(order);
+  useCatalog.getState().decrementStock(order.lines);
+  useCatalog.getState().addUnitsSold(order.lines);
+  if (order.perkId && order.customerId) {
+    const perk = useLoyalty.getState().perks.find((p) => p.id === order.perkId);
+    if (perk) useLoyalty.getState().addEntry({ customerId: order.customerId, kind: "redeem", points: -perk.costPoints, orderId: order.id, note: `Perk: ${perk.name.en}` });
+  }
+  useCart.getState().clear();
+  return order;
+}
+
+export function genTracking(): string {
+  return `TRK${Date.now().toString().slice(-8)}`;
+}
+
+export function setOrderStatus(orderId: string, status: OrderStatus, by: string) {
+  const o = useOrders.getState().orders.find((x) => x.id === orderId);
+  if (!o || o.status === status) return;
+  const at = new Date().toISOString();
+  useOrders.getState().update(orderId, (prev) => {
+    const next: Order = { ...prev, status, timeline: [...prev.timeline, { status, at, by }] };
+    if (status === "shipped" && !next.trackingNumber) next.trackingNumber = genTracking();
+    next.timeline.push({ status: "trackingUpdate", at, note: next.trackingNumber ? `${status} · ${next.trackingNumber}` : status, by: "system" });
+    if (status === "delivered") next.reviewPromptSent = true;
+    return next;
+  });
+  if (status === "cancelled" || status === "refunded") {
+    // return stock to inventory
+    const cat = useCatalog.getState();
+    for (const l of o.lines) {
+      const p = cat.products.find((x) => x.id === l.productId);
+      const v = p?.variants.find((x) => x.id === l.variantId);
+      if (v) cat.setVariantStock(l.productId, l.variantId, v.stock + l.qty);
+    }
+  }
+  if (status === "delivered" && o.customerId && !o.pointsCredited) {
+    const c = useLoyalty.getState().customers.find((x) => x.id === o.customerId);
+    if (c?.role === "loyalty") {
+      const pts = pointsEarned(o.total, useSettings.getState().pointsPerCurrencyUnit);
+      if (pts > 0) useLoyalty.getState().addEntry({ customerId: c.id, kind: "earn", points: pts, orderId: o.id, note: `Order ${o.number}` });
+    }
+    useOrders.getState().update(orderId, (prev) => ({ ...prev, pointsCredited: true }));
+  }
+  toast.success(i18n.t("toast.trackingSent"));
+}
+
+export function assignTracking(orderId: string) {
+  useOrders.getState().update(orderId, (o) => (o.trackingNumber ? o : { ...o, trackingNumber: genTracking() }));
+}
+
+export function startLiveChat(text: string, customerName: string) {
+  const s = useSession.getState();
+  const at = new Date().toISOString();
+  let id = s.liveChatId;
+  if (!id || !useSupport.getState().threads.some((t) => t.id === id)) {
+    id = uid("th");
+    useSupport.getState().add({ id, customerName, channel: "liveChat", status: "open", messages: [] });
+    s.setLiveChatId(id);
+  }
+  useSupport.getState().addMessage(id, { from: "customer", text, at });
+  const threadId = id;
+  setTimeout(() => useSupport.getState().addMessage(threadId, { from: "agent", text: i18n.t("chat.autoReply"), at: new Date().toISOString() }), 1200);
+}
+
+export function submitContact(name: string, email: string, message: string) {
+  useSupport.getState().add({ id: uid("th"), customerName: `${name} <${email}>`, channel: "contactForm", status: "open", messages: [{ from: "customer", text: message, at: new Date().toISOString() }] });
+}
+
+export function submitReview(productId: string, rating: 1 | 2 | 3 | 4 | 5, body: string, photos: string[], spam: boolean) {
+  const c = useLoyalty.getState().customers.find((x) => x.id === useSession.getState().customerId);
+  if (!c) return;
+  useReviews.getState().add({ id: uid("r"), productId, customerId: c.id, customerName: c.name, rating, body, lang: i18n.language === "en" ? "en" : "ar", photos, verifiedBuyer: true, status: spam ? "spam" : "pending", featured: false, spamFlag: spam, createdAt: new Date().toISOString() });
+}
+
+export type { Address };
