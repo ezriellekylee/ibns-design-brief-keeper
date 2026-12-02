@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import { ShopShell } from "@/components/shop/ShopShell";
+import { BestSelling, FeaturedCategories, FeaturedReviews, LoyaltySection, NewArrivals, Recommended, RecentlyViewed, SaleDeals } from "@/components/shop/Sections";
+import { seo } from "@/lib/seo";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => seo("meta.homeTitle"),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { t } = useTranslation();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <ShopShell>
+      <h1 className="sr-only">{t("meta.homeTitle")}</h1>
+      <FeaturedCategories />
+      <SaleDeals />
+      <BestSelling />
+      <NewArrivals />
+      <Recommended />
+      <RecentlyViewed />
+      <FeaturedReviews />
+      <LoyaltySection />
+    </ShopShell>
   );
 }

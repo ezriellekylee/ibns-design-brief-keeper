@@ -10,33 +10,436 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShopRouteImport } from './routes/_shop'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ShopAccountRouteImport } from './routes/_shop/account'
+import { Route as ShopCartRouteImport } from './routes/_shop/cart'
+import { Route as ShopCheckoutRouteImport } from './routes/_shop/checkout'
+import { Route as ShopOfflineRouteImport } from './routes/_shop/offline'
+import { Route as ShopSearchRouteImport } from './routes/_shop/search'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminOrdersRouteImport } from './routes/admin/orders'
+import { Route as AdminProductsRouteImport } from './routes/admin/products'
+import { Route as AdminSignInRouteImport } from './routes/admin_.sign-in'
+import { Route as ShopAccountIndexRouteImport } from './routes/_shop/account/index'
+import { Route as ShopAccountAddressesRouteImport } from './routes/_shop/account/addresses'
+import { Route as ShopAccountLoyaltyRouteImport } from './routes/_shop/account/loyalty'
+import { Route as ShopAccountOrdersRouteImport } from './routes/_shop/account/orders'
+import { Route as ShopAccountReviewsRouteImport } from './routes/_shop/account/reviews'
+import { Route as ShopAccountRegisterRouteImport } from './routes/_shop/account_.register'
+import { Route as ShopAccountSignInRouteImport } from './routes/_shop/account_.sign-in'
+import { Route as ShopCategorySlugRouteImport } from './routes/_shop/category.$slug'
+import { Route as ShopCollectionsBestSellersRouteImport } from './routes/_shop/collections.best-sellers'
+import { Route as ShopCollectionsNewRouteImport } from './routes/_shop/collections.new'
+import { Route as ShopCollectionsSaleRouteImport } from './routes/_shop/collections.sale'
+import { Route as ShopHelpContactRouteImport } from './routes/_shop/help/contact'
+import { Route as ShopHelpFaqRouteImport } from './routes/_shop/help/faq'
+import { Route as ShopHelpReturnsRouteImport } from './routes/_shop/help/returns'
+import { Route as ShopHelpShippingRouteImport } from './routes/_shop/help/shipping'
+import { Route as ShopOrderNumberRouteImport } from './routes/_shop/order.$number'
+import { Route as ShopProductSlugRouteImport } from './routes/_shop/product.$slug'
+import { Route as AdminOrdersIndexRouteImport } from './routes/admin/orders.index'
+import { Route as AdminOrdersNumberRouteImport } from './routes/admin/orders.$number'
+import { Route as AdminProductsIndexRouteImport } from './routes/admin/products.index'
+import { Route as AdminProductsIdRouteImport } from './routes/admin/products.$id'
+import { Route as AdminProductsNewRouteImport } from './routes/admin/products.new'
+import { Route as ShopAccountOrdersNumberRouteImport } from './routes/_shop/account/orders.$number'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/_shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopAccountRoute = ShopAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCartRoute = ShopCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCheckoutRoute = ShopCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopOfflineRoute = ShopOfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopSearchRoute = ShopSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => ShopRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSignInRoute = AdminSignInRouteImport.update({
+  id: '/admin_/sign-in',
+  path: '/admin/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopAccountIndexRoute = ShopAccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopAccountRoute,
+} as any)
+const ShopAccountAddressesRoute = ShopAccountAddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
+  getParentRoute: () => ShopAccountRoute,
+} as any)
+const ShopAccountLoyaltyRoute = ShopAccountLoyaltyRouteImport.update({
+  id: '/loyalty',
+  path: '/loyalty',
+  getParentRoute: () => ShopAccountRoute,
+} as any)
+const ShopAccountOrdersRoute = ShopAccountOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => ShopAccountRoute,
+} as any)
+const ShopAccountReviewsRoute = ShopAccountReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => ShopAccountRoute,
+} as any)
+const ShopAccountRegisterRoute = ShopAccountRegisterRouteImport.update({
+  id: '/account_/register',
+  path: '/account/register',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopAccountSignInRoute = ShopAccountSignInRouteImport.update({
+  id: '/account_/sign-in',
+  path: '/account/sign-in',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCategorySlugRoute = ShopCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCollectionsBestSellersRoute =
+  ShopCollectionsBestSellersRouteImport.update({
+    id: '/collections/best-sellers',
+    path: '/collections/best-sellers',
+    getParentRoute: () => ShopRoute,
+  } as any)
+const ShopCollectionsNewRoute = ShopCollectionsNewRouteImport.update({
+  id: '/collections/new',
+  path: '/collections/new',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCollectionsSaleRoute = ShopCollectionsSaleRouteImport.update({
+  id: '/collections/sale',
+  path: '/collections/sale',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopHelpContactRoute = ShopHelpContactRouteImport.update({
+  id: '/help/contact',
+  path: '/help/contact',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopHelpFaqRoute = ShopHelpFaqRouteImport.update({
+  id: '/help/faq',
+  path: '/help/faq',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopHelpReturnsRoute = ShopHelpReturnsRouteImport.update({
+  id: '/help/returns',
+  path: '/help/returns',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopHelpShippingRoute = ShopHelpShippingRouteImport.update({
+  id: '/help/shipping',
+  path: '/help/shipping',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopOrderNumberRoute = ShopOrderNumberRouteImport.update({
+  id: '/order/$number',
+  path: '/order/$number',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopProductSlugRoute = ShopProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => ShopRoute,
+} as any)
+const AdminOrdersIndexRoute = AdminOrdersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminOrdersRoute,
+} as any)
+const AdminOrdersNumberRoute = AdminOrdersNumberRouteImport.update({
+  id: '/$number',
+  path: '/$number',
+  getParentRoute: () => AdminOrdersRoute,
+} as any)
+const AdminProductsIndexRoute = AdminProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminProductsRoute,
+} as any)
+const AdminProductsIdRoute = AdminProductsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminProductsRoute,
+} as any)
+const AdminProductsNewRoute = AdminProductsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminProductsRoute,
+} as any)
+const ShopAccountOrdersNumberRoute = ShopAccountOrdersNumberRouteImport.update({
+  id: '/$number',
+  path: '/$number',
+  getParentRoute: () => ShopAccountOrdersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/account': typeof ShopAccountRouteWithChildren
+  '/cart': typeof ShopCartRoute
+  '/checkout': typeof ShopCheckoutRoute
+  '/offline': typeof ShopOfflineRoute
+  '/search': typeof ShopSearchRoute
+  '/admin/orders': typeof AdminOrdersRouteWithChildren
+  '/admin/products': typeof AdminProductsRouteWithChildren
+  '/admin/sign-in': typeof AdminSignInRoute
+  '/admin/': typeof AdminIndexRoute
+  '/account/addresses': typeof ShopAccountAddressesRoute
+  '/account/loyalty': typeof ShopAccountLoyaltyRoute
+  '/account/orders': typeof ShopAccountOrdersRouteWithChildren
+  '/account/reviews': typeof ShopAccountReviewsRoute
+  '/account/register': typeof ShopAccountRegisterRoute
+  '/account/sign-in': typeof ShopAccountSignInRoute
+  '/category/$slug': typeof ShopCategorySlugRoute
+  '/collections/best-sellers': typeof ShopCollectionsBestSellersRoute
+  '/collections/new': typeof ShopCollectionsNewRoute
+  '/collections/sale': typeof ShopCollectionsSaleRoute
+  '/help/contact': typeof ShopHelpContactRoute
+  '/help/faq': typeof ShopHelpFaqRoute
+  '/help/returns': typeof ShopHelpReturnsRoute
+  '/help/shipping': typeof ShopHelpShippingRoute
+  '/order/$number': typeof ShopOrderNumberRoute
+  '/product/$slug': typeof ShopProductSlugRoute
+  '/admin/orders/$number': typeof AdminOrdersNumberRoute
+  '/admin/products/$id': typeof AdminProductsIdRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/account/': typeof ShopAccountIndexRoute
+  '/admin/orders/': typeof AdminOrdersIndexRoute
+  '/admin/products/': typeof AdminProductsIndexRoute
+  '/account/orders/$number': typeof ShopAccountOrdersNumberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof ShopCartRoute
+  '/checkout': typeof ShopCheckoutRoute
+  '/offline': typeof ShopOfflineRoute
+  '/search': typeof ShopSearchRoute
+  '/admin/sign-in': typeof AdminSignInRoute
+  '/admin': typeof AdminIndexRoute
+  '/account/addresses': typeof ShopAccountAddressesRoute
+  '/account/loyalty': typeof ShopAccountLoyaltyRoute
+  '/account/orders': typeof ShopAccountOrdersRouteWithChildren
+  '/account/reviews': typeof ShopAccountReviewsRoute
+  '/account/register': typeof ShopAccountRegisterRoute
+  '/account/sign-in': typeof ShopAccountSignInRoute
+  '/category/$slug': typeof ShopCategorySlugRoute
+  '/collections/best-sellers': typeof ShopCollectionsBestSellersRoute
+  '/collections/new': typeof ShopCollectionsNewRoute
+  '/collections/sale': typeof ShopCollectionsSaleRoute
+  '/help/contact': typeof ShopHelpContactRoute
+  '/help/faq': typeof ShopHelpFaqRoute
+  '/help/returns': typeof ShopHelpReturnsRoute
+  '/help/shipping': typeof ShopHelpShippingRoute
+  '/order/$number': typeof ShopOrderNumberRoute
+  '/product/$slug': typeof ShopProductSlugRoute
+  '/admin/orders/$number': typeof AdminOrdersNumberRoute
+  '/admin/products/$id': typeof AdminProductsIdRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/account': typeof ShopAccountIndexRoute
+  '/admin/orders': typeof AdminOrdersIndexRoute
+  '/admin/products': typeof AdminProductsIndexRoute
+  '/account/orders/$number': typeof ShopAccountOrdersNumberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_shop': typeof ShopRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/_shop/account': typeof ShopAccountRouteWithChildren
+  '/_shop/cart': typeof ShopCartRoute
+  '/_shop/checkout': typeof ShopCheckoutRoute
+  '/_shop/offline': typeof ShopOfflineRoute
+  '/_shop/search': typeof ShopSearchRoute
+  '/admin/orders': typeof AdminOrdersRouteWithChildren
+  '/admin/products': typeof AdminProductsRouteWithChildren
+  '/admin_/sign-in': typeof AdminSignInRoute
+  '/admin/': typeof AdminIndexRoute
+  '/_shop/account/addresses': typeof ShopAccountAddressesRoute
+  '/_shop/account/loyalty': typeof ShopAccountLoyaltyRoute
+  '/_shop/account/orders': typeof ShopAccountOrdersRouteWithChildren
+  '/_shop/account/reviews': typeof ShopAccountReviewsRoute
+  '/_shop/account_/register': typeof ShopAccountRegisterRoute
+  '/_shop/account_/sign-in': typeof ShopAccountSignInRoute
+  '/_shop/category/$slug': typeof ShopCategorySlugRoute
+  '/_shop/collections/best-sellers': typeof ShopCollectionsBestSellersRoute
+  '/_shop/collections/new': typeof ShopCollectionsNewRoute
+  '/_shop/collections/sale': typeof ShopCollectionsSaleRoute
+  '/_shop/help/contact': typeof ShopHelpContactRoute
+  '/_shop/help/faq': typeof ShopHelpFaqRoute
+  '/_shop/help/returns': typeof ShopHelpReturnsRoute
+  '/_shop/help/shipping': typeof ShopHelpShippingRoute
+  '/_shop/order/$number': typeof ShopOrderNumberRoute
+  '/_shop/product/$slug': typeof ShopProductSlugRoute
+  '/admin/orders/$number': typeof AdminOrdersNumberRoute
+  '/admin/products/$id': typeof AdminProductsIdRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/_shop/account/': typeof ShopAccountIndexRoute
+  '/admin/orders/': typeof AdminOrdersIndexRoute
+  '/admin/products/': typeof AdminProductsIndexRoute
+  '/_shop/account/orders/$number': typeof ShopAccountOrdersNumberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/account'
+    | '/cart'
+    | '/checkout'
+    | '/offline'
+    | '/search'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/admin/sign-in'
+    | '/admin/'
+    | '/account/addresses'
+    | '/account/loyalty'
+    | '/account/orders'
+    | '/account/reviews'
+    | '/account/register'
+    | '/account/sign-in'
+    | '/category/$slug'
+    | '/collections/best-sellers'
+    | '/collections/new'
+    | '/collections/sale'
+    | '/help/contact'
+    | '/help/faq'
+    | '/help/returns'
+    | '/help/shipping'
+    | '/order/$number'
+    | '/product/$slug'
+    | '/admin/orders/$number'
+    | '/admin/products/$id'
+    | '/admin/products/new'
+    | '/account/'
+    | '/admin/orders/'
+    | '/admin/products/'
+    | '/account/orders/$number'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cart'
+    | '/checkout'
+    | '/offline'
+    | '/search'
+    | '/admin/sign-in'
+    | '/admin'
+    | '/account/addresses'
+    | '/account/loyalty'
+    | '/account/orders'
+    | '/account/reviews'
+    | '/account/register'
+    | '/account/sign-in'
+    | '/category/$slug'
+    | '/collections/best-sellers'
+    | '/collections/new'
+    | '/collections/sale'
+    | '/help/contact'
+    | '/help/faq'
+    | '/help/returns'
+    | '/help/shipping'
+    | '/order/$number'
+    | '/product/$slug'
+    | '/admin/orders/$number'
+    | '/admin/products/$id'
+    | '/admin/products/new'
+    | '/account'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/account/orders/$number'
+  id:
+    | '__root__'
+    | '/'
+    | '/_shop'
+    | '/admin'
+    | '/_shop/account'
+    | '/_shop/cart'
+    | '/_shop/checkout'
+    | '/_shop/offline'
+    | '/_shop/search'
+    | '/admin/orders'
+    | '/admin/products'
+    | '/admin_/sign-in'
+    | '/admin/'
+    | '/_shop/account/addresses'
+    | '/_shop/account/loyalty'
+    | '/_shop/account/orders'
+    | '/_shop/account/reviews'
+    | '/_shop/account_/register'
+    | '/_shop/account_/sign-in'
+    | '/_shop/category/$slug'
+    | '/_shop/collections/best-sellers'
+    | '/_shop/collections/new'
+    | '/_shop/collections/sale'
+    | '/_shop/help/contact'
+    | '/_shop/help/faq'
+    | '/_shop/help/returns'
+    | '/_shop/help/shipping'
+    | '/_shop/order/$number'
+    | '/_shop/product/$slug'
+    | '/admin/orders/$number'
+    | '/admin/products/$id'
+    | '/admin/products/new'
+    | '/_shop/account/'
+    | '/admin/orders/'
+    | '/admin/products/'
+    | '/_shop/account/orders/$number'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ShopRoute: typeof ShopRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminSignInRoute: typeof AdminSignInRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +451,369 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shop': {
+      id: '/_shop'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_shop/account': {
+      id: '/_shop/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof ShopAccountRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/cart': {
+      id: '/_shop/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof ShopCartRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/checkout': {
+      id: '/_shop/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof ShopCheckoutRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/offline': {
+      id: '/_shop/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof ShopOfflineRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/search': {
+      id: '/_shop/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof ShopSearchRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/products': {
+      id: '/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin_/sign-in': {
+      id: '/admin_/sign-in'
+      path: '/admin/sign-in'
+      fullPath: '/admin/sign-in'
+      preLoaderRoute: typeof AdminSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_shop/account/': {
+      id: '/_shop/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof ShopAccountIndexRouteImport
+      parentRoute: typeof ShopAccountRoute
+    }
+    '/_shop/account/addresses': {
+      id: '/_shop/account/addresses'
+      path: '/addresses'
+      fullPath: '/account/addresses'
+      preLoaderRoute: typeof ShopAccountAddressesRouteImport
+      parentRoute: typeof ShopAccountRoute
+    }
+    '/_shop/account/loyalty': {
+      id: '/_shop/account/loyalty'
+      path: '/loyalty'
+      fullPath: '/account/loyalty'
+      preLoaderRoute: typeof ShopAccountLoyaltyRouteImport
+      parentRoute: typeof ShopAccountRoute
+    }
+    '/_shop/account/orders': {
+      id: '/_shop/account/orders'
+      path: '/orders'
+      fullPath: '/account/orders'
+      preLoaderRoute: typeof ShopAccountOrdersRouteImport
+      parentRoute: typeof ShopAccountRoute
+    }
+    '/_shop/account/reviews': {
+      id: '/_shop/account/reviews'
+      path: '/reviews'
+      fullPath: '/account/reviews'
+      preLoaderRoute: typeof ShopAccountReviewsRouteImport
+      parentRoute: typeof ShopAccountRoute
+    }
+    '/_shop/account_/register': {
+      id: '/_shop/account_/register'
+      path: '/account/register'
+      fullPath: '/account/register'
+      preLoaderRoute: typeof ShopAccountRegisterRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/account_/sign-in': {
+      id: '/_shop/account_/sign-in'
+      path: '/account/sign-in'
+      fullPath: '/account/sign-in'
+      preLoaderRoute: typeof ShopAccountSignInRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/category/$slug': {
+      id: '/_shop/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof ShopCategorySlugRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/collections/best-sellers': {
+      id: '/_shop/collections/best-sellers'
+      path: '/collections/best-sellers'
+      fullPath: '/collections/best-sellers'
+      preLoaderRoute: typeof ShopCollectionsBestSellersRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/collections/new': {
+      id: '/_shop/collections/new'
+      path: '/collections/new'
+      fullPath: '/collections/new'
+      preLoaderRoute: typeof ShopCollectionsNewRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/collections/sale': {
+      id: '/_shop/collections/sale'
+      path: '/collections/sale'
+      fullPath: '/collections/sale'
+      preLoaderRoute: typeof ShopCollectionsSaleRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/help/contact': {
+      id: '/_shop/help/contact'
+      path: '/help/contact'
+      fullPath: '/help/contact'
+      preLoaderRoute: typeof ShopHelpContactRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/help/faq': {
+      id: '/_shop/help/faq'
+      path: '/help/faq'
+      fullPath: '/help/faq'
+      preLoaderRoute: typeof ShopHelpFaqRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/help/returns': {
+      id: '/_shop/help/returns'
+      path: '/help/returns'
+      fullPath: '/help/returns'
+      preLoaderRoute: typeof ShopHelpReturnsRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/help/shipping': {
+      id: '/_shop/help/shipping'
+      path: '/help/shipping'
+      fullPath: '/help/shipping'
+      preLoaderRoute: typeof ShopHelpShippingRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/order/$number': {
+      id: '/_shop/order/$number'
+      path: '/order/$number'
+      fullPath: '/order/$number'
+      preLoaderRoute: typeof ShopOrderNumberRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/product/$slug': {
+      id: '/_shop/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ShopProductSlugRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/admin/orders/': {
+      id: '/admin/orders/'
+      path: '/'
+      fullPath: '/admin/orders/'
+      preLoaderRoute: typeof AdminOrdersIndexRouteImport
+      parentRoute: typeof AdminOrdersRoute
+    }
+    '/admin/orders/$number': {
+      id: '/admin/orders/$number'
+      path: '/$number'
+      fullPath: '/admin/orders/$number'
+      preLoaderRoute: typeof AdminOrdersNumberRouteImport
+      parentRoute: typeof AdminOrdersRoute
+    }
+    '/admin/products/': {
+      id: '/admin/products/'
+      path: '/'
+      fullPath: '/admin/products/'
+      preLoaderRoute: typeof AdminProductsIndexRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
+    '/admin/products/$id': {
+      id: '/admin/products/$id'
+      path: '/$id'
+      fullPath: '/admin/products/$id'
+      preLoaderRoute: typeof AdminProductsIdRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
+    '/admin/products/new': {
+      id: '/admin/products/new'
+      path: '/new'
+      fullPath: '/admin/products/new'
+      preLoaderRoute: typeof AdminProductsNewRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
+    '/_shop/account/orders/$number': {
+      id: '/_shop/account/orders/$number'
+      path: '/$number'
+      fullPath: '/account/orders/$number'
+      preLoaderRoute: typeof ShopAccountOrdersNumberRouteImport
+      parentRoute: typeof ShopAccountOrdersRoute
+    }
   }
 }
 
+interface ShopAccountOrdersRouteChildren {
+  ShopAccountOrdersNumberRoute: typeof ShopAccountOrdersNumberRoute
+}
+
+const ShopAccountOrdersRouteChildren: ShopAccountOrdersRouteChildren = {
+  ShopAccountOrdersNumberRoute: ShopAccountOrdersNumberRoute,
+}
+
+const ShopAccountOrdersRouteWithChildren =
+  ShopAccountOrdersRoute._addFileChildren(ShopAccountOrdersRouteChildren)
+
+interface ShopAccountRouteChildren {
+  ShopAccountAddressesRoute: typeof ShopAccountAddressesRoute
+  ShopAccountLoyaltyRoute: typeof ShopAccountLoyaltyRoute
+  ShopAccountOrdersRoute: typeof ShopAccountOrdersRouteWithChildren
+  ShopAccountReviewsRoute: typeof ShopAccountReviewsRoute
+  ShopAccountIndexRoute: typeof ShopAccountIndexRoute
+}
+
+const ShopAccountRouteChildren: ShopAccountRouteChildren = {
+  ShopAccountAddressesRoute: ShopAccountAddressesRoute,
+  ShopAccountLoyaltyRoute: ShopAccountLoyaltyRoute,
+  ShopAccountOrdersRoute: ShopAccountOrdersRouteWithChildren,
+  ShopAccountReviewsRoute: ShopAccountReviewsRoute,
+  ShopAccountIndexRoute: ShopAccountIndexRoute,
+}
+
+const ShopAccountRouteWithChildren = ShopAccountRoute._addFileChildren(
+  ShopAccountRouteChildren,
+)
+
+interface ShopRouteChildren {
+  ShopAccountRoute: typeof ShopAccountRouteWithChildren
+  ShopCartRoute: typeof ShopCartRoute
+  ShopCheckoutRoute: typeof ShopCheckoutRoute
+  ShopOfflineRoute: typeof ShopOfflineRoute
+  ShopSearchRoute: typeof ShopSearchRoute
+  ShopAccountRegisterRoute: typeof ShopAccountRegisterRoute
+  ShopAccountSignInRoute: typeof ShopAccountSignInRoute
+  ShopCategorySlugRoute: typeof ShopCategorySlugRoute
+  ShopCollectionsBestSellersRoute: typeof ShopCollectionsBestSellersRoute
+  ShopCollectionsNewRoute: typeof ShopCollectionsNewRoute
+  ShopCollectionsSaleRoute: typeof ShopCollectionsSaleRoute
+  ShopHelpContactRoute: typeof ShopHelpContactRoute
+  ShopHelpFaqRoute: typeof ShopHelpFaqRoute
+  ShopHelpReturnsRoute: typeof ShopHelpReturnsRoute
+  ShopHelpShippingRoute: typeof ShopHelpShippingRoute
+  ShopOrderNumberRoute: typeof ShopOrderNumberRoute
+  ShopProductSlugRoute: typeof ShopProductSlugRoute
+}
+
+const ShopRouteChildren: ShopRouteChildren = {
+  ShopAccountRoute: ShopAccountRouteWithChildren,
+  ShopCartRoute: ShopCartRoute,
+  ShopCheckoutRoute: ShopCheckoutRoute,
+  ShopOfflineRoute: ShopOfflineRoute,
+  ShopSearchRoute: ShopSearchRoute,
+  ShopAccountRegisterRoute: ShopAccountRegisterRoute,
+  ShopAccountSignInRoute: ShopAccountSignInRoute,
+  ShopCategorySlugRoute: ShopCategorySlugRoute,
+  ShopCollectionsBestSellersRoute: ShopCollectionsBestSellersRoute,
+  ShopCollectionsNewRoute: ShopCollectionsNewRoute,
+  ShopCollectionsSaleRoute: ShopCollectionsSaleRoute,
+  ShopHelpContactRoute: ShopHelpContactRoute,
+  ShopHelpFaqRoute: ShopHelpFaqRoute,
+  ShopHelpReturnsRoute: ShopHelpReturnsRoute,
+  ShopHelpShippingRoute: ShopHelpShippingRoute,
+  ShopOrderNumberRoute: ShopOrderNumberRoute,
+  ShopProductSlugRoute: ShopProductSlugRoute,
+}
+
+const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren)
+
+interface AdminOrdersRouteChildren {
+  AdminOrdersNumberRoute: typeof AdminOrdersNumberRoute
+  AdminOrdersIndexRoute: typeof AdminOrdersIndexRoute
+}
+
+const AdminOrdersRouteChildren: AdminOrdersRouteChildren = {
+  AdminOrdersNumberRoute: AdminOrdersNumberRoute,
+  AdminOrdersIndexRoute: AdminOrdersIndexRoute,
+}
+
+const AdminOrdersRouteWithChildren = AdminOrdersRoute._addFileChildren(
+  AdminOrdersRouteChildren,
+)
+
+interface AdminProductsRouteChildren {
+  AdminProductsIdRoute: typeof AdminProductsIdRoute
+  AdminProductsNewRoute: typeof AdminProductsNewRoute
+  AdminProductsIndexRoute: typeof AdminProductsIndexRoute
+}
+
+const AdminProductsRouteChildren: AdminProductsRouteChildren = {
+  AdminProductsIdRoute: AdminProductsIdRoute,
+  AdminProductsNewRoute: AdminProductsNewRoute,
+  AdminProductsIndexRoute: AdminProductsIndexRoute,
+}
+
+const AdminProductsRouteWithChildren = AdminProductsRoute._addFileChildren(
+  AdminProductsRouteChildren,
+)
+
+interface AdminRouteChildren {
+  AdminOrdersRoute: typeof AdminOrdersRouteWithChildren
+  AdminProductsRoute: typeof AdminProductsRouteWithChildren
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminOrdersRoute: AdminOrdersRouteWithChildren,
+  AdminProductsRoute: AdminProductsRouteWithChildren,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ShopRoute: ShopRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  AdminSignInRoute: AdminSignInRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
