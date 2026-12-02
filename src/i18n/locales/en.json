@@ -263,7 +263,8 @@
       "lowStock": "{{n}} low-stock products",
       "pendingReviews": "{{n}} reviews to moderate",
       "openThreads": "{{n}} open conversations"
-    }
+    },
+    "ordersByShopper": "Orders by this shopper"
   },
   "analytics": {
     "aov": "Average order value",

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as D from "@radix-ui/react-dialog";
 import { ChevronLeft, Printer, X } from "lucide-react";
-import { useOrders, useSettings } from "@/store";
+import { useLoyalty, useOrders, useSettings } from "@/store";
 import { can } from "@/auth/rbac";
 import { Guard, PageHeader, useStaffRole } from "@/components/admin/ui";
 import { OrderDetail } from "@/components/shop/OrderDetail";
@@ -32,6 +32,20 @@ function Label({ o }: { o: Order }) {
   );
 }
 
+function Shopper({ o }: { o: Order }) {
+  const { t } = useTranslation();
+  const c = useLoyalty((s) => s.customers.find((x) => x.id === o.customerId));
+  const count = useOrders((s) => (o.customerId ? s.orders.filter((x) => x.customerId === o.customerId).length : 1));
+  return (
+    <section className="card-flat mb-4 grid gap-3 p-4 text-sm md:grid-cols-4" aria-label={t("admin.customer")}>
+      <div className="min-w-0"><p className="text-xs font-bold text-ink-500">{t("admin.customer")}</p><p className="truncate font-semibold">{c?.name ?? o.address.name}</p><p className="text-ink-600">{t(`roles.${c?.role ?? "guest"}`)}</p></div>
+      <div className="min-w-0"><p className="text-xs font-bold text-ink-500">{t("checkout.email")}</p><p className="truncate"><bdi dir="ltr">{c?.email ?? "—"}</bdi></p></div>
+      <div className="min-w-0"><p className="text-xs font-bold text-ink-500">{t("checkout.phone")}</p><p><bdi dir="ltr">{o.address.phone}</bdi></p></div>
+      <div className="min-w-0"><p className="text-xs font-bold text-ink-500">{t("admin.ordersByShopper")}</p><p>{count}</p></div>
+    </section>
+  );
+}
+
 function AdminOrder() {
   const { number } = Route.useParams();
   const { t } = useTranslation();
@@ -52,6 +66,7 @@ function AdminOrder() {
           {can(role, "ordersShipping", "refund") && ["shipped", "delivered"].includes(o.status) && <button className="btn-secondary" onClick={() => setOrderStatus(o.id, "refunded", by)}>{t("admin.refundOrder")}</button>}
         </div>
       } />
+      <Shopper o={o} />
       <OrderDetail order={o} />
       <D.Root open={label} onOpenChange={setLabel}>
         <D.Portal>
