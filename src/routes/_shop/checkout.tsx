@@ -98,9 +98,9 @@ function Checkout() {
     <div className="space-y-4">
       <div className="card-flat px-4"><CartLines /></div>
       <div className="card-flat space-y-4 p-4"><PromoField /><Totals regionId={addr.regionId} optionId={optionId} /></div>
-      <LoyaltyWidget compact redirect="/checkout" />
     </div>
   );
+  const loyalty = <LoyaltyWidget compact redirect="/checkout" />;
 
   return (
     <div className="container-x py-6 md:py-8">
@@ -112,6 +112,8 @@ function Checkout() {
           <span className="inline-flex items-center gap-1">{t("checkout.summary")}<ChevronDown className={`size-4 transition ${summaryOpen ? "rotate-180" : ""}`} /></span><Price amount={totals.total} />
         </button>
         {summaryOpen && <div className="mt-3">{summary}</div>}
+        {/* Loyalty balance + tier stay visible on phone/tablet (A.10 step 4) */}
+        <div className="mt-3">{loyalty}</div>
       </div>
       <div className="grid gap-8 lg:grid-cols-[7fr_5fr]">
         <div>
@@ -125,7 +127,7 @@ function Checkout() {
               <ol className="mb-6 flex gap-1" aria-label={t("checkout.steps")}>
                 {STEPS.map((s, i) => (
                   <li key={s} className="flex-1">
-                    <button type="button" disabled={i > step} onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined} className="w-full text-start">
+                    <button type="button" disabled={i > step} onClick={() => setStep(i)} aria-label={t(`checkout.${s}`)} aria-current={i === step ? "step" : undefined} className="w-full text-start">
                       <span className={`block h-1.5 -skew-x-[14deg] ${i <= step ? "bg-brand-gradient" : "bg-ink-200"}`} />
                       <span className={`mt-1 hidden text-xs font-semibold md:block ${i === step ? "text-brand-700" : "text-ink-600"}`}>{t(`checkout.${s}`)}</span>
                     </button>
@@ -199,7 +201,7 @@ function Checkout() {
             </>
           )}
         </div>
-        <aside className="hidden lg:block"><div className="sticky top-36">{summary}</div></aside>
+        <aside className="hidden lg:block"><div className="sticky top-36 space-y-4">{summary}{loyalty}</div></aside>
       </div>
     </div>
   );

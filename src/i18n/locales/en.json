@@ -152,6 +152,12 @@
       "earn": "Earned",
       "redeem": "Redeemed",
       "adjust": "Adjustment"
+    },
+    "ref": {
+      "order": "Order {{number}}",
+      "pointsUsed": "Points used · {{number}}",
+      "reversal": "Reversal · {{number}}",
+      "perk": "Perk: {{perk}}"
     }
   },
   "support": {
@@ -295,7 +301,8 @@
     "no": "No",
     "yes": "Yes",
     "save": "Save",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "notifications": "Notifications"
   },
   "errors": {
     "errorBody": "Something went wrong. Please try again.",

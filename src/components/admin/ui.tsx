@@ -66,9 +66,22 @@ export function DataTable<T>({ rows, cols, rowKey, empty }: { rows: T[]; cols: C
 
 export function Tabs<K extends string>({ tabs, value, onChange }: { tabs: { key: K; label: string }[]; value: K; onChange: (k: K) => void }) {
   return (
-    <div role="tablist" className="no-scrollbar mb-4 flex overflow-x-auto border-b border-ink-200">
+    <div role="tablist" className="no-scrollbar mb-4 flex overflow-x-auto border-b border-ink-200"
+      onKeyDown={(e) => {
+        // Arrow keys move between tabs (mirrored in RTL), Home/End jump to the ends.
+        const idx = tabs.findIndex((x) => x.key === value);
+        const rtl = document.documentElement.dir === "rtl";
+        const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+        const nextIdx = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : step ? (idx + step + tabs.length) % tabs.length : -1;
+        const next = tabs[nextIdx];
+        if (!next) return;
+        e.preventDefault();
+        const list = e.currentTarget;
+        onChange(next.key);
+        requestAnimationFrame(() => list.querySelector<HTMLElement>('[aria-selected="true"]')?.focus());
+      }}>
       {tabs.map((tb) => (
-        <button key={tb.key} role="tab" aria-selected={value === tb.key} onClick={() => onChange(tb.key)} className={`relative min-h-11 whitespace-nowrap px-4 font-semibold ${value === tb.key ? "text-brand-700" : "text-ink-600"}`}>
+        <button key={tb.key} role="tab" aria-selected={value === tb.key} tabIndex={value === tb.key ? 0 : -1} onClick={() => onChange(tb.key)} className={`relative min-h-11 whitespace-nowrap px-4 font-semibold ${value === tb.key ? "text-brand-700" : "text-ink-600"}`}>
           {tb.label}{value === tb.key && <span className="absolute inset-x-2 bottom-0 h-[3px] -skew-x-[14deg] bg-brand-gradient" />}
         </button>
       ))}

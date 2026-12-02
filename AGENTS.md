@@ -45,3 +45,6 @@ use the editor.
 - Wishlist/Cart smart finder: src/lib/item-finder.functions.ts is the only server code (user-approved exception to UI-only); client sends the visible items, server returns ids filtered to those sent. Why: catalogue lives in browser stores.
 - Cross-tab live updates: syncAcrossTabs() in src/store/index.ts rehydrates a persisted store on the storage event. Why: admin and storefront in separate tabs must agree without reload.
 - Saved English: inline LANG_GATE script in __root hides body until applyDir() runs after i18n switches. Why: SSR always renders Arabic, so English shoppers otherwise see an Arabic first frame.
+- Client restore (stores + saved language) waits in use-restore.ts until matched route chunks load and <main> content is hydrated. Why: lazy leaf pages otherwise hydrate in English against Arabic SSR (mismatch/flash).
+- Loyalty ledger entries carry a machine `ref` (order/pointsUsed/reversal/perk) worded via ledgerNote(); `note` is only staff free text. Why: system notes must follow the shopper's language.
+- Form field ids use useId() in reusable components. Why: checkout/listing render the same component twice (phone + desktop), and fixed ids break label links.

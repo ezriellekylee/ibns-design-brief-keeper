@@ -152,6 +152,12 @@
       "earn": "كسب",
       "redeem": "استبدال",
       "adjust": "تعديل"
+    },
+    "ref": {
+      "order": "طلب {{number}}",
+      "pointsUsed": "نقاط مستخدمة · {{number}}",
+      "reversal": "استرجاع · {{number}}",
+      "perk": "ميزة: {{perk}}"
     }
   },
   "support": {
@@ -295,7 +301,8 @@
     "no": "لا",
     "yes": "نعم",
     "save": "حفظ",
-    "skip": "تخطَّ إلى المحتوى"
+    "skip": "تخطَّ إلى المحتوى",
+    "notifications": "الإشعارات"
   },
   "errors": {
     "errorBody": "حدث خطأ ما. حاول مرة أخرى.",

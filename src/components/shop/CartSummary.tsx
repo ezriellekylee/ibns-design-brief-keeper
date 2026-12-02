@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { useCart } from "@/store";
 import { useCartView } from "@/hooks/use-shop";
@@ -9,11 +9,12 @@ export function PromoField() {
   const { promoCode, setPromo } = useCart();
   const { promo, promoError } = useCartView();
   const [code, setCode] = useState(promoCode ?? "");
+  const promoId = useId();
   return (
     <div>
-      <label htmlFor="promo" className="label">{t("cart.promoCode")}</label>
+      <label htmlFor={promoId} className="label">{t("cart.promoCode")}</label>
       <div className="flex gap-2">
-        <input id="promo" value={code} onChange={(e) => setCode(e.target.value)} className="field uppercase" dir="ltr" autoComplete="off" />
+        <input id={promoId} value={code} onChange={(e) => setCode(e.target.value)} className="field uppercase" dir="ltr" autoComplete="off" />
         <button type="button" className="btn-secondary" onClick={() => setPromo(code.trim() || null)}>{t("cart.apply")}</button>
       </div>
       <p aria-live="polite" className="mt-1 text-sm">

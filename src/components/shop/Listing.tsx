@@ -1,5 +1,5 @@
 import { SlidersHorizontal, ArrowUpDown, X } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { useCatalog, usePromotions } from "@/store";
 import { useLang, useNow } from "@/hooks/use-shop";
@@ -53,16 +53,17 @@ export function Listing({ title, base, search, onSearch, hideCategory, intro }: 
   const Check = ({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: ReactNode }) => (
     <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={checked} onChange={onChange} className="size-5 accent-brand-500" />{label}</label>
   );
+  const pid = useId();
   const filterUi = (
     <div className="px-4 lg:px-0">
       {!hideCategory && <Group title={t("filters.category")}>{cats.map((c) => <Check key={c.id} checked={filters.categories.includes(c.id)} onChange={() => toggleList("cat", c.id)} label={c.name[lang]} />)}</Group>}
       <Group title={t("filters.price")}>
         <div className="flex items-center gap-2" dir="ltr">
-          <label className="sr-only" htmlFor="pmin">{t("filters.min")}</label>
-          <input id="pmin" type="number" step="0.001" min={0} inputMode="decimal" placeholder={t("filters.min")} defaultValue={search.min} onBlur={(e) => setVal("min", e.target.value ? Number(e.target.value) : undefined)} className="field" />
+          <label className="sr-only" htmlFor={`${pid}-min`}>{t("filters.min")}</label>
+          <input id={`${pid}-min`} type="number" step="0.001" min={0} inputMode="decimal" placeholder={t("filters.min")} defaultValue={search.min} onBlur={(e) => setVal("min", e.target.value ? Number(e.target.value) : undefined)} className="field" />
           <span>–</span>
-          <label className="sr-only" htmlFor="pmax">{t("filters.max")}</label>
-          <input id="pmax" type="number" step="0.001" min={0} inputMode="decimal" placeholder={t("filters.max")} defaultValue={search.max} onBlur={(e) => setVal("max", e.target.value ? Number(e.target.value) : undefined)} className="field" />
+          <label className="sr-only" htmlFor={`${pid}-max`}>{t("filters.max")}</label>
+          <input id={`${pid}-max`} type="number" step="0.001" min={0} inputMode="decimal" placeholder={t("filters.max")} defaultValue={search.max} onBlur={(e) => setVal("max", e.target.value ? Number(e.target.value) : undefined)} className="field" />
         </div>
       </Group>
       {sizes.length > 0 && <Group title={t("product.size")}><div className="flex flex-wrap gap-2" dir="ltr">{sizes.map((s) => <button key={s} type="button" aria-pressed={filters.sizes.includes(s)} onClick={() => toggleList("size", s)} className={`min-h-10 min-w-10 rounded border px-2 text-sm font-semibold ${filters.sizes.includes(s) ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink-300"}`}>{s}</button>)}</div></Group>}

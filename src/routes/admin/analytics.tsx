@@ -46,7 +46,7 @@ function Analytics() {
         <h2 className="mb-3 font-bold">{t("analytics.volume")}</h2>
         <div className="h-64" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data.series}><CartesianGrid stroke="#E2E2E5" /><XAxis dataKey="d" fontSize={11} /><YAxis allowDecimals={false} fontSize={11} /><Tooltip /><Line type="monotone" dataKey="n" name={t("analytics.orders")} stroke="#C50034" strokeWidth={2} dot={false} /></LineChart>
+            <LineChart data={data.series}><CartesianGrid stroke="var(--color-ink-200)" /><XAxis dataKey="d" fontSize={11} /><YAxis allowDecimals={false} fontSize={11} /><Tooltip /><Line type="monotone" dataKey="n" name={t("analytics.orders")} stroke="var(--color-brand-500)" strokeWidth={2} dot={false} /></LineChart>
           </ResponsiveContainer>
         </div>
       </section>

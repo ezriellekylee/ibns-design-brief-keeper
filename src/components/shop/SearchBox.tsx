@@ -72,7 +72,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           placeholder={t("search.placeholder")} autoComplete="off"
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(-1); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
-          className="min-w-0 flex-1 bg-transparent py-2 text-base outline-hidden placeholder:text-ink-400"
+          className="min-w-0 flex-1 bg-transparent py-2 text-base outline-hidden placeholder:text-ink-500"
         />
         {q && <button type="button" onClick={() => { setQ(""); setDq(""); }} aria-label={t("search.clear")} className="text-ink-500"><X className="size-4" /></button>}
       </div>

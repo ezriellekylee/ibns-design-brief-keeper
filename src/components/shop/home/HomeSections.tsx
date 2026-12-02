@@ -63,11 +63,12 @@ export function HeroSlider() {
   return (
     <section aria-roledescription="carousel" aria-label={t("home.hero.label")} className="relative overflow-hidden bg-ink-900"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
+      onKeyDown={(e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); const fwd = (e.key === "ArrowRight") !== isRtl; go(i + (fwd ? 1 : -1)); }}
       onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
       onTouchEnd={(e) => { const s = touchX.current; const x = e.changedTouches[0]?.clientX; if (s == null || x == null || Math.abs(x - s) < 40) return; const fwd = (x < s) !== isRtl; go(i + (fwd ? 1 : -1)); }}>
       <div className="relative aspect-[4/5] md:aspect-[16/9] lg:aspect-[21/8]">
         {slides.map((s, n) => (
-          <div key={s.k} aria-hidden={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <div key={s.k} aria-hidden={n !== i} inert={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             <img src={s.img} alt="" width={1792} height={1008} loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : "auto"}
               className={`size-full object-cover object-[70%_center] transition-transform duration-[6000ms] ease-out rtl:-scale-x-100 ${n === i ? "scale-105" : "scale-100"}`} />
             <div className={`absolute inset-0 ${s.dark ? "hero-overlay-dark" : "hero-overlay-light"}`} />

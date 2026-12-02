@@ -64,7 +64,7 @@ export function placeOrder(input: Omit<Order, "id" | "number" | "status" | "time
   useCatalog.getState().addUnitsSold(order.lines);
   if (order.perkId && order.customerId) {
     const perk = useLoyalty.getState().perks.find((p) => p.id === order.perkId);
-    if (perk) useLoyalty.getState().addEntry({ customerId: order.customerId, kind: "redeem", points: -perk.costPoints, orderId: order.id, note: `Perk: ${perk.name.en}` });
+    if (perk) useLoyalty.getState().addEntry({ customerId: order.customerId, kind: "redeem", points: -perk.costPoints, orderId: order.id, ref: { key: "perk", perkId: perk.id, number: order.number } });
   }
   creditPointsAtPayment(order);
   useCart.getState().clear();
@@ -77,9 +77,9 @@ function creditPointsAtPayment(order: Order) {
   const L = useLoyalty.getState();
   const c = L.customers.find((x) => x.id === order.customerId);
   if (c?.role !== "loyalty") return;
-  if (order.pointsRedeemed) L.addEntry({ customerId: c.id, kind: "redeem", points: -order.pointsRedeemed, orderId: order.id, note: `Points used · ${order.number}` });
+  if (order.pointsRedeemed) L.addEntry({ customerId: c.id, kind: "redeem", points: -order.pointsRedeemed, orderId: order.id, ref: { key: "pointsUsed", number: order.number } });
   const earned = pointsEarned(order.total, useSettings.getState().pointsPerCurrencyUnit);
-  if (earned > 0) L.addEntry({ customerId: c.id, kind: "earn", points: earned, orderId: order.id, note: `Order ${order.number}` });
+  if (earned > 0) L.addEntry({ customerId: c.id, kind: "earn", points: earned, orderId: order.id, ref: { key: "order", number: order.number } });
   useOrders.getState().update(order.id, (prev) => ({ ...prev, pointsCredited: true, pointsEarned: earned }));
 }
 
@@ -88,7 +88,7 @@ function reversePoints(o: Order) {
   const L = useLoyalty.getState();
   if (!o.customerId) return;
   const back = (o.pointsRedeemed ?? 0) - (o.pointsEarned ?? 0);
-  if (back !== 0) L.addEntry({ customerId: o.customerId, kind: "adjust", points: back, orderId: o.id, note: `Reversal · ${o.number}` });
+  if (back !== 0) L.addEntry({ customerId: o.customerId, kind: "adjust", points: back, orderId: o.id, ref: { key: "reversal", number: o.number } });
 }
 
 export function genTracking(): string {

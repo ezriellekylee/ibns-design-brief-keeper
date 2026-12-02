@@ -89,13 +89,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { t } = useTranslation();
   useEffect(() => {
     initInstallCapture();
   }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
-      <Toaster position="top-center" />
+      <Toaster position="top-center" containerAriaLabel={t("common.notifications")} />
     </QueryClientProvider>
   );
 }

@@ -38,7 +38,7 @@ export function VariantSelectors({ sel }: { sel: ReturnType<typeof useVariantSel
               const ok = sel.sizeAvail(s);
               return (
                 <button key={s} type="button" onClick={() => sel.setSize(s)} aria-pressed={sel.size === s}
-                  className={`min-h-11 min-w-11 rounded border px-3 font-semibold ${sel.size === s ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink-300"} ${ok ? "" : "text-ink-400 line-through"}`}>
+                  className={`min-h-11 min-w-11 rounded border px-3 font-semibold ${sel.size === s ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink-300"} ${ok ? "" : "text-ink-500 line-through"}`}>
                   {s}
                 </button>
               );

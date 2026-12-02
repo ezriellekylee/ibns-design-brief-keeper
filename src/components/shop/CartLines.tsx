@@ -16,7 +16,7 @@ export function CartLines({ onNavigate, rows: given }: { onNavigate?: () => void
     <ul className="divide-y divide-ink-200">
       {rows.map((r) => (
         <li key={r.variantId} className="flex gap-3 py-3">
-          <Link to="/product/$slug" params={{ slug: r.product.slug }} onClick={onNavigate} className="shrink-0"><img src={r.product.images[0]} alt="" className="size-20 rounded object-cover" /></Link>
+          <Link to="/product/$slug" params={{ slug: r.product.slug }} onClick={onNavigate} className="shrink-0" tabIndex={-1} aria-hidden="true"><img src={r.product.images[0]} alt="" className="size-20 rounded object-cover" /></Link>
           <div className="min-w-0 flex-1 space-y-1">
             <Link to="/product/$slug" params={{ slug: r.product.slug }} onClick={onNavigate} className="line-clamp-2 text-sm font-semibold">{r.product.name[lang]}</Link>
             <p className="text-xs text-ink-500">{[r.variant.size && `${t("product.size")}: ${r.variant.size}`, r.variant.color?.name[lang]].filter(Boolean).join(" · ")}</p>

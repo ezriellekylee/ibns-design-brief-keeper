@@ -43,7 +43,7 @@ function Gallery({ p }: { p: Product }) {
       {/* Mobile/Tablet: swipe strip with dots, tap for fullscreen */}
       <div className="lg:hidden">
         <div ref={strip} onScroll={onScroll} className="no-scrollbar -mx-4 flex snap-x snap-mandatory overflow-x-auto md:mx-0">
-          {p.images.map((src, k) => <button key={src} type="button" onClick={() => { setI(k); setFull(true); }} className="aspect-square w-full shrink-0 snap-center bg-ink-100"><img src={src} alt={k === 0 ? p.name[lang] : ""} loading={k === 0 ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover" /></button>)}
+          {p.images.map((src, k) => <button key={src} type="button" aria-label={`${p.name[lang]} · ${t("product.image", { n: k + 1 })}`} onClick={() => { setI(k); setFull(true); }} className="aspect-square w-full shrink-0 snap-center bg-ink-100"><img src={src} alt={k === 0 ? p.name[lang] : ""} loading={k === 0 ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover" /></button>)}
         </div>
         <div className="mt-2 flex justify-center gap-1.5" aria-hidden>{p.images.map((s, k) => <span key={s} className={`h-1.5 w-5 -skew-x-[14deg] ${i === k ? "bg-brand-500" : "bg-ink-200"}`} />)}</div>
       </div>

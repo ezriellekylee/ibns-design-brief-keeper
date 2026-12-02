@@ -10,6 +10,7 @@ import { Guard, PageHeader, DataTable, Tabs, MoneyInput, useStaffRole } from "@/
 import { formatDate, formatNumber } from "@/lib/format";
 import { tierFor } from "@/lib/selectors";
 import { useLang } from "@/hooks/use-shop";
+import { ledgerNote } from "@/lib/ledger-note";
 import type { LedgerEntry, LoyaltyTier, Perk } from "@/types";
 
 export const Route = createFileRoute("/admin/loyalty")({ component: () => <Guard module="loyaltyRules"><LoyaltyAdmin /></Guard> });
@@ -64,9 +65,9 @@ function LoyaltyAdmin() {
           { key: "c", label: t("admin.customer"), cell: (e) => L.customers.find((c) => c.id === e.customerId)?.name ?? e.customerId },
           { key: "k", label: t("loyaltyAdmin.kind"), cell: (e) => t(`loyalty.kind.${e.kind}`) },
           { key: "p", label: t("loyaltyAdmin.points"), cell: (e) => <span dir="ltr" className={e.points < 0 ? "text-brand-700" : "text-success"}>{e.points > 0 ? "+" : ""}{formatNumber(e.points, lang)}</span> },
-          { key: "o", label: t("order.number"), cell: (e) => e.orderId ?? "—" },
+          { key: "o", label: t("order.number"), cell: (e) => e.ref?.number ?? "—" },
           { key: "s", label: t("loyaltyAdmin.staff"), cell: (e) => (e.staffId ? t(`roles.${e.staffId}`, { defaultValue: e.staffId }) : "—") },
-          { key: "n", label: t("loyaltyAdmin.note"), cell: (e) => e.note ?? "" },
+          { key: "n", label: t("loyaltyAdmin.note"), cell: (e) => ledgerNote(e, t, lang, L.perks) },
         ]} />
       )}
       {tab === "customers" && (
