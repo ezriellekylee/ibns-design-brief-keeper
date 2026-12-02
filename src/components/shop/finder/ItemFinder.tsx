@@ -21,8 +21,8 @@ export function ItemFinder({ items }: { items: FinderItem[] }) {
   const run = useServerFn(findItems);
   const m = useMutation<FinderResult, Error, string>({
     mutationFn: (query) => run({ data: { query, lang, items: items.map(({ p, price, stock }) => ({
-      id: p.id, name: p.name[lang], category: cats.find((c) => c.id === p.categoryId)?.name[lang] ?? "",
-      description: p.description[lang].slice(0, 600), tags: p.tags.slice(0, 20), price, stock,
+      id: p.id, name: `${p.name.en} / ${p.name.ar}`, category: ((c) => c ? `${c.name.en} / ${c.name.ar}` : "")(cats.find((c) => c.id === p.categoryId)),
+      description: `${p.description.en.slice(0, 600)} / ${p.description.ar.slice(0, 600)}`, tags: p.tags.slice(0, 20), price, stock,
       availability: stock <= 0 ? "out" : stock <= low ? "low" : "in",
     })) } }),
   });
