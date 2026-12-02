@@ -22,6 +22,8 @@ if (!i18n.isInitialized) {
 export function applyDir(lng: Lang) {
   document.documentElement.lang = lng;
   document.documentElement.dir = lng === "ar" ? "rtl" : "ltr";
+  // Reveal only after React has redrawn in the saved language (see LANG_GATE in __root).
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.removeAttribute("data-lang-pending")));
 }
 
 /** Client-only: read saved language (ibns.lang) after hydration. */

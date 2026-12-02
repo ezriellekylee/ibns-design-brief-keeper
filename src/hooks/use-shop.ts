@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCart, useCatalog, useLoyalty, usePromotions, useSession, useSettings, useActivity } from "@/store";
-import { computeTotals, salePrice, validatePromo } from "@/lib/selectors";
+import { clampPointsToRedeem, computeTotals, salePrice, validatePromo } from "@/lib/selectors";
 import type { CustomerRole } from "@/auth/rbac";
 import type { Lang, Product, Variant } from "@/types";
 
@@ -41,7 +41,7 @@ export interface CartRow { productId: string; variantId: string; qty: number; pr
 
 /** Cart lines joined with catalog + live totals. */
 export function useCartView(regionId?: string, optionId?: string) {
-  const { lines, promoCode, perkId } = useCart();
+  const { lines, promoCode, perkId, pointsToUse } = useCart();
   const products = useCatalog((s) => s.products);
   const markdowns = usePromotions((s) => s.markdowns);
   const promos = usePromotions((s) => s.promoCodes);
@@ -65,8 +65,9 @@ export function useCartView(regionId?: string, optionId?: string) {
     const region = settings.regions.find((r) => r.id === (regionId ?? customer?.addresses[0]?.regionId)) ?? settings.regions[0];
     const option = settings.shippingOptions.find((o) => o.id === optionId) ?? settings.shippingOptions[0];
     const shippingFee = rows.length ? (region?.fee ?? 0) + (option?.extraFee ?? 0) : 0;
-    const totals = computeTotals({ subtotal, promo, perk, shippingFee, taxRatePercent: settings.taxRatePercent });
+    const spendable = customer?.role === "loyalty" ? Math.max(0, customer.points - (perk?.costPoints ?? 0)) : 0;
+    const totals = computeTotals({ subtotal, promo, perk, shippingFee, taxRatePercent: settings.taxRatePercent, pointsToUse: clampPointsToRedeem(pointsToUse, spendable), pointsPerOmr: settings.pointsPerOmr });
     const count = rows.reduce((s, r) => s + r.qty, 0);
-    return { rows, totals, promo, promoError: promoRes && !promoRes.ok ? promoRes.error : null, perk, count };
-  }, [lines, promoCode, perkId, products, markdowns, promos, perks, settings, customer, now, regionId, optionId]);
+    return { rows, totals, promo, promoError: promoRes && !promoRes.ok ? promoRes.error : null, perk, count, spendable };
+  }, [lines, promoCode, perkId, pointsToUse, products, markdowns, promos, perks, settings, customer, now, regionId, optionId]);
 }

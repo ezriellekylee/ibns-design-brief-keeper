@@ -617,5 +617,17 @@
       "credits": "The finder is unavailable right now.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "points": {
+    "line": "Points used ({{points}})",
+    "earned": "Points earned",
+    "used": "Points used",
+    "rate": "Points worth OMR 1.000 when spent",
+    "title": "Use points",
+    "available": "Available: {{points}} points",
+    "label": "Points to use",
+    "useAll": "Use all",
+    "clear": "Remove",
+    "worth": "Worth"
   }
 }

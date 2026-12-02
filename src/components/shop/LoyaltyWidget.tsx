@@ -2,8 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useCart, useLoyalty } from "@/store";
-import { useCustomer, useLang } from "@/hooks/use-shop";
-import { canRedeem, nextTier, tierFor } from "@/lib/selectors";
+import { useCartView, useCustomer, useLang } from "@/hooks/use-shop";
+import { Price } from "@/components/shop/Price";
+import { canRedeem, clampPointsToRedeem, nextTier, tierFor } from "@/lib/selectors";
 import { formatNumber } from "@/lib/format";
 import { Progress } from "@/components/ui/progress";
 
@@ -49,6 +50,31 @@ export function LoyaltyWidget({ compact = false, redirect }: { compact?: boolean
           );
         })}
       </ul>
+      {compact && <SpendPoints />}
+    </div>
+  );
+}
+
+/** Spend any number of points as money off (loyalty members, cart + checkout). */
+function SpendPoints() {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const pointsToUse = useCart((s) => s.pointsToUse);
+  const setPointsToUse = useCart((s) => s.setPointsToUse);
+  const { totals, spendable, rows } = useCartView();
+  if (!rows.length) return null;
+  return (
+    <div className="space-y-2 border-t border-ink-200 pt-3">
+      <p className="text-sm font-bold">{t("points.title")}</p>
+      <p className="text-xs text-ink-600">{t("points.available", { points: formatNumber(spendable, lang) })}</p>
+      <div className="flex gap-2">
+        <label htmlFor="use-points" className="sr-only">{t("points.label")}</label>
+        <input id="use-points" type="number" inputMode="numeric" min={0} max={spendable} step={1} className="field min-w-0 flex-1" value={pointsToUse || ""} placeholder="0"
+          onChange={(e) => setPointsToUse(clampPointsToRedeem(Number(e.target.value), spendable))} />
+        <button type="button" className="btn-secondary shrink-0 px-3 text-sm" disabled={spendable <= 0} onClick={() => setPointsToUse(spendable)}>{t("points.useAll")}</button>
+        {pointsToUse > 0 && <button type="button" className="btn-ghost shrink-0 px-2 text-sm" onClick={() => setPointsToUse(0)}>{t("points.clear")}</button>}
+      </div>
+      {totals.pointsCredit > 0 && <p className="text-sm text-success">{t("points.worth")}: <Price amount={totals.pointsCredit} /></p>}
     </div>
   );
 }

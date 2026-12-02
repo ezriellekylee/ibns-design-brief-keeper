@@ -77,6 +77,7 @@ function Checkout() {
     return Object.keys(e).length === 0;
   };
   const next = () => { if (validate()) setStep((s) => Math.min(STEPS.length - 1, s + 1)); };
+  const payNow: "card" | "wallet" = settings.payments[pay] ? pay : settings.payments.card ? "card" : "wallet";
   const place = () => {
     setProcessing(true);
     setTimeout(() => {
@@ -85,8 +86,9 @@ function Checkout() {
         lines: rows.map((r) => ({ productId: r.productId, variantId: r.variantId, qty: r.qty, unitPrice: r.unitPrice })),
         subtotal: totals.subtotal, ...(promo && promoCode ? { promoCode: promo.code } : {}), promoDiscount: totals.promoDiscount,
         ...(perk ? { perkId: perk.id } : {}), loyaltyCredit: totals.loyaltyCredit,
+        ...(totals.pointsUsed > 0 ? { pointsRedeemed: totals.pointsUsed, pointsCredit: totals.pointsCredit } : {}),
         shippingOptionId: optionId, regionId: addr.regionId, shippingFee: totals.shippingFee, taxRatePercent: settings.taxRatePercent, tax: totals.tax, total: totals.total,
-        paymentMethod: pay, address: addr,
+        paymentMethod: payNow, address: addr,
       });
       void navigate({ to: "/order/$number", params: { number: o.number } });
     }, 1500);

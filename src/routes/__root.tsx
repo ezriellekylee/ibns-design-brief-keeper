@@ -41,6 +41,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const LANG_GATE = `try{if(localStorage.getItem("ibns.lang")==="en"){var d=document.documentElement;d.setAttribute("data-lang-pending","");setTimeout(function(){d.removeAttribute("data-lang-pending")},4000)}}catch(e){}`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -74,8 +76,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
-      <head><HeadContent /></head>
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        {/* Hide the page until a saved non-Arabic language is applied, so English shoppers never see an Arabic first frame. */}
+        <script dangerouslySetInnerHTML={{ __html: LANG_GATE }} />
+        <HeadContent />
+      </head>
       <body>{children}<Scripts /></body>
     </html>
   );

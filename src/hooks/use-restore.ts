@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { startTransition, useEffect } from "react";
 import i18n, { applyDir, readSavedLang } from "@/i18n";
 import { hydrateStores, syncAcrossTabs, useLocale } from "@/store";
 import { registerPwa } from "@/lib/pwa";
@@ -15,7 +15,10 @@ export function useRestoreClientState() {
     void hydrateStores();
     syncAcrossTabs();
     const saved = readSavedLang();
-    if (saved && saved !== i18n.language) { void i18n.changeLanguage(saved); useLocale.setState({ lang: saved }); }
+    // Transition: lets React finish hydrating suspended parts of the page before redrawing in the saved language.
+    startTransition(() => {
+      if (saved && saved !== i18n.language) { void i18n.changeLanguage(saved); useLocale.setState({ lang: saved }); }
+    });
     applyDir(saved ?? "ar");
     registerPwa();
   }, []);

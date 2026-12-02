@@ -66,8 +66,29 @@ export function placeOrder(input: Omit<Order, "id" | "number" | "status" | "time
     const perk = useLoyalty.getState().perks.find((p) => p.id === order.perkId);
     if (perk) useLoyalty.getState().addEntry({ customerId: order.customerId, kind: "redeem", points: -perk.costPoints, orderId: order.id, note: `Perk: ${perk.name.en}` });
   }
+  creditPointsAtPayment(order);
   useCart.getState().clear();
   return order;
+}
+
+/** Points are spent and earned the moment a card/wallet payment goes through (loyalty members only). */
+function creditPointsAtPayment(order: Order) {
+  if (!order.customerId) return;
+  const L = useLoyalty.getState();
+  const c = L.customers.find((x) => x.id === order.customerId);
+  if (c?.role !== "loyalty") return;
+  if (order.pointsRedeemed) L.addEntry({ customerId: c.id, kind: "redeem", points: -order.pointsRedeemed, orderId: order.id, note: `Points used · ${order.number}` });
+  const earned = pointsEarned(order.total, useSettings.getState().pointsPerCurrencyUnit);
+  if (earned > 0) L.addEntry({ customerId: c.id, kind: "earn", points: earned, orderId: order.id, note: `Order ${order.number}` });
+  useOrders.getState().update(order.id, (prev) => ({ ...prev, pointsCredited: true, pointsEarned: earned }));
+}
+
+/** Cancel/refund: take back points earned on the order and return points spent on it. */
+function reversePoints(o: Order) {
+  const L = useLoyalty.getState();
+  if (!o.customerId) return;
+  const back = (o.pointsRedeemed ?? 0) - (o.pointsEarned ?? 0);
+  if (back !== 0) L.addEntry({ customerId: o.customerId, kind: "adjust", points: back, orderId: o.id, note: `Reversal · ${o.number}` });
 }
 
 export function genTracking(): string {
@@ -94,14 +115,7 @@ export function setOrderStatus(orderId: string, status: OrderStatus, by: string)
       if (v) cat.setVariantStock(l.productId, l.variantId, v.stock + l.qty);
     }
   }
-  if (status === "delivered" && o.customerId && !o.pointsCredited) {
-    const c = useLoyalty.getState().customers.find((x) => x.id === o.customerId);
-    if (c?.role === "loyalty") {
-      const pts = pointsEarned(o.total, useSettings.getState().pointsPerCurrencyUnit);
-      if (pts > 0) useLoyalty.getState().addEntry({ customerId: c.id, kind: "earn", points: pts, orderId: o.id, note: `Order ${o.number}` });
-    }
-    useOrders.getState().update(orderId, (prev) => ({ ...prev, pointsCredited: true }));
-  }
+  if ((status === "cancelled" || status === "refunded") && o.customerId && o.status !== "cancelled" && o.status !== "refunded") reversePoints(o);
   toast.success(i18n.t("toast.trackingSent"));
 }
 

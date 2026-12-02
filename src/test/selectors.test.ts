@@ -168,3 +168,23 @@ describe("organize wishlist / cart items", () => {
     expect(parseOrganizeSearch({ sort: "priceAsc", stock: "in", cat: "shoes" })).toEqual({ sort: "priceAsc", stock: "in", cat: "shoes" });
   });
 });
+
+import { clampPointsToRedeem, pointsCreditValue } from "@/lib/selectors";
+describe("points spent as money off", () => {
+  it("100 points are worth OMR 1.000 at the sample rate", () => { expect(pointsCreditValue(250, 100)).toBe(2.5); });
+  it("can't spend more than the balance, or negative/fractional points", () => {
+    expect(clampPointsToRedeem(900, 420)).toBe(420);
+    expect(clampPointsToRedeem(-5, 420)).toBe(0);
+    expect(clampPointsToRedeem(12.7, 420)).toBe(12);
+  });
+  it("comes off as its own line and never below the delivery fee", () => {
+    const t = computeTotals({ subtotal: 5, shippingFee: 1.5, taxRatePercent: 0, pointsToUse: 10000, pointsPerOmr: 100 });
+    expect(t.pointsCredit).toBe(5);
+    expect(t.pointsUsed).toBe(500);
+    expect(t.total).toBe(1.5);
+  });
+  it("is applied after promo and perk", () => {
+    const t = computeTotals({ subtotal: 20, promo: { code: "X", type: "fixed", value: 5, minSubtotal: 0, startsAt: "", endsAt: "" } as never, shippingFee: 0, taxRatePercent: 0, pointsToUse: 300, pointsPerOmr: 100 });
+    expect(t.promoDiscount).toBe(5); expect(t.pointsCredit).toBe(3); expect(t.total).toBe(12);
+  });
+});

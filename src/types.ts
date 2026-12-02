@@ -58,6 +58,8 @@ export interface Order {
   status: OrderStatus; trackingNumber?: string;
   timeline: { status: OrderStatus | "trackingUpdate"; at: string; note?: string; by?: string }[];
   reviewPromptSent: boolean; pointsCredited: boolean;
+  /** Points spent as money off, their OMR value, and points earned at payment. */
+  pointsRedeemed?: number; pointsCredit?: number; pointsEarned?: number;
   createdAt: string;
 }
 export interface LoyaltyTier { id: string; name: L10n; minPoints: number; perkIds: string[] }

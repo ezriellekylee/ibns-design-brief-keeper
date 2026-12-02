@@ -45,6 +45,7 @@ export function Totals({ regionId, optionId, hidden }: { regionId?: string; opti
       <Row k={hidden && hidden.count > 0 ? t("cart.subtotalAll") : t("cart.subtotal")} v={totals.subtotal} />
       {promo && <Row k={`${t("cart.discount")} (${promo.code})`} v={totals.promoDiscount} neg />}
       {perk && (totals.loyaltyCredit > 0 ? <Row k={t("cart.loyaltyCredit")} v={totals.loyaltyCredit} neg /> : <div className="flex justify-between text-sm"><dt>{t("cart.loyaltyCredit")}</dt><dd className="text-brand-700">{perk.name.en === "Free shipping" ? t("loyalty.freeShipping") : ""}</dd></div>)}
+      {totals.pointsCredit > 0 && <Row k={t("points.line", { points: totals.pointsUsed })} v={totals.pointsCredit} neg />}
       <Row k={t("cart.shipping")} v={totals.shippingFee} />
       <Row k={t("cart.tax")} v={totals.tax} />
       <Row k={t("cart.total")} v={totals.total} strong />

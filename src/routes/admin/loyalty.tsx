@@ -21,7 +21,7 @@ function LoyaltyAdmin() {
   const role = useStaffRole();
   const staffRole = useSession((s) => s.staffRole);
   const L = useLoyalty();
-  const { pointsPerCurrencyUnit, patch } = useSettings();
+  const { pointsPerCurrencyUnit, pointsPerOmr, patch } = useSettings();
   const rules = can(role, "loyaltyRules", "editRules");
   const tabs: { key: Tab; label: string }[] = [
     ...(can(role, "loyaltyRules", "viewRules") ? [{ key: "rules" as Tab, label: t("loyaltyAdmin.rules") }, { key: "tiers" as Tab, label: t("loyaltyAdmin.tiers") }, { key: "perks" as Tab, label: t("loyaltyAdmin.perks") }] : []),
@@ -41,6 +41,8 @@ function LoyaltyAdmin() {
         <div className="card-flat max-w-md space-y-3 p-4">
           <label className="label" htmlFor="ppu">{t("loyaltyAdmin.pointsPer")}</label>
           <input id="ppu" type="number" min={0} step="0.1" className="field" readOnly={!rules} value={pointsPerCurrencyUnit} onChange={(e) => patch({ pointsPerCurrencyUnit: Number(e.target.value) })} />
+          <label className="label" htmlFor="ppo">{t("points.rate")}</label>
+          <input id="ppo" type="number" min={1} step="1" className="field" readOnly={!rules} value={pointsPerOmr} onChange={(e) => patch({ pointsPerOmr: Math.max(1, Math.floor(Number(e.target.value)) || 1) })} />
           <p className="text-xs text-ink-500">{t("admin.sampleNote")}</p>
         </div>
       )}

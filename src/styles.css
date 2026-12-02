@@ -173,3 +173,6 @@
 
 @utility hero-overlay-dark { background-image: linear-gradient(to right, rgb(22 22 26 / 0.85), rgb(86 0 20 / 0.35) 55%, transparent); &:where([dir=rtl] *) { background-image: linear-gradient(to left, rgb(22 22 26 / 0.85), rgb(86 0 20 / 0.35) 55%, transparent); } }
 @utility hero-overlay-light { background-image: linear-gradient(to right, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.5) 50%, transparent); &:where([dir=rtl] *) { background-image: linear-gradient(to left, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.5) 50%, transparent); } }
+
+/* Saved-language gate: see LANG_GATE in src/routes/__root.tsx */
+html[data-lang-pending] body { visibility: hidden; }

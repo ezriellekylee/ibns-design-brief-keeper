@@ -90,8 +90,12 @@ export interface TotalsInput {
   perk?: Perk | null;
   shippingFee: number;
   taxRatePercent: number;
+  /** Points the shopper chose to spend (already clamped to balance). */
+  pointsToUse?: number;
+  /** Points worth OMR 1.000. */
+  pointsPerOmr?: number;
 }
-export interface Totals { subtotal: number; promoDiscount: number; loyaltyCredit: number; shippingFee: number; tax: number; total: number }
+export interface Totals { subtotal: number; promoDiscount: number; loyaltyCredit: number; pointsCredit: number; pointsUsed: number; shippingFee: number; tax: number; total: number }
 
 /** Checkout maths in the order of design.md §A.11.3. */
 export function computeTotals(i: TotalsInput): Totals {
@@ -109,13 +113,21 @@ export function computeTotals(i: TotalsInput): Totals {
     else shippingFee = 0;
   }
   loyaltyCredit = roundOMR(Math.min(loyaltyCredit, afterPromo));
-  const taxable = roundOMR(Math.max(0, afterPromo - loyaltyCredit));
+  const beforePoints = roundOMR(Math.max(0, afterPromo - loyaltyCredit));
+  const rate = i.pointsPerOmr ?? 0;
+  const pointsCredit = rate > 0 ? roundOMR(Math.min(pointsCreditValue(i.pointsToUse ?? 0, rate), beforePoints)) : 0;
+  const pointsUsed = pointsCredit > 0 ? Math.min(i.pointsToUse ?? 0, Math.ceil(roundOMR(pointsCredit * rate))) : 0;
+  const taxable = roundOMR(beforePoints - pointsCredit);
   const tax = roundOMR(taxable * (i.taxRatePercent / 100));
   const total = roundOMR(Math.max(0, taxable + shippingFee + tax));
-  return { subtotal, promoDiscount, loyaltyCredit, shippingFee, tax, total };
+  return { subtotal, promoDiscount, loyaltyCredit, pointsCredit, pointsUsed, shippingFee, tax, total };
 }
 
 export const pointsEarned = (total: number, rate: number) => Math.floor(total * rate);
+/** OMR value of a number of points. */
+export const pointsCreditValue = (points: number, pointsPerOmr: number) => (pointsPerOmr > 0 ? roundOMR(Math.max(0, Math.floor(points)) / pointsPerOmr) : 0);
+/** Whole points, never negative, never above what the shopper has. */
+export const clampPointsToRedeem = (points: number, balance: number) => Math.max(0, Math.min(Math.floor(Number.isFinite(points) ? points : 0), Math.max(0, balance)));
 
 export function tierFor(points: number, tiers: LoyaltyTier[]): LoyaltyTier | undefined {
   return [...tiers].sort((a, b) => b.minPoints - a.minPoints).find((x) => points >= x.minPoints);

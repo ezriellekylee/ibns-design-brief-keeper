@@ -54,9 +54,12 @@ export function OrderDetail({ order }: { order: Order }) {
           <Row k={t("cart.subtotal")} v={order.subtotal} />
           {order.promoDiscount > 0 && <Row k={`${t("cart.discount")}${order.promoCode ? ` (${order.promoCode})` : ""}`} v={order.promoDiscount} neg />}
           {order.perkId && <div className="flex justify-between text-sm"><dt>{t("cart.loyaltyCredit")}</dt><dd className="text-brand-700">{perks.find((p) => p.id === order.perkId)?.name[lang]}{order.loyaltyCredit > 0 && <> · − <Price amount={order.loyaltyCredit} /></>}</dd></div>}
+          {(order.pointsCredit ?? 0) > 0 && <Row k={t("points.line", { points: order.pointsRedeemed ?? 0 })} v={order.pointsCredit ?? 0} neg />}
           <Row k={t("cart.shipping")} v={order.shippingFee} />
           <Row k={t("cart.tax")} v={order.tax} />
           <div className="flex justify-between border-t border-ink-200 pt-2 text-lg font-bold"><dt>{t("cart.total")}</dt><dd><Price amount={order.total} /></dd></div>
+          {(order.pointsEarned ?? 0) > 0 && <div className="flex justify-between text-sm text-success"><dt>{t("points.earned")}</dt><dd>+{order.pointsEarned}</dd></div>}
+          {(order.pointsRedeemed ?? 0) > 0 && <div className="flex justify-between text-sm"><dt>{t("points.used")}</dt><dd>−{order.pointsRedeemed}</dd></div>}
         </dl>
         <div className="card-flat space-y-1 p-4 text-sm">
           <p className="font-bold">{t("checkout.address")}</p>
