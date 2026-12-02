@@ -21,5 +21,5 @@ export const ledger: LedgerEntry[] = [
   { id: "l1", customerId: "u2", at: "2026-06-20T10:00:00Z", kind: "earn", points: 220, orderId: "o1", ref: { key: "order", number: "IBN-10001" } },
   { id: "l2", customerId: "u2", at: "2026-08-02T10:00:00Z", kind: "earn", points: 180, orderId: "o2", ref: { key: "order", number: "IBN-10002" } },
   { id: "l3", customerId: "u2", at: "2026-09-15T10:00:00Z", kind: "redeem", points: -100, ref: { key: "perk", perkId: "k1" } },
-  { id: "l4", customerId: "u2", at: "2026-10-01T10:00:00Z", kind: "adjust", points: 120, note: "Goodwill — delayed delivery", staffId: "s4" },
+  { id: "l4", customerId: "u2", at: "2026-10-01T10:00:00Z", kind: "adjust", points: 120, ref: { key: "goodwill" }, staffId: "s4" },
 ];

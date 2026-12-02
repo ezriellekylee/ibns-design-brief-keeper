@@ -32,7 +32,7 @@ export function PointsBalance({ variant = "inline", earnOn }: { variant?: "inlin
           <p className="font-display text-3xl font-extrabold text-ink-900">{formatNumber(c.points, lang)}</p>
           <p className="text-sm text-ink-700">{t("points.worth")} <Price amount={pointsCreditValue(c.points, pointsPerOmr)} className="font-semibold" />{tier && <> · {t("loyalty.tier")}: {tier.name[lang]}</>}</p>
         </div>
-        <Link to="/account/loyalty" className="btn-secondary shrink-0">{t("points.history")}</Link>
+        <Link to="/account/loyalty" hash="history" className="btn-secondary shrink-0">{t("points.history")}</Link>
       </section>
     );
   }

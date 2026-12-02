@@ -66,7 +66,7 @@ export interface LoyaltyTier { id: string; name: L10n; minPoints: number; perkId
 export interface Perk { id: string; name: L10n; costPoints: number; value: { kind: "amount" | "percent" | "freeShipping"; amount?: number } }
 export interface LedgerEntry { id: string; customerId: string; at: string; kind: "earn" | "redeem" | "adjust"; points: number; orderId?: string; note?: string; staffId?: string; ref?: LedgerRef }
 /** Machine-readable reason so the UI can word it in the shopper's language. */
-export interface LedgerRef { key: "order" | "pointsUsed" | "reversal" | "perk"; number?: string; perkId?: string }
+export interface LedgerRef { key: "order" | "pointsUsed" | "reversal" | "perk" | "goodwill"; number?: string; perkId?: string }
 export interface Customer {
   id: string; name: string; email: string;
   role: "registered" | "loyalty";

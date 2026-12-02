@@ -157,7 +157,8 @@
       "order": "Order {{number}}",
       "pointsUsed": "Points used · {{number}}",
       "reversal": "Reversal · {{number}}",
-      "perk": "Perk: {{perk}}"
+      "perk": "Perk: {{perk}}",
+      "goodwill": "Goodwill — delayed delivery"
     }
   },
   "support": {
@@ -639,6 +640,7 @@
     "yourPoints": "Your points",
     "earnOnItem": "Earn {{points}} points with this purchase",
     "joinToEarn": "Sign in as a member to earn",
-    "history": "Points history"
+    "history": "Points history",
+    "rateNote": "{{points}} points ="
   }
 }

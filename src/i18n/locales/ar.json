@@ -157,7 +157,8 @@
       "order": "طلب {{number}}",
       "pointsUsed": "نقاط مستخدمة · {{number}}",
       "reversal": "استرجاع · {{number}}",
-      "perk": "ميزة: {{perk}}"
+      "perk": "ميزة: {{perk}}",
+      "goodwill": "تعويض — تأخر التوصيل"
     }
   },
   "support": {
@@ -643,6 +644,7 @@
     "yourPoints": "نقاطك",
     "earnOnItem": "اكسب {{points}} نقطة مع هذا الشراء",
     "joinToEarn": "سجّل الدخول كعضو لتكسبها",
-    "history": "سجل النقاط"
+    "history": "سجل النقاط",
+    "rateNote": "{{points}} نقطة ="
   }
 }

@@ -37,6 +37,13 @@ export const useLoyalty = create<LoyaltyState>()(
       updateCustomer: (id, patch) => set((s) => ({ customers: s.customers.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
       reset: () => set(seed()),
     }),
-    opts("loyalty"),
+    opts<LoyaltyState>("loyalty", {
+      version: 1,
+      // v1: sample goodwill entry became a translatable ref instead of English note text.
+      migrate: (state) => {
+        const s = state as LoyaltyState;
+        return { ...s, ledger: (s.ledger ?? []).map((l): LedgerEntry => { if (l.id !== "l4" || l.ref) return l; const { note: _n, ...rest } = l; return { ...rest, ref: { key: "goodwill" as const } }; }) };
+      },
+    }),
   ),
 );
