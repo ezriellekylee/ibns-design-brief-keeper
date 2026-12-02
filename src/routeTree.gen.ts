@@ -17,6 +17,7 @@ import { Route as ShopCartRouteImport } from './routes/_shop/cart'
 import { Route as ShopCheckoutRouteImport } from './routes/_shop/checkout'
 import { Route as ShopOfflineRouteImport } from './routes/_shop/offline'
 import { Route as ShopSearchRouteImport } from './routes/_shop/search'
+import { Route as ShopWishlistRouteImport } from './routes/_shop/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
 import { Route as AdminLoyaltyRouteImport } from './routes/admin/loyalty'
@@ -90,6 +91,11 @@ const ShopOfflineRoute = ShopOfflineRouteImport.update({
 const ShopSearchRoute = ShopSearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopWishlistRoute = ShopWishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
   getParentRoute: () => ShopRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof ShopCheckoutRoute
   '/offline': typeof ShopOfflineRoute
   '/search': typeof ShopSearchRoute
+  '/wishlist': typeof ShopWishlistRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/loyalty': typeof AdminLoyaltyRoute
   '/admin/orders': typeof AdminOrdersRouteWithChildren
@@ -319,6 +326,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof ShopCheckoutRoute
   '/offline': typeof ShopOfflineRoute
   '/search': typeof ShopSearchRoute
+  '/wishlist': typeof ShopWishlistRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/loyalty': typeof AdminLoyaltyRoute
   '/admin/personalization': typeof AdminPersonalizationRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/_shop/checkout': typeof ShopCheckoutRoute
   '/_shop/offline': typeof ShopOfflineRoute
   '/_shop/search': typeof ShopSearchRoute
+  '/_shop/wishlist': typeof ShopWishlistRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/loyalty': typeof AdminLoyaltyRoute
   '/admin/orders': typeof AdminOrdersRouteWithChildren
@@ -409,6 +418,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/offline'
     | '/search'
+    | '/wishlist'
     | '/admin/analytics'
     | '/admin/loyalty'
     | '/admin/orders'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/offline'
     | '/search'
+    | '/wishlist'
     | '/admin/analytics'
     | '/admin/loyalty'
     | '/admin/personalization'
@@ -494,6 +505,7 @@ export interface FileRouteTypes {
     | '/_shop/checkout'
     | '/_shop/offline'
     | '/_shop/search'
+    | '/_shop/wishlist'
     | '/admin/analytics'
     | '/admin/loyalty'
     | '/admin/orders'
@@ -594,6 +606,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof ShopSearchRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/_shop/wishlist': {
+      id: '/_shop/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof ShopWishlistRouteImport
       parentRoute: typeof ShopRoute
     }
     '/admin/': {
@@ -881,6 +900,7 @@ interface ShopRouteChildren {
   ShopCheckoutRoute: typeof ShopCheckoutRoute
   ShopOfflineRoute: typeof ShopOfflineRoute
   ShopSearchRoute: typeof ShopSearchRoute
+  ShopWishlistRoute: typeof ShopWishlistRoute
   ShopAccountRegisterRoute: typeof ShopAccountRegisterRoute
   ShopAccountSignInRoute: typeof ShopAccountSignInRoute
   ShopCategorySlugRoute: typeof ShopCategorySlugRoute
@@ -901,6 +921,7 @@ const ShopRouteChildren: ShopRouteChildren = {
   ShopCheckoutRoute: ShopCheckoutRoute,
   ShopOfflineRoute: ShopOfflineRoute,
   ShopSearchRoute: ShopSearchRoute,
+  ShopWishlistRoute: ShopWishlistRoute,
   ShopAccountRegisterRoute: ShopAccountRegisterRoute,
   ShopAccountSignInRoute: ShopAccountSignInRoute,
   ShopCategorySlugRoute: ShopCategorySlugRoute,

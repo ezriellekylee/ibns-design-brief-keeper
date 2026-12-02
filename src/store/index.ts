@@ -8,10 +8,11 @@ import { useSettings } from "./settings";
 import { useActivity, readRvCookie } from "./activity";
 import { useSupport } from "./support";
 import { useSession, useLocale } from "./session";
+import { useWishlist } from "./wishlist";
 
-export { useCatalog, usePromotions, useCart, useOrders, useReviews, useLoyalty, useSettings, useActivity, useSupport, useSession, useLocale };
+export { useCatalog, usePromotions, useCart, useOrders, useReviews, useLoyalty, useSettings, useActivity, useSupport, useSession, useLocale, useWishlist };
 
-const persisted = [useCatalog, usePromotions, useCart, useOrders, useReviews, useLoyalty, useSettings, useActivity, useSupport, useSession];
+const persisted = [useCatalog, usePromotions, useCart, useOrders, useReviews, useLoyalty, useSettings, useActivity, useSupport, useSession, useWishlist];
 
 /** Call once after mount: restores saved state from localStorage. */
 export async function hydrateStores() {

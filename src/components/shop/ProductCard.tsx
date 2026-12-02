@@ -11,6 +11,7 @@ import type { Product } from "@/types";
 import { PriceBlock } from "./Price";
 import { Stars, StockChip } from "./bits";
 import { VariantPicker } from "./VariantPicker";
+import { WishlistButton } from "./wishlist/Wishlist";
 
 export function ProductBadges({ p }: { p: Product }) {
   const { t } = useTranslation();
@@ -53,6 +54,7 @@ export function ProductCard({ p, eager = false }: { p: Product; eager?: boolean 
         <img src={p.images[0]} alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover transition duration-500 ease-out lg:group-hover:scale-110" />
         <div className="absolute start-2 top-2"><ProductBadges p={p} /></div>
       </Link>
+      <WishlistButton productId={p.id} name={p.name[lang]} className="absolute end-2 top-2" />
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 min-h-[2.75em] text-sm font-semibold text-ink-900 hover:text-brand-700 md:text-base">
           {p.name[lang]}

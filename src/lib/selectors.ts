@@ -187,3 +187,18 @@ export function applyListing(products: Product[], f: ListingFilters, sort: SortK
   else if (sort === "rating") out = [...out].sort((a, b) => b.ratingAvg - a.ratingAvg);
   return out;
 }
+
+/* ---------- Wishlist ---------- */
+/** Adds the id when absent, removes it when present (newest first, no duplicates). */
+export function toggleWishlistId(ids: string[], id: string): string[] {
+  return ids.includes(id) ? ids.filter((x) => x !== id) : [id, ...ids];
+}
+/** Guest items merged into an account list on sign-in; account items keep priority, no duplicates. */
+export function mergeWishlists(account: string[], guest: string[]): string[] {
+  return [...new Set([...guest.filter((g) => !account.includes(g)), ...account])];
+}
+/** Only ids still present in the catalogue. */
+export function liveWishlistIds(ids: string[], products: { id: string }[]): string[] {
+  const set = new Set(products.map((p) => p.id));
+  return ids.filter((id) => set.has(id));
+}

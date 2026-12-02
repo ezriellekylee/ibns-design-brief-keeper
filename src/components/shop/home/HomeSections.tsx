@@ -6,6 +6,7 @@ import { useCatalog, usePromotions } from "@/store";
 import { useLang, useNow } from "@/hooks/use-shop";
 import { newArrivals, salePrice, saleProducts } from "@/lib/selectors";
 import { PriceBlock } from "../Price";
+import { WishlistButton } from "../wishlist/Wishlist";
 import shoe from "@/assets/home/hero_shoe.jpg.asset.json";
 import athlete from "@/assets/home/hero_athlete.jpg.asset.json";
 import football from "@/assets/home/hero_football.jpg.asset.json";
@@ -130,7 +131,9 @@ export function PromoPair() {
   return (
     <section aria-label={t("home.promo.deal")} className="container-x grid gap-4 pt-8 md:grid-cols-2 md:pt-12">
       {cards.map(({ p, k, cls }) => (
-        <Link key={k} to="/product/$slug" params={{ slug: p.slug }} className={`group grid grid-cols-[minmax(0,1fr)_40%] items-center gap-3 overflow-hidden rounded-lg p-5 transition hover:shadow-lift ${cls}`}>
+        <div key={k} className="relative">
+        <WishlistButton productId={p.id} name={p.name[lang]} className="absolute end-3 top-3 z-10" />
+        <Link to="/product/$slug" params={{ slug: p.slug }} className={`group grid grid-cols-[minmax(0,1fr)_40%] items-center gap-3 overflow-hidden rounded-lg p-5 transition hover:shadow-lift ${cls}`}>
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{t(`home.promo.${k}`)}</p>
             <h3 className="mt-1 line-clamp-2 font-display text-xl font-extrabold text-ink-900 md:text-2xl">{p.name[lang]}</h3>
@@ -140,6 +143,7 @@ export function PromoPair() {
           </div>
           <img src={p.images[0]} alt="" width={400} height={400} loading="lazy" className="aspect-square w-full rounded object-cover transition duration-500 group-hover:-rotate-3 group-hover:scale-110" />
         </Link>
+        </div>
       ))}
     </section>
   );

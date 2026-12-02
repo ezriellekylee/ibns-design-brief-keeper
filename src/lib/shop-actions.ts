@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import i18n from "@/i18n";
 import { useActivity, useCart, useCatalog, useLoyalty, useOrders, useReviews, useSession, useSettings, useSupport } from "@/store";
 import { uid } from "@/store/persist";
+import { GUEST, useWishlist } from "@/store/wishlist";
 import { pointsEarned } from "@/lib/selectors";
 import type { Address, Order, OrderStatus } from "@/types";
 
@@ -43,6 +44,7 @@ export function signInCustomer(id: string) {
     useLoyalty.getState().updateCustomer(id, { recentlyViewed: [...new Set([...guest, ...c.recentlyViewed])].slice(0, max) });
     useActivity.getState().setGuestRv([]);
   }
+  useWishlist.getState().mergeGuestInto(id);
   useSession.getState().signInCustomer(id);
 }
 
@@ -129,3 +131,13 @@ export function submitReview(productId: string, rating: 1 | 2 | 3 | 4 | 5, body:
 }
 
 export type { Address };
+
+/** Saves or removes a product for the current shopper (guest or signed-in), with Undo. */
+export function toggleWishlist(productId: string) {
+  const owner = useSession.getState().customerId ?? GUEST;
+  const had = (useWishlist.getState().lists[owner] ?? []).includes(productId);
+  useWishlist.getState().toggle(owner, productId);
+  const undo = { label: i18n.t("wishlist.undo"), onClick: () => useWishlist.getState().toggle(owner, productId) };
+  if (had) toast(i18n.t("wishlist.removed"), { action: undo });
+  else toast.success(i18n.t("wishlist.saved"), { action: undo });
+}

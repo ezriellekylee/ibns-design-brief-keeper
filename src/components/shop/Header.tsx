@@ -11,6 +11,7 @@ import { SearchBox } from "./SearchBox";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { MobileMenu } from "./MobileMenu";
 import { useCart } from "@/store";
+import { WishlistLink } from "./wishlist/Wishlist";
 
 export function CartButton({ className = "btn-ghost relative" }: { className?: string }) {
   const { t } = useTranslation();
@@ -90,6 +91,7 @@ export function Header() {
         <SearchBox className="hidden flex-1 md:block lg:mx-auto lg:max-w-[640px]" />
         <div className="hidden md:block"><LanguageSwitch /></div>
         <div className="hidden md:block"><AccountLink /></div>
+        <WishlistLink />
         <CartButton />
       </div>
       <div className="container-x pb-2 md:hidden"><SearchBox /></div>

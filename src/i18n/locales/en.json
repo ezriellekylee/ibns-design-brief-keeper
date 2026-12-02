@@ -562,5 +562,21 @@
    "body": "Everything you need to train, play and recover — chosen for the Omani climate.",
    "cta": "Shop the collection"
   }
+ },
+ "wishlist": {
+  "title": "Wishlist",
+  "withCount": "Wishlist ({{count}})",
+  "count": "{{count}} saved items",
+  "saved": "Saved to wishlist",
+  "removed": "Removed from wishlist",
+  "undo": "Undo",
+  "saveNamed": "Save {{name}} to wishlist",
+  "removeNamed": "Remove {{name}} from wishlist",
+  "remove": "Remove",
+  "clear": "Clear all",
+  "empty": "Your wishlist is empty. Tap the heart on any product to save it.",
+  "browse": "Start shopping",
+  "save": "Save",
+  "savedShort": "Saved"
  }
 }

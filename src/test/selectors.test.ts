@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus } from "@/lib/selectors";
+import { computeTotals, validatePromo, salePrice, bestSellers, stockStatus, canRedeem, pointsEarned, isSpam, markdownStatus, toggleWishlistId, mergeWishlists, liveWishlistIds } from "@/lib/selectors";
 import { formatPrice } from "@/lib/format";
 import { can, canSee } from "@/auth/rbac";
 import type { Markdown, Perk, Product, PromoCode } from "@/types";
@@ -94,5 +94,18 @@ describe("staff permissions", () => {
     expect(can("support", "promotions", "create")).toBe(false);
     expect(canSee("fulfillment", "reviewsModeration")).toBe(false);
     expect(can("superAdmin", "staff", "edit")).toBe(true);
+  });
+});
+
+describe("wishlist", () => {
+  it("toggle saves once and removes on second tap", () => {
+    expect(toggleWishlistId(["a"], "b")).toEqual(["b", "a"]);
+    expect(toggleWishlistId(["b", "a"], "b")).toEqual(["a"]);
+  });
+  it("guest items merge into the account on sign-in without duplicates", () => {
+    expect(mergeWishlists(["a", "b"], ["b", "c"])).toEqual(["c", "a", "b"]);
+  });
+  it("hides products no longer in the catalogue", () => {
+    expect(liveWishlistIds(["a", "x"], [{ id: "a" }])).toEqual(["a"]);
   });
 });

@@ -39,3 +39,4 @@ use the editor.
 - Every visible string goes through i18n (src/i18n/locales/{ar,en}.json); money only via <Price>/formatPrice.
 - Home-page marketing blocks (hero slider, benefits, promo pair, lifestyle banner) live in src/components/shop/home/; sample photos are Lovable assets in src/assets/home. Why: keep Sections.tsx for data-driven rails.
 - Use md:/lg: breakpoints, not sm: — the theme sets custom px breakpoints, and sm (rem) sorts after them, overriding lg.
+- Wishlist lives at /wishlist (not under /account) so guests can use it; store keyed per customer id or "guest", guest list merges in on signInCustomer. Why: brief allows guest shopping.

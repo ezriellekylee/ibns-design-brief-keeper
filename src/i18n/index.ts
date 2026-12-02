@@ -13,6 +13,10 @@ if (!i18n.isInitialized) {
     initAsync: false,
     react: { useSuspense: false },
   });
+} else {
+  // Hot reload: refresh dictionaries so newly added keys appear without a restart.
+  i18n.addResourceBundle("ar", "translation", ar, true, true);
+  i18n.addResourceBundle("en", "translation", en, true, true);
 }
 
 export function applyDir(lng: Lang) {

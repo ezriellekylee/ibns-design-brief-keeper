@@ -8,7 +8,7 @@ import { InstallButton } from "@/components/shop/Pwa";
 
 export const Route = createFileRoute("/_shop/account")({ component: AccountLayout });
 
-const TABS = [["/account", "account.overview"], ["/account/orders", "account.orders"], ["/account/addresses", "account.addresses"], ["/account/reviews", "account.reviews"], ["/account/loyalty", "account.loyalty"]] as const;
+const TABS = [["/account", "account.overview"], ["/account/orders", "account.orders"], ["/account/addresses", "account.addresses"], ["/account/reviews", "account.reviews"], ["/account/loyalty", "account.loyalty"], ["/wishlist", "wishlist.title"]] as const;
 
 function AccountLayout() {
   const { t } = useTranslation();
