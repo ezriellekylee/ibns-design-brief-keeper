@@ -43,8 +43,8 @@ export function TopStrip() {
  *  -text.jpg files (mobile is per language too) and links to Football. The other slides are text-free pictures. */
 const HERO_DIR = "/images/hero";
 const slides = [
-  { key: "ibns-hero-football", alt: "home.hero.altFootball" },
   { key: "ibns-hero-boots", alt: "home.hero.altBoots", baked: true },
+  { key: "ibns-hero-football", alt: "home.hero.altFootball" },
   { key: "ibns-players-1", alt: "home.hero.altPlayers" },
   { key: "ibns-players-2", alt: "home.hero.altPlayers" },
 ] as const;
@@ -66,7 +66,8 @@ export function HeroSlider() {
   const isRtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
   return (
     <section aria-roledescription="carousel" aria-label={t("home.hero.label")} className="relative overflow-hidden bg-ink-900"
-      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }} onPointerLeave={() => setHover(false)}
+      onFocus={(e) => { if ((e.target as HTMLElement).matches(":focus-visible")) setHover(true); }} onBlur={() => setHover(false)}
       onKeyDown={(e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); const fwd = (e.key === "ArrowRight") !== isRtl; go(i + (fwd ? 1 : -1)); }}
       onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
       onTouchEnd={(e) => { const s = touchX.current; const x = e.changedTouches[0]?.clientX; if (s == null || x == null || Math.abs(x - s) < 40) return; const fwd = (x < s) !== isRtl; go(i + (fwd ? 1 : -1)); }}>
@@ -98,7 +99,7 @@ export function HeroSlider() {
             <span className={`block h-1.5 rounded-full transition-all ${n === i ? "w-8 bg-brand-500" : "w-3 bg-white/70"}`} />
           </button>
         ))}
-        <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("home.hero.pause") : t("home.hero.play")} className="ms-1 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-ink-900 hover:bg-white">
+        <button type="button" onClick={() => { setPlaying((p) => !p); setHover(false); }} aria-label={playing ? t("home.hero.pause") : t("home.hero.play")} className="ms-1 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-ink-900 hover:bg-white">
           {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
         </button>
       </div>
