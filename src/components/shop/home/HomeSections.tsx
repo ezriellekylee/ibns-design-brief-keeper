@@ -7,9 +7,6 @@ import { useLang, useNow } from "@/hooks/use-shop";
 import { newArrivals, salePrice, saleProducts } from "@/lib/selectors";
 import { PriceBlock } from "../Price";
 import { WishlistButton } from "../wishlist/Wishlist";
-import shoe from "@/assets/home/hero_shoe.jpg.asset.json";
-import athlete from "@/assets/home/hero_athlete.jpg.asset.json";
-import football from "@/assets/home/hero_football.jpg.asset.json";
 import runner from "@/assets/home/lifestyle_runner.jpg.asset.json";
 
 /** Fades children up once they scroll into view; static for reduced motion. */
@@ -40,14 +37,21 @@ export function TopStrip() {
   );
 }
 
+/** The four edited IBNS hero slides; files live in public/images/hero.
+ *  Per slide: <key>-desktop-{ar|en}.jpg (≥1024px), <key>-tablet-{ar|en}.jpg (768–1023px), <key>-mobile.jpg (<768px).
+ *  The boots slide (`baked`) already contains its approved text, so it gets no HTML text on top, uses the
+ *  -text.jpg files (mobile is per language too) and links to Football. The other slides are text-free pictures. */
+const HERO_DIR = "/images/hero";
 const slides = [
-  { img: shoe.url, k: "s1", to: "/category/$slug", slug: "running", dark: false },
-  { img: athlete.url, k: "s2", to: "/category/$slug", slug: "fitness", dark: true },
-  { img: football.url, k: "s3", to: "/category/$slug", slug: "football", dark: true },
+  { key: "ibns-hero-football", alt: "home.hero.altFootball" },
+  { key: "ibns-hero-boots", alt: "home.hero.altBoots", baked: true },
+  { key: "ibns-players-1", alt: "home.hero.altPlayers" },
+  { key: "ibns-players-2", alt: "home.hero.altPlayers" },
 ] as const;
 
 export function HeroSlider() {
   const { t } = useTranslation();
+  const lang = useLang();
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hover, setHover] = useState(false);
@@ -66,31 +70,31 @@ export function HeroSlider() {
       onKeyDown={(e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); const fwd = (e.key === "ArrowRight") !== isRtl; go(i + (fwd ? 1 : -1)); }}
       onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
       onTouchEnd={(e) => { const s = touchX.current; const x = e.changedTouches[0]?.clientX; if (s == null || x == null || Math.abs(x - s) < 40) return; const fwd = (x < s) !== isRtl; go(i + (fwd ? 1 : -1)); }}>
-      <div className="relative aspect-[4/5] md:aspect-[16/9] lg:aspect-[21/8]">
-        {slides.map((s, n) => (
-          <div key={s.k} aria-hidden={n !== i} inert={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-            <img src={s.img} alt="" width={1792} height={1008} loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : "auto"}
-              className={`size-full object-cover object-[70%_center] transition-transform duration-[6000ms] ease-out rtl:-scale-x-100 ${n === i ? "scale-105" : "scale-100"}`} />
-            <div className={`absolute inset-0 ${s.dark ? "hero-overlay-dark" : "hero-overlay-light"}`} />
-            <div className={`absolute inset-0 md:hidden ${s.dark ? "bg-linear-to-t from-ink-900/90 via-ink-900/40" : "bg-linear-to-t from-white via-white/70"} to-transparent`} />
-            <div className="container-x absolute inset-0 flex items-end pb-16 md:items-center md:pb-0 md:px-20">
-              <div className={`max-w-md ${s.dark ? "text-white" : "text-ink-900"} ${n === i ? "animate-in fade-in slide-in-from-bottom-4 duration-700" : ""}`}>
-                <p className="mb-2 inline-block bg-brand-gradient px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">{t(`home.hero.${s.k}k`)}</p>
-                <h2 className="font-display text-3xl font-extrabold leading-tight md:text-5xl">{t(`home.hero.${s.k}t`)}</h2>
-                <p className={`mt-3 text-sm md:text-base ${s.dark ? "text-white/80" : "text-ink-600"}`}>{t(`home.hero.${s.k}b`)}</p>
-                <Link to={s.to} params={{ slug: s.slug }} tabIndex={n === i ? 0 : -1} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded bg-brand-gradient px-6 font-bold text-white shadow-lift transition hover:brightness-110">
-                  {t("home.hero.shop")} <ChevronRight className="size-4 rtl:rotate-180" />
-                </Link>
-              </div>
+      {/* Container ratios match the image files (mobile 1080×1350, tablet 2048×1024, desktop 2560×840) so nothing is cropped, zoomed or mirrored. */}
+      <div className="relative aspect-[4/5] md:aspect-[2/1] lg:aspect-[64/21]">
+        {slides.map((s, n) => {
+          const baked = "baked" in s;
+          const suffix = baked ? "-text" : "";
+          const picture = (
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={`${HERO_DIR}/${s.key}-desktop-${lang}${suffix}.jpg`} />
+              <source media="(min-width: 768px)" srcSet={`${HERO_DIR}/${s.key}-tablet-${lang}${suffix}.jpg`} />
+              <img src={baked ? `${HERO_DIR}/${s.key}-mobile-${lang}-text.jpg` : `${HERO_DIR}/${s.key}-mobile.jpg`} alt={t(s.alt)} width={1080} height={1350}
+                loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : "auto"} className="size-full object-cover" />
+            </picture>
+          );
+          return (
+            <div key={s.key} aria-hidden={n !== i} inert={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+              {baked ? <Link to="/category/$slug" params={{ slug: "football" }} tabIndex={n === i ? 0 : -1} className="block size-full">{picture}</Link> : picture}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <button type="button" onClick={() => go(i - 1)} aria-label={t("common.previous")} className="absolute start-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-ink-900 shadow-card backdrop-blur-sm transition hover:bg-white md:inline-flex"><ChevronLeft className="size-5 rtl:rotate-180" /></button>
       <button type="button" onClick={() => go(i + 1)} aria-label={t("common.next")} className="absolute end-3 top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-ink-900 shadow-card backdrop-blur-sm transition hover:bg-white md:inline-flex"><ChevronRight className="size-5 rtl:rotate-180" /></button>
       <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-2">
         {slides.map((s, n) => (
-          <button key={s.k} type="button" onClick={() => go(n)} aria-label={t("home.hero.goTo", { n: n + 1 })} aria-current={n === i} className="flex h-11 items-center px-1">
+          <button key={s.key} type="button" onClick={() => go(n)} aria-label={t("home.hero.goTo", { n: n + 1 })} aria-current={n === i} className="flex h-11 items-center px-1">
             <span className={`block h-1.5 rounded-full transition-all ${n === i ? "w-8 bg-brand-500" : "w-3 bg-white/70"}`} />
           </button>
         ))}
