@@ -1,0 +1,82 @@
+﻿id,name_ar,name_en,variant,code,price_OMR,pieces,spec_type,spec_label_ar,spec_label_en,spec_value,where_it_was_printed
+P001,كرة قدم,Football,"ACENTEC, white/blue",4900,23.000,1,,,,,
+P002,كرة قدم,Football,AFC Asian Qualifiers,5000,32.000,1,,,,,
+P003,كرة قدم,Football,white/pink/black,,3.500,1,size,المقاس,Size,Size 5,tag
+P004,كرة قدم,Football,white/blue/yellow,,3.500,1,size,المقاس,Size,Size 5,tag
+P005,كرة قدم,Football,white/blue/pink/green,,3.500,1,size,المقاس,Size,Size 5,tag
+P006,كرة قدم,Football,"Vantaggio, orange/white",,5.000,1,size,المقاس,Size,Size 5,tag
+P007,كرة قدم,Football,"Molten Vantaggio Official Match Ball, blue",,5.000,1,size,المقاس,Size,Size 5,tag
+P008,كرة قدم,Football,"Molten AFC Champions League, gold",,5.000,1,size,المقاس,Size,Size 5,tag
+P009,كرة قدم,Football,"Molten AFC 5000, blue",,5.000,1,size,المقاس,Size,Size 5,tag
+P010,كرة قدم,Football,"Molten, blue/white",,7.000,1,size,المقاس,Size,Size 5,tag
+P011,كرة قدم,Football,"Molten Vantaggio, blue/white",,7.000,1,size,المقاس,Size,Size 5,tag
+P012,كرة قدم,Football,"Molten Vantaggio, red/white",,7.000,1,size,المقاس,Size,Size 5,tag
+P013,كرة قدم,Football,"Molten Vantaggio, yellow/black",,7.000,1,size,المقاس,Size,Size 5,tag
+P014,مقياس ضغط الكور,Ball pressure gauge,,MK-872,2.500,1,,,,,
+P015,منفاخ كهربائي,Electric pump,,CM-0830,15.000,1,,,,,
+P016,منفاخ يدوي,Hand pump,NQ3011,NQ3011,3.000,1,height,الارتفاع,Height,43 cm,printed arrow on photo
+P017,منفاخ يدوي,Hand pump,NQ032,NQ032,3.000,1,height,الارتفاع,Height,34 cm,printed arrow on photo
+P018,دعامة الإصبع,Finger support,"thumb splint, beige",8372,1.500,1,,,,,
+P019,دعامة الأصابع,Finger supports,"blue, pack of 10",NH735,1.500,10,,,,,
+P020,دعامة الركبة,Knee support,"spring-stabiliser, black",PRO-3011,3.500,2,,,,,
+P021,دعامة الركبة,Knee support,"padded, black",PRO-7791,2.000,2,,,,,
+P022,دعامة الركبة,Knee support,blue sleeve,XS136,1.500,2,,,,,
+P023,دعامة الركبة,Knee support,"padded, black/white",NH251,2.500,2,sizes,المقاسات,Sizes,S · M · L,pill
+P024,دعامة الركبة,Knee support,"patella strap, black",NH722,1.500,1,,,,,
+P025,دعامة القدم,Foot support,blue/black sleeve,XS138,1.500,2,,,,,
+P026,دعامة المرفق,Elbow support,blue/black sleeve,XS132,1.500,2,,,,,
+P027,دعامة المرفق,Elbow support,"strap, black",LS5756,2.000,1,,,,,
+P028,دعامة المرفق,Elbow support,"padded sleeve, black",LS5798,2.000,1,,,,,
+P029,دعامة المعصم,Wrist support,grey/orange wrap,LS5632,2.000,1,,,,,
+P030,دعامة المعصم,Wrist support,grey wrap,LS5671,1.500,1,,,,,
+P031,دعامة المعصم,Wrist support,blue palm sleeves,NH751,1.500,2,,,,,
+P032,دعامة المعصم,Wrist support,black wrap,NH703,1.500,1,,,,,
+P033,دعامة المعصم,Wrist support,beige sleeve,NH211,1.000,1,sizes,المقاسات,Sizes,S · M · L,pill
+P034,دعامة الكتف,Shoulder support,"double shoulder, black",NH746,4.000,1,sizes,المقاسات,Sizes,M · L · XL,pill
+P035,دعامة الكتف,Shoulder support,"single shoulder, black",NH745,3.000,1,sizes,المقاسات,Sizes,M · L · XL,pill
+P036,دعامة الساق,Leg support,beige sleeve,NH266,1.500,1,sizes,المقاسات,Sizes,S · M · L,pill
+P037,قناع واقي الأنف,Nose-guard mask,black,CM-S099,5.000,1,,,,,
+P038,شريط التقوية,Resistance band,"XL, grey",LS3204,1.500,1,size,المقاس,Size,XL,tag
+P039,شريط التقوية,Resistance band,"L, blue",LS3204,1.500,1,size,المقاس,Size,L,tag
+P040,شريط التقوية,Resistance band,"M, green",LS3204,1.500,1,size,المقاس,Size,M,tag
+P041,شريط التقوية,Resistance band,"S, pink",LS3204,1.500,1,size,المقاس,Size,S,tag
+P042,حزام تمارين القفز,Jump-training belt,,,5.000,1,,,,,
+P043,حبل نط,Skipping rope,,855,1.000,1,,,,,
+P044,ترامبولين قابل للطي,Foldable trampoline,,,20.000,1,size,المقاس,Size,100 cm,pill
+P045,ترامبولين,Trampoline,with handlebar,,35.000,1,size,المقاس,Size,115 cm,pill
+P046,دراجة الرياضة والتأهيل,Exercise & rehabilitation bike,,,12.000,1,,,,,
+P047,كرسي ايروبيك,Aerobic step,,20142,7.000,1,dimensions,الأبعاد,Dimensions,68 × 28 × 15 cm,pill
+P048,جهاز تمارين متعدد,Multi-exercise device,,LE10,1.500,1,,,,,
+P049,مسند ضغط,Push-up stand,,1107,1.500,2,,,,,
+P050,آلة شد البطن,Abdominal machine,,LS9030,10.000,1,,,,,
+P051,عجلة شد البطن,Ab wheel,,1601,1.500,1,,,,,
+P052,مسند بلانك,Plank support,,,4.000,1,,,,,
+P053,كرة توازن,Balance ball,blue spiked disc,,3.000,1,size,المقاس,Size,33 cm,pill
+P054,كرة توازن,Balance ball,dome with straps,6368,20.000,1,,,,,
+P055,وزن رمل للتأهيل,Rehabilitation sand weight,,,5.000,2,weight,الوزن,Weight,2.5 kg,pill
+P056,قبضة تقوية اليد,Hand grip strengthener,,N6317,1.500,2,,,,,
+P057,كرة طبية,Medicine ball,,,8.000,1,weight,الوزن,Weight,4 kg,pill
+P058,دنبل حديد,Iron dumbbell,,,10.000,1,weight,الوزن,Weight,10 kg,pill
+P059,قرص أولمبي,Olympic plate,,,3.000,1,weight,الوزن,Weight,2.5 kg,pill
+P060,قرص وزن,Weight plate,,,2.500,1,weight,الوزن,Weight,2.5 kg,pill
+P061,حقيبة أوزان,Dumbbell set in case,,,15.000,1,weight,الوزن,Weight,15 kg,pill
+P062,أهداف قابلة للطي,Foldable goals,,,10.000,2,,,,,
+P063,أهداف حديد,Iron goals,,,25.000,2,height,الارتفاع,Height,80 cm,printed arrow on photo
+P063,أهداف حديد,Iron goals,,,25.000,2,length,الطول,Length,120 cm,printed arrow on photo
+P063,أهداف حديد,Iron goals,,,25.000,2,depth,العمق,Depth,55 cm,printed arrow on photo
+P064,حائط إرتداد,Rebound wall,,,24.000,1,size,المقاس,Size,100 cm,pill
+P065,شاخص مع قاعدة,Training dummy with base,,,18.000,1,,,,,
+P066,سبورة تدريب,Training board,,,7.000,1,dimensions,الأبعاد,Dimensions,40 × 60 cm,pill
+P067,لوحة نتائج,Scoreboard,,,4.000,1,,,,,
+P068,ساعة إيقاف,Stopwatch,,FS-830,5.000,1,capacity,السعة,Capacity,30 players,printed on post
+P069,حلقة كرة سلة,Basketball hoop,,,6.000,1,size,المقاس,Size,45 cm,pill
+P070,شبك تجميع الكور,Ball collection net,,,1.000,1,,,,,
+P071,سلة تجميع الكور,Ball collection basket,,,30.000,1,,,,,
+P072,حقيبة تجميع الكور,Ball collection bag,,,3.500,1,,,,,
+P073,جهاز مساج,Massage device,,,2.500,1,,,,,
+P074,رول مساج,Massage roller,,,3.000,1,size,المقاس,Size,45 cm,pill
+P075,فانيلة رياضية,Sports jersey,red,,4.000,1,sizes,المقاسات,Sizes,M-6XL,pill
+P076,بدلة رياضية,Sports kit,maroon/white,,3.500,1,sizes,المقاسات,Sizes,M-2XL,pill
+P077,قميص شد الجسم,Body-shaping shirt,white and black,,3.500,1,sizes,المقاسات,Sizes,S-3XL,pill
+P078,حقيبة رياضية,Sports bag,black drawstring,,1.000,,dimensions,الأبعاد,Dimensions,43 × 33 cm,pill
+P079,حذاء مشي,Walking shoe,brown/black sandal,SS7650,9.000,,sizes,المقاسات,Sizes,40-45,pill
