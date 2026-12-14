@@ -12,6 +12,6 @@ export const useReviews = create<ReviewsState>()(
       update: (id, patch) => set((s) => ({ reviews: s.reviews.map((r) => (r.id === id ? { ...r, ...patch } : r)) })),
       reset: () => set({ reviews: structuredClone(seedReviews) }),
     }),
-    opts("reviews"),
+    opts<ReviewsState>("reviews", { version: 1 }), // v1: sample reviews removed; old saved data is dropped
   ),
 );

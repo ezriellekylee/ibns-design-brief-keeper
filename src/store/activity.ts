@@ -26,6 +26,6 @@ export const useActivity = create<ActivityState>()(
       setGuestRv: (ids) => { writeRvCookie(ids); set({ guestRv: ids }); },
       reset: () => set({ events: [] }),
     }),
-    opts("activity", { partialize: (s) => ({ events: s.events }) as ActivityState }),
+    opts("activity", { version: 1, /* v1: events referred to sample products */ partialize: (s) => ({ events: s.events }) as ActivityState }),
   ),
 );

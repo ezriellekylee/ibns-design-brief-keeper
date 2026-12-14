@@ -29,6 +29,6 @@ export const useCatalog = create<CatalogState>()(
       updateCategory: (id, patch) => set((s) => ({ categories: s.categories.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
       reset: () => set(seed()),
     }),
-    opts("catalog"),
+    opts<CatalogState>("catalog", { version: 1 }), // v1: real catalogue replaced the sample products; old saved data is dropped
   ),
 );

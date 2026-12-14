@@ -61,7 +61,20 @@
     "quickAdd": "إضافة سريعة: {{name}}",
     "ratingLabel": "التقييم {{value}} من 5",
     "image": "الصورة {{n}}",
-    "shippingNote": "التوصيل إلى جميع مناطق السلطنة"
+    "shippingNote": "التوصيل إلى جميع مناطق السلطنة",
+    "specs": "المواصفات",
+    "pieces": "العدد",
+    "code": "الرمز",
+    "spec": {
+      "weight": "الوزن",
+      "height": "الارتفاع",
+      "length": "الطول",
+      "depth": "العمق",
+      "dimensions": "الأبعاد",
+      "size": "المقاس",
+      "sizes": "المقاسات",
+      "capacity": "السعة"
+    }
   },
   "cart": {
     "title": "سلة التسوق",

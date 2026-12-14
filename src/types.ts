@@ -15,9 +15,20 @@ export interface Variant {
   color?: { name: L10n; hex: string };
   stock: number;
 }
+export type SpecKind = "weight" | "height" | "length" | "depth" | "dimensions" | "size" | "sizes" | "capacity";
+/** value is stored in English units ("2.5 kg", "43 cm", "30 players"); the UI converts units to Arabic. */
+export interface Spec { kind: SpecKind; value: string }
 export interface Product {
   id: string; slug: string; name: L10n; description: L10n;
   categoryId: string; tags: string[];
+  /** Sub-category slug inside the category (matches Category.subcategories[].slug). */
+  sub?: string;
+  /** Model code printed on the product post, if any. */
+  code?: string;
+  /** Pieces in the pack when more than one (e.g. a pair = 2). */
+  pieces?: number;
+  /** Measurements printed on the product post (weight, height, size ...). */
+  specs?: Spec[];
   images: string[];
   price: number;
   variants: Variant[];

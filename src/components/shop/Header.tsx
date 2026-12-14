@@ -57,7 +57,7 @@ function MenuBar() {
                     <div>
                       <DM.Item asChild><Link to="/category/$slug" params={{ slug: c.slug }} className="mb-2 block font-bold text-brand-700 outline-hidden data-[highlighted]:underline">{t("nav.shopAll", { name: c.name[lang] })}</Link></DM.Item>
                       {c.subcategories?.map((s) => (
-                        <DM.Item key={s.slug} asChild><Link to="/category/$slug" params={{ slug: c.slug }} search={{ q: s.name.en }} className="block rounded px-1 py-1.5 text-sm outline-hidden data-[highlighted]:bg-ink-50">{s.name[lang]}</Link></DM.Item>
+                        <DM.Item key={s.slug} asChild><Link to="/category/$slug" params={{ slug: c.slug }} search={{ sub: s.slug }} className="block rounded px-1 py-1.5 text-sm outline-hidden data-[highlighted]:bg-ink-50">{s.name[lang]}</Link></DM.Item>
                       ))}
                     </div>
                     <div>

@@ -12,6 +12,6 @@ export const useOrders = create<OrdersState>()(
       update: (id, fn) => set((s) => ({ orders: s.orders.map((o) => (o.id === id ? fn(o) : o)) })),
       reset: () => set({ orders: structuredClone(seedOrders) }),
     }),
-    opts("orders"),
+    opts<OrdersState>("orders", { version: 1 }), // v1: sample orders removed; old saved data is dropped
   ),
 );

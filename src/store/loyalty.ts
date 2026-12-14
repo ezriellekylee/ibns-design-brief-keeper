@@ -38,11 +38,12 @@ export const useLoyalty = create<LoyaltyState>()(
       reset: () => set(seed()),
     }),
     opts<LoyaltyState>("loyalty", {
-      version: 1,
+      version: 2,
       // v1: sample goodwill entry became a translatable ref instead of English note text.
-      migrate: (state) => {
+      // v2: the real catalogue replaced the sample products, so saved "recently viewed" lists are emptied.
+      migrate: (state, version) => {
         const s = state as LoyaltyState;
-        return { ...s, ledger: (s.ledger ?? []).map((l): LedgerEntry => { if (l.id !== "l4" || l.ref) return l; const { note: _n, ...rest } = l; return { ...rest, ref: { key: "goodwill" as const } }; }) };
+        return { ...s, customers: version < 2 ? (s.customers ?? []).map((c) => ({ ...c, recentlyViewed: [] })) : s.customers, ledger: (s.ledger ?? []).map((l): LedgerEntry => { if (l.id !== "l4" || l.ref) return l; const { note: _n, ...rest } = l; return { ...rest, ref: { key: "goodwill" as const } }; }) };
       },
     }),
   ),

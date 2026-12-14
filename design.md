@@ -1041,8 +1041,9 @@ export interface ActivityEvent { id: string; at: string; customerId: string | nu
 export interface ChatThread { id: string; customerName: string; channel: "liveChat" | "contactForm"; status: "open" | "resolved"; messages: { from: "customer" | "agent"; text: string; at: string }[] }
 export interface ShippingRegion { id: string; name: L10n; fee: number }
 export interface ShippingOption { id: string; name: L10n; extraFee: number; etaDays: string }
-A.11.2 Seed data: SAMPLE ONLY (put this comment at the top of every file in src/data/)
+A.11.2 Seed data: SAMPLE, except the real catalogue (put this comment at the top of every SAMPLE file in src/data/)
 // SAMPLE DATA — not IBN.S's real catalogue, prices, policies or customers. Replace with real data.
+Owner change (2026-12-14): categories.ts and products.ts are now the REAL catalogue (8 categories, 79 products from ibns-catalogue/data/products.json), not sample data. They say so in their own header. The rows below describe the original sample set; where they differ for categories.ts, products.ts, orders.ts, reviews.ts and promotions.ts (markdowns), A.11.2a wins.
 File
 Contents
 categories.ts
@@ -1065,6 +1066,14 @@ shipping.ts
 3 SAMPLE regions with fees, 2 SAMPLE shipping options
 support.ts
 3 sample chat threads
+
+A.11.2a Real catalogue (owner request, 2026-12-14)
+Categories: footballs, pumps-gauges, supports-protectors, fitness-training, weights-strength, team-sports, massage-recovery, apparel-footwear-bags (ids "cat-<slug>", all featured). Sub-categories come from the products' sub value and filter with the ?sub= search parameter (never with ?q=); a category whose products share one sub shows no chips.
+Products: id, slug, bilingual name (product name — variant, as in the catalogue alt text), price in OMR, ONE image url (the -mobile.jpg file; the -tablet and -desktop files are added through srcSet by src/lib/img.ts), sub, optional code, pieces (only when more than 1) and specs (weight, height, length, depth, dimensions, size, sizes, capacity). The card shows one spec; the product page shows a Specifications table. Units are stored in English ("2.5 kg") and shown in Arabic (كجم, سم, لاعب) by src/lib/specs.ts.
+Sizes: only an explicit list in the catalogue (S · M · L) becomes size variants. Range sizes (M–6XL, 40–45) stay text and are never expanded into invented sizes. No colours, descriptions, ratings or sales figures are invented: description is empty (the section is hidden), ratingCount 0 (no stars shown), unitsSold 0 (no Best-Selling badge).
+PLACEHOLDERS the owner replaces in Admin → Products: stock (10 per product or per size, not a real count) and createdAt (2026-01-01, so nothing is badged New).
+Removed sample data: orders, reviews, discount campaigns (markdowns) and the sample customers' recently-viewed lists. Sample customers, staff, tiers, perks, promo codes, shipping and support threads remain SAMPLE.
+Persisted stores that hold product ids (catalog, cart, wishlist, orders, reviews, promotions, activity, loyalty) were given a new persist version so browsers that saved the old sample catalogue start fresh.
 
 A.11.3 Stores (Zustand + persist → localStorage)
 useLocale (lang) · useSession (customer role/id, staff role/id) · useCatalog (categories, products, stock) · usePromotions (markdowns, promo codes) · useCart (lines, promo code, perk, points) · useOrders · useReviews · useLoyalty (tiers, perks, ledger, balances) · useActivity (events; guest Recently Viewed is read from/written to the ibns_rv cookie) · useSettings (payment toggles, regions, shipping options, tax rate, security toggles) · useSupport (threads).
