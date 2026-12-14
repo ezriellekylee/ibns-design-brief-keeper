@@ -41,6 +41,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/** Home intro screen is shown once per visit: if this tab session already saw it, hide it from the very first paint (see Splash.tsx). */
+const SPLASH_GATE = `try{if(sessionStorage.getItem("ibns.splash"))document.documentElement.setAttribute("data-splash-seen","")}catch(e){}`;
 const LANG_GATE = `try{if(localStorage.getItem("ibns.lang")==="en"){var d=document.documentElement;d.setAttribute("data-lang-pending","");setTimeout(function(){d.removeAttribute("data-lang-pending")},4000)}}catch(e){}`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -80,6 +82,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         {/* Hide the page until a saved non-Arabic language is applied, so English shoppers never see an Arabic first frame. */}
         <script dangerouslySetInnerHTML={{ __html: LANG_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_GATE }} />
         <HeadContent />
       </head>
       <body>{children}<Scripts /></body>

@@ -53,16 +53,17 @@ export function HeroSlider() {
   const { t } = useTranslation();
   const lang = useLang();
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  // Owner decision (2026-12-14): autoplay is ON for everyone, including devices that ask for reduced motion.
+  // Only the Pause button stops it; arrows, dots and swipes just move to another slide and restart the 6 s timer.
+  const [playing, setPlaying] = useState(true);
   const [hover, setHover] = useState(false);
   const touchX = useRef<number | null>(null);
-  useEffect(() => { setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
     if (!playing || hover) return;
-    const id = setInterval(() => setI((n) => (n + 1) % slides.length), 6000);
-    return () => clearInterval(id);
-  }, [playing, hover]);
-  const go = (n: number) => { setPlaying(false); setI((n + slides.length) % slides.length); };
+    const id = setTimeout(() => setI((n) => (n + 1) % slides.length), 6000);
+    return () => clearTimeout(id);
+  }, [playing, hover, i]);
+  const go = (n: number) => { setI((n + slides.length) % slides.length); };
   const isRtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
   return (
     <section aria-roledescription="carousel" aria-label={t("home.hero.label")} className="relative overflow-hidden bg-ink-900"
