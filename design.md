@@ -144,7 +144,7 @@ A.2.4 Shape, motion and brand motifs (derived from the logo)
 14° forward slant. The logo's letter stems lean ~14°. Apply skewX(-14deg) to badges (Sale %, New, rank #), section-title accent bars and the active-nav underline only, with the inner text counter-skewed so it stays upright. The slant direction stays the same in RTL, matching the logo. Never skew body text, images, form fields or the logo.
 Angular corners. The logo has hard, chamfered cuts, so use small radii: 2 px (badges), 4 px (buttons, inputs, cards), 8 px max (sheets, modals). No pill-shaped primary buttons.
 Elevation: flat cards with a 1 px ink-200 border; on hover (desktop) lift with shadow-lift and a 2 px brand-500 bottom edge.
-Motion: 150–250 ms ease-out. Respect prefers-reduced-motion (disable transforms and carousels' auto-scroll).
+Motion: 150–250 ms ease-out. Respect prefers-reduced-motion (disable transforms and transitions), with one owner exception: the home hero slider's auto-advance stays ON for everyone, including devices that request reduced motion (owner decision, 2026-12-14). On those devices the slides simply change without the fade. The Pause/Play button is always visible; hovering with a mouse or keyboard focus pauses it; arrows, dots and swipes only change the slide and restart the 6 s timer.
 A.2.5 Tokens as code
 /* src/index.css */
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;500;600;700;800;900&display=swap");
@@ -732,6 +732,12 @@ Loyalty Member: points balance, current tier + progress bar to the next tier, pe
 Cart, Checkout summary, /account/loyalty
 
 Imagery: use royalty-free placeholder photos of generic sports products with no visible third-party brand logos, or brand-tinted SVG placeholders. Keep all image URLs in src/data/ so the owner can replace them with IBN.S's real product photos. Do not use real brand names in product names.
+A.7.3 Intro screen (owner request, 2026-12-14)
+When a shopper opens the home page for the first time in a visit, the page opens on a full-screen intro: the supplied logo (Logo component, never recoloured, mirrored or stretched) centred on white, with the tagline layered under it, then the intro fades out to the home page.
+Tagline: "Compete without limits" (English) / "تنافس بلا حدود" (Arabic). The Arabic wording is a translation by the designer and must be confirmed by the owner. The line in the shopper's current language is large; the other language is shown smaller beneath it, so both languages are always visible. Strings live in src/i18n/locales/{ar,en}.json under home.splash.
+Once per visit: shown on the first display of the home page in a browser tab session (sessionStorage key ibns.splash). Not shown again when the shopper navigates back to Home, reloads, or opens other pages in the same visit; a new visit (new tab session) shows it again. If storage is blocked it is simply shown.
+Timing: about 2.8 s, then a 0.35 s fade. It can be closed early by tap or click anywhere, the Skip button (home.splash.skip), or Esc / Enter / Space. A CSS timeline hides it by itself after about 3.5 s even if scripts fail. Page scroll is locked while it shows. It is a modal dialog with the tagline as its accessible name; the Skip button is reachable by keyboard.
+Implementation: src/components/shop/home/Splash.tsx rendered first in src/routes/index.tsx; server-rendered so the first paint is the intro; the SPLASH_GATE inline script in src/routes/__root.tsx hides it from the first paint when this visit already saw it.
 A.8 Backend modules → admin back-office (simulated, UI only)
 The backend from the source is built as admin screens backed by the same client stores the storefront reads, so changes made in the admin are visible on the storefront in the same browser (e.g. scheduling a markdown fills Sale & Discount Deals; adding a product fills New Arrivals; approving a review shows it on the product page). Every automated behaviour is simulated in the front end.
 A.8.1 Core Operations & Fulfillment
