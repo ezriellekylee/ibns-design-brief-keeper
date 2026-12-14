@@ -87,7 +87,7 @@ export function HeroSlider() {
           );
           return (
             <div key={s.key} aria-hidden={n !== i} inert={n !== i} className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-              {baked ? <Link to="/category/$slug" params={{ slug: "football" }} tabIndex={n === i ? 0 : -1} className="block size-full">{picture}</Link> : picture}
+              {baked ? <Link to="/category/$slug" params={{ slug: "footballs" }} tabIndex={n === i ? 0 : -1} className="block size-full">{picture}</Link> : picture}
             </div>
           );
         })}

@@ -20,6 +20,6 @@ export const usePromotions = create<PromoState>()(
       deletePromo: (code) => set((s) => ({ promoCodes: s.promoCodes.filter((p) => p.code !== code) })),
       reset: () => set(seed()),
     }),
-    opts("promotions"),
+    opts<PromoState>("promotions", { version: 1 }), // v1: sample discount campaigns removed; old saved data is dropped
   ),
 );

@@ -61,7 +61,20 @@
     "quickAdd": "Quick add: {{name}}",
     "ratingLabel": "Rated {{value}} out of 5",
     "image": "Image {{n}}",
-    "shippingNote": "Delivery across Oman"
+    "shippingNote": "Delivery across Oman",
+    "specs": "Specifications",
+    "pieces": "Pieces",
+    "code": "Code",
+    "spec": {
+      "weight": "Weight",
+      "height": "Height",
+      "length": "Length",
+      "depth": "Depth",
+      "dimensions": "Dimensions",
+      "size": "Size",
+      "sizes": "Sizes",
+      "capacity": "Capacity"
+    }
   },
   "cart": {
     "title": "Shopping Cart",

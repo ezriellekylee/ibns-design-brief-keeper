@@ -45,7 +45,7 @@ export function Listing({ title, base, search, onSearch, hideCategory, intro }: 
   if (filters.inStock) chips.push({ label: t("filters.inStock"), clear: () => setVal("inStock", undefined) });
   if (filters.sale) chips.push({ label: t("filters.onSale"), clear: () => setVal("sale", undefined) });
   if (filters.minRating) chips.push({ label: t("filters.ratingUp", { n: filters.minRating }), clear: () => setVal("rating", undefined) });
-  const clearAll = () => onSearch(search.q ? { q: search.q } : {});
+  const clearAll = () => onSearch({ ...(search.q ? { q: search.q } : {}), ...(search.sub ? { sub: search.sub } : {}) });
 
   const Group = ({ title: gt, children }: { title: string; children: ReactNode }) => (
     <fieldset className="border-b border-ink-200 py-4"><legend className="mb-2 font-bold">{gt}</legend><div className="space-y-1">{children}</div></fieldset>

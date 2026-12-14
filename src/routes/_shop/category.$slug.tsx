@@ -26,9 +26,9 @@ function CategoryPage() {
   const cat = useCatalog((s) => s.categories.find((c) => c.slug === slug));
   const products = useCatalog((s) => s.products);
   if (!cat) return null;
-  const base = products.filter((p) => p.categoryId === cat.id && (!search.q || matches(search.q, p.name.en, p.name.ar, ...p.tags)));
+  const base = products.filter((p) => p.categoryId === cat.id && (!search.sub || p.sub === search.sub) && (!search.q || matches(search.q, p.name.en, p.name.ar, ...p.tags)));
   return (
     <Listing title={cat.name[lang]} base={base} search={search} hideCategory onSearch={(s) => navigate({ to: ".", search: s, replace: true })}
-      intro={cat.subcategories && <div className="mb-3 flex flex-wrap gap-2">{cat.subcategories.map((s) => <Link key={s.slug} to="." search={{ q: s.name.en }} className="chip">{s.name[lang]}</Link>)}{search.q && <Link to="." search={{}} className="chip text-brand-700">{t("search.clear")}</Link>}</div>} />
+      intro={cat.subcategories && <div className="mb-3 flex flex-wrap gap-2">{cat.subcategories.map((s) => <Link key={s.slug} to="." search={{ sub: s.slug }} aria-current={search.sub === s.slug ? "true" : undefined} className={`chip ${search.sub === s.slug ? "border-brand-500 text-brand-700" : ""}`}>{s.name[lang]}</Link>)}{(search.q || search.sub) && <Link to="." search={{}} className="chip text-brand-700">{t("search.clear")}</Link>}</div>} />
   );
 }

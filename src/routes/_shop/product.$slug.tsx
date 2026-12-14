@@ -9,6 +9,8 @@ import { useCustomer, useLang, useProductPrice } from "@/hooks/use-shop";
 import { products as seedProducts } from "@/data/products";
 import { isSpam, isVerifiedBuyer, ratingSummary, stockStatus } from "@/lib/selectors";
 import { formatNumber } from "@/lib/format";
+import { imgSrcSet } from "@/lib/img";
+import { specValue } from "@/lib/specs";
 import { addToCart, logProductView, submitReview } from "@/lib/shop-actions";
 import { PriceBlock } from "@/components/shop/Price";
 import { Stars, StockChip, Section, SectionHeader, Empty } from "@/components/shop/bits";
@@ -44,7 +46,7 @@ function Gallery({ p }: { p: Product }) {
       {/* Mobile/Tablet: swipe strip with dots, tap for fullscreen */}
       <div className="lg:hidden">
         <div ref={strip} onScroll={onScroll} className="no-scrollbar -mx-4 flex snap-x snap-mandatory overflow-x-auto md:mx-0">
-          {p.images.map((src, k) => <button key={src} type="button" aria-label={`${p.name[lang]} · ${t("product.image", { n: k + 1 })}`} onClick={() => { setI(k); setFull(true); }} className="aspect-square w-full shrink-0 snap-center bg-ink-100"><img src={src} alt={k === 0 ? p.name[lang] : ""} loading={k === 0 ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover" /></button>)}
+          {p.images.map((src, k) => <button key={src} type="button" aria-label={`${p.name[lang]} · ${t("product.image", { n: k + 1 })}`} onClick={() => { setI(k); setFull(true); }} className="aspect-square w-full shrink-0 snap-center bg-ink-100"><img src={src} srcSet={imgSrcSet(src)} sizes="(min-width: 768px) 55vw, 100vw" alt={k === 0 ? p.name[lang] : ""} loading={k === 0 ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover" /></button>)}
         </div>
         <div className="mt-2 flex justify-center gap-1.5" aria-hidden>{p.images.map((s, k) => <span key={s} className={`h-1.5 w-5 -skew-x-[14deg] ${i === k ? "bg-brand-500" : "bg-ink-200"}`} />)}</div>
       </div>
@@ -52,7 +54,7 @@ function Gallery({ p }: { p: Product }) {
       <div className="relative hidden aspect-square flex-1 cursor-zoom-in overflow-hidden rounded border border-ink-200 bg-ink-100 lg:block"
         onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }}
         onMouseLeave={() => setZoom(null)}>
-        <img src={p.images[i]} alt={p.name[lang]} width={800} height={800} fetchPriority="high" className="size-full object-cover transition-transform duration-200" style={zoom ? { transform: "scale(2)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined} />
+        <img src={p.images[i]} srcSet={imgSrcSet(p.images[i])} sizes="100vw" alt={p.name[lang]} width={800} height={800} fetchPriority="high" className="size-full object-cover transition-transform duration-200" style={zoom ? { transform: "scale(2)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined} />
       </div>
       <D.Root open={full} onOpenChange={setFull}>
         <D.Portal><D.Overlay className="fixed inset-0 z-50 bg-ink-900/90" /><D.Content aria-describedby={undefined} className="fixed inset-0 z-50 flex items-center justify-center p-4"><D.Title className="sr-only">{p.name[lang]}</D.Title><img src={p.images[i]} alt={p.name[lang]} className="max-h-full max-w-full" /><D.Close className="btn-ghost absolute end-3 top-3 bg-white" aria-label={t("common.close")}><X className="size-5" /></D.Close></D.Content></D.Portal>
@@ -72,8 +74,8 @@ function Reviews({ p }: { p: Product }) {
   return (
     <Section labelledBy="s-prev">
       <SectionHeader id="s-prev" title={t("sections.reviews")} />
-      <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-        <div className="card-flat space-y-2 p-4">
+      <div className={all.length ? "grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]" : "grid gap-6"}>
+        {all.length > 0 && <div className="card-flat space-y-2 p-4">
           <p className="font-display text-4xl font-extrabold">{formatNumber(Number(sum.avg.toFixed(1)), lang)}</p>
           <Stars value={sum.avg} count={sum.count} />
           {[5, 4, 3, 2, 1].map((n) => (
@@ -84,7 +86,7 @@ function Reviews({ p }: { p: Product }) {
             </button>
           ))}
           <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={photos} onChange={() => setPhotos(!photos)} className="size-5 accent-brand-500" />{t("reviews.withPhotos")}</label>
-        </div>
+        </div>}
         <div>
           <WriteReview p={p} />
           {list.length ? <ul className="grid gap-3 md:grid-cols-2">{list.map((r) => <li key={r.id}><ReviewCard r={r} /></li>)}</ul> : <Empty title={t("reviews.none")} />}
@@ -103,6 +105,22 @@ function ProductPage() {
   useEffect(() => { if (p) logProductView(p.id); }, [p?.id]);
   if (!p) return <div className="container-x py-16"><Empty title={t("errors.notFoundTitle")} action={<Link to="/" className="btn-primary">{t("errors.goHome")}</Link>} /></div>;
   return <ProductDetail key={p.id} p={p} catName={cat ? cat.name[lang] : ""} catSlug={cat?.slug ?? ""} />;
+}
+
+function SpecTable({ p }: { p: Product }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const rows: [string, string][] = [
+    ...(p.specs ?? []).map((s): [string, string] => [t(`product.spec.${s.kind}`), specValue(s, lang)]),
+    ...(p.pieces ? [[t("product.pieces"), formatNumber(p.pieces, lang)] as [string, string]] : []),
+    ...(p.code ? [[t("product.code"), p.code] as [string, string]] : []),
+  ];
+  if (!rows.length) return null;
+  return (
+    <div><h2 className="mb-1 font-display text-xl font-extrabold">{t("product.specs")}</h2>
+      <dl className="divide-y divide-ink-200 border-y border-ink-200 text-sm">{rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-ink-600">{k}</dt><dd className="font-semibold text-ink-900"><bdi dir="ltr">{v}</bdi></dd></div>)}</dl>
+    </div>
+  );
 }
 
 function ProductDetail({ p, catName, catSlug }: { p: Product; catName: string; catSlug: string }) {
@@ -127,7 +145,7 @@ function ProductDetail({ p, catName, catSlug }: { p: Product; catName: string; c
           <div className="space-y-4 lg:sticky lg:top-36 lg:self-start">
             <ProductBadges p={p} />
             <h1 className="h1">{p.name[lang]}</h1>
-            <Stars value={p.ratingAvg} count={p.ratingCount} size={18} />
+            {p.ratingCount > 0 && <Stars value={p.ratingAvg} count={p.ratingCount} size={18} />}
             <PriceBlock price={p.price} sale={sale} size="lg" />
             <PointsBalance earnOn={sale * Math.min(qty, max)} />
             <VariantSelectors sel={sel} />
@@ -135,7 +153,8 @@ function ProductDetail({ p, catName, catSlug }: { p: Product; catName: string; c
             <div className="flex items-center gap-3"><span className="label mb-0">{t("product.quantity")}</span><QtyStepper value={Math.min(qty, max)} onChange={setQty} max={max} /></div>
             <div className="flex items-center gap-3"><div className="hidden flex-1 md:block">{addBtn}</div><WishlistButton productId={p.id} source="product_page" name={p.name[lang]} className="size-12 shrink-0 border border-ink-200" /></div>
             <p className="flex items-center gap-2 text-sm text-ink-600"><Truck className="size-4" />{t("product.shippingNote")}</p>
-            <div><h2 className="mb-1 font-display text-xl font-extrabold">{t("product.description")}</h2><p className="text-ink-700">{p.description[lang]}</p></div>
+            {p.description[lang] && <div><h2 className="mb-1 font-display text-xl font-extrabold">{t("product.description")}</h2><p className="text-ink-700">{p.description[lang]}</p></div>}
+            <SpecTable p={p} />
           </div>
         </div>
       </div>

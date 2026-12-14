@@ -28,6 +28,6 @@ export const useWishlist = create<WishlistState>()(
       },
       reset: () => set({ lists: {} }),
     }),
-    opts("wishlist"),
+    opts<WishlistState>("wishlist", { version: 1 }), // v1: product ids changed with the real catalogue; old saved lists are dropped
   ),
 );

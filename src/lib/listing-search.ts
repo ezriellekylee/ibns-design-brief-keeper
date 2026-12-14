@@ -1,6 +1,6 @@
 import type { ListingFilters, SortKey } from "@/lib/selectors";
 
-export type ListingSearch = { q?: string; cat?: string; min?: number; max?: number; size?: string; color?: string; inStock?: number; sale?: number; rating?: number; sort?: string };
+export type ListingSearch = { q?: string; sub?: string; cat?: string; min?: number; max?: number; size?: string; color?: string; inStock?: number; sale?: number; rating?: number; sort?: string };
 
 const num = (v: unknown) => { const n = Number(v); return v === undefined || v === "" || !Number.isFinite(n) ? undefined : n; };
 const str = (v: unknown) => (typeof v === "string" && v ? v : typeof v === "number" ? String(v) : undefined);
@@ -8,7 +8,7 @@ const str = (v: unknown) => (typeof v === "string" && v ? v : typeof v === "numb
 export function validateListingSearch(s: Record<string, unknown>): ListingSearch {
   const out: ListingSearch = {};
   const set = <K extends keyof ListingSearch>(k: K, v: ListingSearch[K] | undefined) => { if (v !== undefined) out[k] = v; };
-  set("q", str(s["q"])); set("cat", str(s["cat"])); set("min", num(s["min"])); set("max", num(s["max"]));
+  set("q", str(s["q"])); set("sub", str(s["sub"])); set("cat", str(s["cat"])); set("min", num(s["min"])); set("max", num(s["max"]));
   set("size", str(s["size"])); set("color", str(s["color"])); set("inStock", num(s["inStock"])); set("sale", num(s["sale"]));
   set("rating", num(s["rating"])); set("sort", str(s["sort"]));
   return out;

@@ -42,7 +42,7 @@ export function bestSellers(products: Product[]): Product[] {
 }
 export function bestSellerRank(products: Product[], id: string): number | null {
   const i = bestSellers(products).findIndex((p) => p.id === id);
-  return i >= 0 && i < 10 ? i + 1 : null;
+  return i >= 0 && i < 10 && (products.find((p) => p.id === id)?.unitsSold ?? 0) > 0 ? i + 1 : null;
 }
 export function newArrivals(products: Product[]): Product[] {
   return [...products].sort((a, b) => t(b.createdAt) - t(a.createdAt));

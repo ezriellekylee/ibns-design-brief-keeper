@@ -27,6 +27,6 @@ export const useCart = create<CartState>()(
       setMiniOpen: (miniOpen) => set({ miniOpen }),
       clear: () => set({ lines: [], promoCode: null, perkId: null, pointsToUse: 0 }),
     }),
-    opts("cart", { partialize: (s) => ({ lines: s.lines, promoCode: s.promoCode, perkId: s.perkId, pointsToUse: s.pointsToUse }) as CartState }),
+    opts("cart", { version: 1, /* v1: product ids changed with the real catalogue; old saved carts are dropped */ partialize: (s) => ({ lines: s.lines, promoCode: s.promoCode, perkId: s.perkId, pointsToUse: s.pointsToUse }) as CartState }),
   ),
 );

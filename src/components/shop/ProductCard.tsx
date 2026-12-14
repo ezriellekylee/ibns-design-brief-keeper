@@ -6,6 +6,8 @@ import { useCatalog, usePromotions, useSettings } from "@/store";
 import { useLang, useNow } from "@/hooks/use-shop";
 import { bestSellerRank, isNew, percentOffFor, salePrice, stockStatus, totalStock } from "@/lib/selectors";
 import { formatNumber } from "@/lib/format";
+import { imgSrcSet } from "@/lib/img";
+import { cardSpec, specValue } from "@/lib/specs";
 import { addToCart, type WishlistSource } from "@/lib/shop-actions";
 import type { Product } from "@/types";
 import { PriceBlock } from "./Price";
@@ -41,6 +43,7 @@ export function ProductCard({ p, eager = false, onAdded, wishlistSource }: { p: 
   const stock = totalStock(p);
   const status = stockStatus(stock, low);
   const sale = salePrice(p, markdowns, now);
+  const spec = cardSpec(p);
 
   const quickAdd = () => {
     const only = p.variants.length === 1 ? p.variants[0] : undefined;
@@ -51,7 +54,7 @@ export function ProductCard({ p, eager = false, onAdded, wishlistSource }: { p: 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden card-flat transition duration-200 ease-out lg:hover:-translate-y-0.5 lg:hover:shadow-lift lg:hover:border-b-brand-500 lg:hover:border-b-2">
       <Link to="/product/$slug" params={{ slug: p.slug }} className="relative block aspect-square overflow-hidden bg-ink-100">
-        <img src={p.images[0]} alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover transition duration-500 ease-out lg:group-hover:scale-110" />
+        <img src={p.images[0]} srcSet={imgSrcSet(p.images[0])} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" alt={p.name[lang]} loading={eager ? "eager" : "lazy"} width={800} height={800} className="size-full object-cover transition duration-500 ease-out lg:group-hover:scale-110" />
         <div className="absolute start-2 top-2"><ProductBadges p={p} /></div>
       </Link>
       <WishlistButton productId={p.id} name={p.name[lang]} source={wishlistSource} className="absolute end-2 top-2" />
@@ -59,9 +62,10 @@ export function ProductCard({ p, eager = false, onAdded, wishlistSource }: { p: 
         <Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 min-h-[2.75em] text-sm font-semibold text-ink-900 hover:text-brand-700 md:text-base">
           {p.name[lang]}
         </Link>
-        <Stars value={p.ratingAvg} count={p.ratingCount} />
-        <div className="mt-auto flex items-end justify-between gap-2">
-          <div className="flex min-w-0 flex-col gap-1">
+        {spec && <span className="text-xs text-ink-600">{(["height", "length", "depth", "capacity"] as string[]).includes(spec.kind) && `${t(`product.spec.${spec.kind}`)} `}<bdi dir="ltr">{specValue(spec, lang)}</bdi></span>}
+        {p.ratingCount > 0 && <Stars value={p.ratingAvg} count={p.ratingCount} />}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1">
+          <div className="flex flex-col gap-1">
             <PriceBlock price={p.price} sale={sale} />
             {status !== "in" && <StockChip status={status} />}
           </div>
@@ -70,7 +74,7 @@ export function ProductCard({ p, eager = false, onAdded, wishlistSource }: { p: 
             onClick={quickAdd}
             disabled={status === "out"}
             aria-label={t("product.quickAdd", { name: p.name[lang] })}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded bg-brand-gradient text-white transition disabled:opacity-40 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 lg:group-focus-within:opacity-100"
+            className="inline-flex size-9 shrink-0 items-center md:size-11 justify-center rounded bg-brand-gradient text-white transition disabled:opacity-40 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 lg:group-focus-within:opacity-100"
           >
             <Plus className="size-5" />
           </button>
