@@ -5,8 +5,9 @@ import { useLang } from "@/hooks/use-shop";
 
 /** sessionStorage flag: set once the intro has been shown, so it appears once per visit (per browser tab session). */
 export const SPLASH_KEY = "ibns.splash";
-const SHOW_MS = 2800;
-const LEAVE_MS = 350;
+// Keep these in step with the CSS timeline in src/styles.css (.ibns-splash): the page-side timer closes at SHOW_MS, the wipe takes LEAVE_MS.
+const SHOW_MS = 4400;
+const LEAVE_MS = 900;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
@@ -14,6 +15,8 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
  * Rendered on the server so the first paint is already the intro. The inline gate in __root (data-splash-seen) and the
  * layout effect below hide it for visitors who already saw it in this visit; CSS (.ibns-splash) also hides it by itself
  * after a few seconds, so it can never get stuck if scripts fail to load. Tap, click, Esc, Enter or "Skip" close it early.
+ * Motion (all CSS): a soft diagonal band glides in, the logo rises into focus, a skewed bar draws itself, the tagline
+ * appears word by word (never letter by letter, which would break Arabic joining), then the screen wipes away to the home page.
  */
 export function Splash() {
   const { t, i18n } = useTranslation();
@@ -61,13 +64,20 @@ export function Splash() {
   if (!open) return null;
   const primary = t("home.splash.tagline");
   const secondary = i18n.getFixedT(other)("home.splash.tagline");
+  const words = primary.split(" ");
+  const caps = (l: string) => (l === "en" ? "uppercase tracking-wide" : ""); // letter-spacing would break Arabic letter joining
   return (
     <div role="dialog" aria-modal="true" aria-label={primary} data-leaving={leaving ? "" : undefined} onClick={finish}
       className="ibns-splash fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6 text-center">
-      <div className="ibns-splash-logo"><Logo className="h-14 md:h-20 lg:h-24" /></div>
-      <span aria-hidden className="ibns-splash-tag mt-6 block h-1 w-16 -skew-x-[14deg] bg-brand-gradient" />
-      <p lang={lang} className="ibns-splash-tag mt-5 font-display text-3xl font-extrabold uppercase leading-tight tracking-wide text-ink-900 md:text-5xl">{primary}</p>
-      <p lang={other} dir={other === "ar" ? "rtl" : "ltr"} className="ibns-splash-tag2 mt-3 text-base font-semibold text-ink-600 md:text-xl">{secondary}</p>
+      <span aria-hidden className="ibns-splash-band" />
+      <div className="ibns-splash-logo relative"><Logo className="h-14 md:h-20 lg:h-24" /></div>
+      <span aria-hidden className="ibns-splash-bar relative mt-7 block h-1 w-28 -skew-x-[14deg] bg-brand-gradient md:w-44" />
+      <p lang={lang} aria-hidden className={`relative mt-6 flex flex-wrap justify-center gap-x-3 font-display text-3xl font-extrabold leading-[1.3] text-ink-900 md:gap-x-4 md:text-5xl ${caps(lang)}`}>
+        {words.map((w, k) => (
+          <span key={k} className="inline-block overflow-hidden"><span className={`ibns-splash-word inline-block ${k === words.length - 1 ? "text-brand-700" : ""}`} style={{ ["--i" as string]: k }}>{w}</span></span>
+        ))}
+      </p>
+      <p lang={other} dir={other === "ar" ? "rtl" : "ltr"} className={`ibns-splash-tag2 relative mt-4 text-base font-semibold text-ink-600 md:text-xl ${caps(other)}`}>{secondary}</p>
       <div className="absolute inset-x-0 bottom-6 flex justify-center">
         <button type="button" onClick={(e) => { e.stopPropagation(); finish(); }} className="min-h-11 px-4 text-sm font-semibold text-ink-600 underline-offset-4 hover:underline">{t("home.splash.skip")}</button>
       </div>
